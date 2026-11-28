@@ -350,6 +350,13 @@ if (typeof window.__MY_T === 'undefined') {
     try { jset('unit_texts', itemUnitTexts); } catch (e) {}
   }
 
+  let itemCategories = jget('item_categories', {});
+  function saveItemCategories() {
+    try { jset('item_categories', itemCategories); } catch (e) {}
+  }
+  let saleCategoryMeta = { byId: {}, byName: {} };
+  let saleOrderSeq = 0;
+
   const UNIT_HINT_RE = /(\d+(?:\.\d+)?)\s*(?:ק["״׳']?ג|קילו(?:גרם)?|גרם|גר['"״׳]?|מ["״׳']?ל|ליטר|ל['"״׳]?|יח['"״׳]?|יחידות|גלילים|שקיקים|ביצים)(?:[^\u0590-\u05fea-z0-9]|$)/i;
   function extractCardUnitText(cd, leaf) {
     if (!cd) return '';
@@ -1008,12 +1015,32 @@ function showToast(msg, type = 'success') {
           itemUnitTexts['p' + pid] = unitText;
           itemUnitTexts[norm(n)] = unitText;
         }
+        const catId = r.categoryID ?? r.category_id ?? r.category?.id ?? r.product?.categoryID ?? r.product?.category_id ?? r.product?.category?.id ?? null;
+        const rawCatName = (typeof r.category === 'string' ? r.category : r.category?.name)
+          || r.category_name || r.categoryName
+          || (typeof r.product?.category === 'string' ? r.product.category : r.product?.category?.name)
+          || r.product?.category_name || r.product?.categoryName
+          || (catId != null && saleCategoryMeta.byId[catId]?.name) || '';
+        const catName = String(rawCatName || '').trim();
+        const catOrder = (catId != null && saleCategoryMeta.byId[catId]?.order != null)
+          ? saleCategoryMeta.byId[catId].order
+          : (catName && saleCategoryMeta.byName[catName] != null ? saleCategoryMeta.byName[catName] : 9999);
+        const existingItem = sale.items.get('p' + pid);
+        const siteOrder = existingItem && typeof existingItem.siteOrder === 'number' ? existingItem.siteOrder : (++saleOrderSeq);
+        if (catName) {
+          const catEntry = { cat: catName, catOrder, siteOrder };
+          itemCategories['p' + pid] = catEntry;
+          itemCategories[norm(n)] = catEntry;
+        }
         const itemObj = {
           pid: Number(pid),
           name: n,
           image: img,
           price: p,
           unitText,
+          category: catName,
+          catOrder,
+          siteOrder,
           itemSalesId: salesId != null ? Number(salesId) : null,
           raw: r
         };
@@ -1029,6 +1056,7 @@ function showToast(msg, type = 'success') {
     saveProductImages();
     saveItemPrices();
     saveItemUnitTexts();
+    saveItemCategories();
   }
 
   function populateHistoryRenderFromOrder(o) {
@@ -1097,11 +1125,28 @@ function showToast(msg, type = 'success') {
       if (debugBuf.length > CONFIG.debugKeep) debugBuf.shift();
     }
 
-    if (d.method === 'GET' && /(?:get_items_for_sale|\/public\/sale-items)\//.test(path)) {
+    if (d.method === 'GET' && /\/get_categories\//.test(path)) {
+      const cats = Array.isArray(j?.data) ? j.data : (Array.isArray(j) ? j : []);
+      if (cats.length) {
+        const byId = {}, byName = {};
+        cats.forEach((ct, idx) => {
+          const cid = ct?.id ?? ct?.categoryID ?? ct?.category_id;
+          const cname = String(ct?.name || ct?.title || '').trim();
+          const ord = typeof ct?.sort_order === 'number' ? ct.sort_order : (typeof ct?.order === 'number' ? ct.order : idx);
+          if (cid != null && cname) byId[cid] = { name: cname, order: ord };
+          if (cname) byName[cname] = ord;
+        });
+        saleCategoryMeta = { byId, byName };
+      }
+
+    } else if (d.method === 'GET' && /(?:get_items_for_sale|\/public\/sale-items)\//.test(path)) {
       const rows = Array.isArray(j && j.data) ? j.data : (Array.isArray(j && j.items) ? j.items : (Array.isArray(j) ? j : []));
       if (!rows.length) return;
       const sid = rows[0].saleID || rows[0].sale_id || extractSaleIdFromUrl() || sale.id;
-      if (sid && sale.id !== sid) sale = { id: sid, items: new Map(), loadedAll: false };
+      if (sid && sale.id !== sid) {
+        sale = { id: sid, items: new Map(), loadedAll: false };
+        saleOrderSeq = 0;
+      }
       populateSaleItems(rows);
       scheduleRender();
       updateBudgetUI();
@@ -6602,44 +6647,89 @@ function showToast(msg, type = 'success') {
       return;
     }
 
-    lines.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
+    const resolveItemMeta = l => {
+      const pidKey = l.pid != null ? ('p' + l.pid) : null;
+      const normKey = norm(l.name || '');
+      const liveItem = (pidKey && sale.items.get(pidKey)) || (normKey && sale.items.get(normKey)) || null;
+      const savedCat = (pidKey && itemCategories[pidKey]) || (normKey && itemCategories[normKey]) || null;
+      const cat = (liveItem && liveItem.category) || (savedCat && savedCat.cat) || '';
+      const catOrder = (cat && saleCategoryMeta.byName[cat] != null)
+        ? saleCategoryMeta.byName[cat]
+        : (liveItem && typeof liveItem.catOrder === 'number' && liveItem.catOrder < 9999
+          ? liveItem.catOrder
+          : (savedCat && typeof savedCat.catOrder === 'number' ? savedCat.catOrder : 9999));
+      const siteOrder = (liveItem && typeof liveItem.siteOrder === 'number')
+        ? liveItem.siteOrder
+        : (savedCat && typeof savedCat.siteOrder === 'number' ? savedCat.siteOrder : 999999);
+      return { cat: cat || 'כללי', catOrder, siteOrder };
+    };
 
-    const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
-    const totalQty = lines.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
-
-    const rowsHtml = lines.map((l, i) => {
+    const renderRow = (l, idx) => {
       const qtyNum = parseFloat(l.qty) || 1;
       const isMulti = qtyNum > 1;
-      const normN = norm(l.name);
       let imgUrl = findImageForProduct(l);
-
       return `
         <tr>
-          <!-- ריבוע סימון פיזי לתחנת החלוקה -->
-          <td class="col-chk">
-            <div class="chk-box"></div>
-          </td>
-
-          <!-- תמונת המוצר (ניתנת להסתרה/הצגה) -->
-          <td class="col-img">
-            ${imgUrl ? `<img src="${esc(imgUrl)}" class="prod-thumb" alt="${esc(l.name)}" >` : `<div class="no-img-box">📦</div>`}
-          </td>
-
-          <!-- שם המוצר והכמות (הכמות צמודה מימין לשם המוצר, מודגשת כשיותר מ-1) -->
+          <td class="col-chk"><div class="chk-box"></div></td>
+          <td class="col-img">${imgUrl ? `<img src="${esc(imgUrl)}" class="prod-thumb" alt="${esc(l.name)}" >` : `<div class="no-img-box">📦</div>`}</td>
           <td class="col-main">
             <div class="item-wrap">
-              <span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">
-                ${qtyNum} יח'
-              </span>
+              <span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>
               <span class="prod-name ${isMulti ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
             </div>
           </td>
-
-          <!-- מספר סידורי - קטן ממש ובצד -->
-          <td class="col-num">${i + 1}</td>
+          <td class="col-num">${idx}</td>
         </tr>
       `;
-    }).join('');
+    };
+
+    const buildAlphaRows = () => {
+      const alphaSorted = [...lines].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
+      return alphaSorted.map((l, i) => renderRow(l, i + 1)).join('');
+    };
+
+    const buildCategoryRows = () => {
+      const enriched = lines.map(l => ({ line: l, ...resolveItemMeta(l) }));
+      const groupMap = new Map();
+      enriched.forEach(e => {
+        if (!groupMap.has(e.cat)) {
+          groupMap.set(e.cat, { cat: e.cat, catOrder: e.catOrder, minSiteOrder: e.siteOrder, items: [] });
+        }
+        const g = groupMap.get(e.cat);
+        if (e.catOrder < g.catOrder) g.catOrder = e.catOrder;
+        if (e.siteOrder < g.minSiteOrder) g.minSiteOrder = e.siteOrder;
+        g.items.push(e);
+      });
+      const groups = [...groupMap.values()].sort((a, b) => {
+        if (a.cat === 'כללי' && b.cat !== 'כללי') return 1;
+        if (b.cat === 'כללי' && a.cat !== 'כללי') return -1;
+        if (a.catOrder !== b.catOrder) return a.catOrder - b.catOrder;
+        if (a.minSiteOrder !== b.minSiteOrder) return a.minSiteOrder - b.minSiteOrder;
+        return a.cat.localeCompare(b.cat, 'he');
+      });
+      let seq = 0;
+      const showHeaders = groups.length > 1 || (groups.length === 1 && groups[0].cat !== 'כללי');
+      return groups.map(g => {
+        g.items.sort((a, b) => {
+          if (a.siteOrder !== b.siteOrder) return a.siteOrder - b.siteOrder;
+          return (a.line.name || '').localeCompare(b.line.name || '', 'he');
+        });
+        const hdr = showHeaders
+          ? `<tr class="cat-header-row"><td colspan="4" class="cat-header-cell">📂 ${esc(g.cat)} <span class="cat-cnt">(${g.items.length})</span></td></tr>`
+          : '';
+        return hdr + g.items.map(e => renderRow(e.line, ++seq)).join('');
+      }).join('');
+    };
+
+    const initialSort = (() => {
+      try { return localStorage.getItem('myfam_print_sort') === 'alpha' ? 'alpha' : 'category'; } catch (_) { return 'category'; }
+    })();
+
+    const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+    const totalQty = lines.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
+    const categoryRowsHtml = buildCategoryRows();
+    const alphaRowsHtml = buildAlphaRows();
+    const rowsHtml = initialSort === 'alpha' ? alphaRowsHtml : categoryRowsHtml;
 
     const printHtml = `
       <!DOCTYPE html>
@@ -6697,6 +6787,12 @@ function showToast(msg, type = 'success') {
           .prod-name { font-size: 15px; font-weight: 600; color: #0f172a; }
           .prod-name-multi { color: #000; font-weight: 700; }
 
+          /* שורת כותרת מחלקה (נושא) */
+          .cat-header-row td.cat-header-cell { background: #eef7f1 !important; color: #166534; font-weight: 800; font-size: 13.5px; padding: 6px 10px; border-top: 2px solid #86efac; border-bottom: 1.5px solid #86efac; text-align: right; }
+          .cat-cnt { font-weight: 600; font-size: 12px; color: #15803d; margin-right: 4px; }
+          body.dense .cat-header-row td.cat-header-cell { padding: 3px 6px !important; font-size: 12px !important; }
+          .toolbar-select { padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; color: #1e293b; font-weight: 600; cursor: pointer; }
+
           /* מספר סידורי - קטן ממש ובצד */
           .col-num { width: 28px; text-align: center; font-size: 10px; color: #94a3b8; font-weight: normal; }
 
@@ -6750,6 +6846,13 @@ function showToast(msg, type = 'success') {
           <!-- סרגל כפתורים עליון (אינו מודפס) -->
           <div class="toolbar no-print">
             <div class="toolbar-options">
+              <label class="toolbar-label">
+                <span>מיון:</span>
+                <select id="sel-sort" class="toolbar-select">
+                  <option value="category"${initialSort === 'category' ? ' selected' : ''}>לפי מחלקות (סדר האתר)</option>
+                  <option value="alpha"${initialSort === 'alpha' ? ' selected' : ''}>לפי סדר א'-ב'</option>
+                </select>
+              </label>
               <label class="toolbar-label">
                 <input type="checkbox" id="chk-images" checked>
                 <span>הצג תמונות מוצרים</span>
@@ -6820,11 +6923,25 @@ function showToast(msg, type = 'success') {
         const btnPrint = doc.querySelector('.print-now-btn');
         if (btnPrint) btnPrint.onclick = () => printWin.print();
 
-        doc.querySelectorAll('img.prod-thumb').forEach(img => {
-          img.onerror = () => {
-            img.outerHTML = '<div class="no-img-box">📦</div>';
+        const bindThumbFallback = () => {
+          doc.querySelectorAll('img.prod-thumb').forEach(img => {
+            img.onerror = () => {
+              img.outerHTML = '<div class="no-img-box">📦</div>';
+            };
+          });
+        };
+        bindThumbFallback();
+
+        const selSort = doc.getElementById('sel-sort');
+        const tbodyEl = doc.querySelector('tbody');
+        if (selSort && tbodyEl) {
+          selSort.onchange = () => {
+            const mode = selSort.value === 'alpha' ? 'alpha' : 'category';
+            tbodyEl.innerHTML = mode === 'alpha' ? alphaRowsHtml : categoryRowsHtml;
+            bindThumbFallback();
+            try { localStorage.setItem('myfam_print_sort', mode); } catch (e) {}
           };
-        });
+        }
 
         const chkImg = doc.getElementById('chk-images');
         if (chkImg) {
