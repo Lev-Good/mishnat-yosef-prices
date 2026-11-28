@@ -7026,20 +7026,37 @@ function showToast(msg, type = 'success') {
     const validOrders = [...state.history].filter(o => o.items && o.items.length);
     const c = counts();
 
-    // אגרגציית כל המוצרים
+    // אגרגציית כל המוצרים + חישוב הוצאות
+    const resolveHistItemPrice = it => {
+      const direct = parseFloat(it && it.price);
+      if (Number.isFinite(direct) && direct > 0) return direct;
+      const byPid = it && it.pid != null ? parseFloat(itemPrices['p' + it.pid]) : 0;
+      if (Number.isFinite(byPid) && byPid > 0) return byPid;
+      const byKey = it && it.key ? parseFloat(itemPrices[it.key]) : 0;
+      if (Number.isFinite(byKey) && byKey > 0) return byKey;
+      return 0;
+    };
+    const fmtShekel = (v, decimals = 2) => '₪' + (Number(v) || 0).toLocaleString('he-IL', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+
     const prodMap = new Map();
     let totalItemsPurchased = 0;
+    let totalSpendAll = 0;
+    let ordersWithPriceCount = 0;
 
     validOrders.forEach(o => {
       const orderDate = o.date ? new Date(o.date) : null;
       const dateStr = orderDate && !isNaN(orderDate.getTime()) ? orderDate.toLocaleDateString('he-IL') : '';
       const weekName = o.week || `מכירה ${o.saleId || ''}`;
+      let orderSpend = 0;
 
       o.items.forEach(it => {
         if (!it.name) return;
         const key = it.key || norm(it.name);
         const qty = Number(it.qty) || 1;
+        const unitPrice = resolveHistItemPrice(it);
+        const lineSpend = unitPrice * qty;
         totalItemsPurchased += qty;
+        orderSpend += lineSpend;
 
         let p = prodMap.get(key);
         if (!p) {
@@ -7049,6 +7066,7 @@ function showToast(msg, type = 'success') {
             pid: it.pid,
             orderCount: 0,
             totalQty: 0,
+            totalSpend: 0,
             sales: [],
             isFixed: isFixed(key, c)
           };
@@ -7056,9 +7074,17 @@ function showToast(msg, type = 'success') {
         }
         p.orderCount++;
         p.totalQty += qty;
-        p.sales.push({ week: weekName, date: dateStr, qty });
+        p.totalSpend += lineSpend;
+        p.sales.push({ week: weekName, date: dateStr, qty, price: unitPrice });
       });
+
+      if (orderSpend > 0) {
+        totalSpendAll += orderSpend;
+        ordersWithPriceCount++;
+      }
     });
+
+    const avgOrderSpend = ordersWithPriceCount > 0 ? (totalSpendAll / ordersWithPriceCount) : 0;
 
     const allProducts = [...prodMap.values()];
     const fixedProductsCount = allProducts.filter(p => p.isFixed).length;
@@ -7086,6 +7112,8 @@ function showToast(msg, type = 'success') {
         filteredProducts.sort((a, b) => b.orderCount - a.orderCount || b.totalQty - a.totalQty);
       } else if (sortBy === 'qty') {
         filteredProducts.sort((a, b) => b.totalQty - a.totalQty || b.orderCount - a.orderCount);
+      } else if (sortBy === 'spend') {
+        filteredProducts.sort((a, b) => b.totalSpend - a.totalSpend || b.orderCount - a.orderCount);
       } else if (sortBy === 'name') {
         filteredProducts.sort((a, b) => a.name.localeCompare(b.name, 'he'));
       }
@@ -7111,7 +7139,8 @@ function showToast(msg, type = 'success') {
                   <th style="width:36px;text-align:center;">קבוע</th>
                   <th>שם המוצר</th>
                   <th style="text-align:center;width:95px;">מספר הזמנות</th>
-                  <th style="text-align:center;width:90px;">סה"כ כמות</th>
+                  <th style="text-align:center;width:85px;">סה"כ כמות</th>
+                  <th style="text-align:center;width:95px;">סה"כ הוצאה</th>
                   <th>מכירה אחרונה</th>
                 </tr>
               </thead>
@@ -7138,6 +7167,9 @@ function showToast(msg, type = 'success') {
                       <td style="text-align:center;">
                         <span class="myfam-hist-qty">${p.totalQty} יח'</span>
                       </td>
+                      <td style="text-align:center;font-weight:700;color:#065f46;font-variant-numeric:tabular-nums;">
+                        ${p.totalSpend > 0 ? fmtShekel(p.totalSpend) : '—'}
+                      </td>
                       <td style="color:#64748b;font-size:12px;">${lastInfo}</td>
                     </tr>
                   `;
@@ -7157,6 +7189,7 @@ function showToast(msg, type = 'success') {
           const dt = o.date ? new Date(o.date) : null;
           const dtFmt = dt && !isNaN(dt.getTime()) ? dt.toLocaleDateString('he-IL', { year:'numeric', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
           const totalOrderQty = o.items.reduce((s, it) => s + (Number(it.qty) || 1), 0);
+          const totalOrderSpend = o.items.reduce((s, it) => s + resolveHistItemPrice(it) * (Number(it.qty) || 1), 0);
           return `
             <div class="myfam-hist-order-card" data-order-id="${esc(o.id)}">
               <div class="myfam-hist-order-head">
@@ -7165,6 +7198,7 @@ function showToast(msg, type = 'success') {
                   <b>${esc(o.week || 'מכירה')}</b>
                   ${dtFmt ? `<span class="myfam-hist-order-date">${dtFmt}</span>` : ''}
                   <span class="myfam-hist-pill pill-gray">${o.items.length} מוצרים · ${totalOrderQty} יח'</span>
+                  ${totalOrderSpend > 0 ? `<span class="myfam-hist-pill pill-green" style="font-variant-numeric:tabular-nums;">סה"כ ${fmtShekel(totalOrderSpend)}</span>` : ''}
                 </div>
                 <div class="myfam-hist-order-actions">
                   <button class="myfam-hist-print-order-btn myfam-hist-compare-order-btn" data-compare-ord="${esc(o.id)}" title="השווה מחירי הזמנה זו מול רשתות השיווק">
@@ -7180,12 +7214,21 @@ function showToast(msg, type = 'success') {
               </div>
               <div class="myfam-hist-order-body">
                 <div class="myfam-hist-order-grid">
-                  ${o.items.map(it => `
+                  ${o.items.map(it => {
+                    const qty = Number(it.qty) || 1;
+                    const up = resolveHistItemPrice(it);
+                    const lineTotal = up * qty;
+                    const priceTip = qty > 1 && up > 0 ? `${fmtShekel(up)} ליחידה` : '';
+                    return `
                     <div class="myfam-hist-order-item">
                       <span class="myfam-hist-item-name">${esc(it.name)}</span>
-                      <span class="myfam-hist-item-qty">× ${it.qty}</span>
+                      <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">
+                        <span class="myfam-hist-item-qty">× ${qty}</span>
+                        ${lineTotal > 0 ? `<span class="myfam-hist-item-price" style="font-size:12px;font-weight:700;color:#065f46;font-variant-numeric:tabular-nums;"${priceTip ? ` title="${esc(priceTip)}"` : ''}>${fmtShekel(lineTotal)}</span>` : ''}
+                      </span>
                     </div>
-                  `).join('')}
+                  `;
+                  }).join('')}
                 </div>
               </div>
             </div>
@@ -7234,6 +7277,12 @@ function showToast(msg, type = 'success') {
               <span class="myfam-hist-stat-num" style="color:#7c3aed;">${totalItemsPurchased}</span>
               <span class="myfam-hist-stat-lbl">סה"כ יחידות מוצרים</span>
             </div>
+            ${totalSpendAll > 0 ? `
+              <div class="myfam-hist-stat-card">
+                <span class="myfam-hist-stat-num" style="color:#065f46;font-variant-numeric:tabular-nums;">${fmtShekel(totalSpendAll, 0)}</span>
+                <span class="myfam-hist-stat-lbl">סה"כ הוצאה (ממוצע ${fmtShekel(avgOrderSpend, 0)} להזמנה)</span>
+              </div>
+            ` : ''}
             ${topProduct ? `
               <div class="myfam-hist-stat-card myfam-hist-stat-top">
                 <span class="myfam-hist-stat-num" style="font-size:15px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(topProduct.name)}">${esc(topProduct.name)}</span>
@@ -7273,6 +7322,7 @@ function showToast(msg, type = 'success') {
                     <select id="myfam-hist-sort">
                       <option value="orders" ${sortBy === 'orders' ? 'selected' : ''}>הכי הרבה הזמנות</option>
                       <option value="qty" ${sortBy === 'qty' ? 'selected' : ''}>כמות יחידות מצטברת</option>
+                      <option value="spend" ${sortBy === 'spend' ? 'selected' : ''}>סה"כ הוצאה (ש"ח)</option>
                       <option value="name" ${sortBy === 'name' ? 'selected' : ''}>לפי שם (א-ב)</option>
                     </select>
                   </div>
