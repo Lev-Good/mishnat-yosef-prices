@@ -1980,6 +1980,16 @@
     "itemSalesId": 5126
   },
   {
+    "id": 1155,
+    "name": "פאזל רצפה 48 חלקים - חנוכה",
+    "unitText": "",
+    "description": "גודל הפאזל 48*32 ס\"מ",
+    "price": 11.6,
+    "category": "דמי חנוכה ומוצרי חשמל וטקסטיל",
+    "subCategory": "",
+    "itemSalesId": 1155
+  },
+  {
     "id": 14174,
     "name": "משחק טריוויה - חנוכה",
     "unitText": "",

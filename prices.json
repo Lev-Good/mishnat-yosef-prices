@@ -4494,16 +4494,11 @@
       "נשנושים איירביס - בייגל בייגל (50 גר')"
     ],
     "supermarketPrice": 8.9,
-    "chains": {
-      "osherAd": null,
-      "ramiLevy": 8.9,
-      "yeshHesed": null,
-      "netoChisachon": null
-    },
-    "lastVerified": "2026-11-16",
-    "matchedName": "נשנושים אייר ביס חטיף אפוי בטעם בצל בייגל בייגל 50 גרם",
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "נשנושים אייר ביס חטיף אפוי בטעם בצל 50 גרם",
     "source": "google_search",
-    "sourceLabel": "סופר-פארם / רמי לוי"
+    "sourceLabel": "סופר-פארם / פארם"
   },
   {
     "id": "my_8152",
@@ -8992,8 +8987,9 @@
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-11-22",
-    "matchedName": "קורנפלקס רמי לוי, 750 גרם"
+    "lastVerified": "2026-12-05",
+    "matchedName": "קורנפלקס רמי לוי, 750 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_9648",
@@ -9901,12 +9897,12 @@
     "aliases": [
       "ענבים ירוקים בסלסלה - חו\"ל {מ.מ}"
     ],
-    "supermarketPrice": 19.9,
+    "supermarketPrice": 12,
     "chains": {},
-    "lastVerified": "2026-11-27",
-    "matchedName": "ענבים ירוקים בסלסלה 500 גרם",
+    "lastVerified": "2026-12-05",
+    "matchedName": "ענבים ירוקים בסלסלה חו\"ל 500 גרם",
     "source": "google_search",
-    "sourceLabel": "שופרסל / אתרי פירות וירקות",
+    "sourceLabel": "רשתות מזון ופירות",
     "isEquivalentBrand": true
   },
   {
@@ -11374,9 +11370,8 @@
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-11-27",
-    "matchedName": "בית חנוכיה ענק מתקפל עם ארובה 19 41 60",
-    "isEquivalentBrand": true
+    "lastVerified": "2026-12-05",
+    "matchedName": "בית חנוכיה ענק"
   },
   {
     "id": "my_8306",
@@ -13419,5 +13414,213 @@
     "source": "google_search",
     "sourceLabel": "רמי לוי / שופרסל",
     "isEquivalentBrand": true
+  },
+  {
+    "id": "my_122",
+    "name": "לפתניות 25 יח",
+    "aliases": [
+      "לפתניות 25 יח"
+    ],
+    "supermarketPrice": 2.7,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": 2.9,
+      "shaareiRevaha": 2.5,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2026-12-05",
+    "matchedName": "לפתניות עבות במיוחד שמאי, 25 יחידות",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_54",
+    "name": "עלי נענע {לנדא}",
+    "aliases": [
+      "עלי נענע {לנדא}"
+    ],
+    "supermarketPrice": 6.8,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 6.8,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2026-12-05",
+    "matchedName": "נענע שקית חסלט 70 גרם",
+    "source": "google_search",
+    "sourceLabel": "רמי לוי / שיווק השקמה",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_5000",
+    "name": "מיקס מיני קורנפלקס מצופה שוקולד חלב - כרמית {מ.מ.} 55 גרם",
+    "aliases": [
+      "מיקס מיני קורנפלקס מצופה שוקולד חלב - כרמית {מ.מ.}"
+    ],
+    "supermarketPrice": 6.9,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "MIX קורנפלקס שוקולד חלב ללא גלוטן כרמית 55 גרם",
+    "source": "google_search",
+    "sourceLabel": "סופר-פארם / חנויות מובחרות"
+  },
+  {
+    "id": "my_5180",
+    "name": "רביעיית לבן - טרה 125*4  גרם",
+    "aliases": [
+      "רביעיית לבן - טרה"
+    ],
+    "supermarketPrice": 13,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "רביעיית מעדן וניל / לבן טרה 125*4 גרם",
+    "source": "google_search",
+    "sourceLabel": "טרי על הבוקר / רשתות מזון"
+  },
+  {
+    "id": "my_680",
+    "name": "קרטון ביסקוויט פתיבר 1.6 קילו קייטי {מ.מ.}",
+    "aliases": [
+      "קרטון ביסקוויט פתיבר 1.6 קילו קייטי {מ.מ.}"
+    ],
+    "supermarketPrice": 30.34,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 30.34,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2026-12-05",
+    "matchedName": "אסם פתיבר קלאסי 1.5 ק\"ג",
+    "source": "google_search",
+    "sourceLabel": "רמי לוי / סופרמרקטים",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_11909",
+    "name": "מתקן חבל כביסה נשלף - פתרון ייבוש חסכוני במקום",
+    "aliases": [
+      "מתקן חבל כביסה נשלף - פתרון ייבוש חסכוני במקום"
+    ],
+    "supermarketPrice": 49.9,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "מתקן חבל כביסה נשלף אוטומטי",
+    "source": "google_search",
+    "sourceLabel": "זאפ / חנויות רשת",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_6199",
+    "name": "שמיכת פוך איכותית במיוחד - קייטי סדרת דרימס 600 גרם",
+    "aliases": [
+      "שמיכת פוך איכותית במיוחד - קייטי סדרת דרימס"
+    ],
+    "supermarketPrice": 249,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "שמיכת פוך דגם DREAM יחיד 600 גרם למ\"ר",
+    "source": "google_search",
+    "sourceLabel": "אתרי מותגים / טקסטיל",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_14174",
+    "name": "משחק טריוויה - חנוכה",
+    "aliases": [
+      "משחק טריוויה - חנוכה"
+    ],
+    "supermarketPrice": 23.91,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "משחק טריוויה חנוכה ישראטויס",
+    "source": "google_search",
+    "sourceLabel": "סטימצקי / חנויות צעצועים"
+  },
+  {
+    "id": "my_14170",
+    "name": "משחק קלפים אונו (UNO)",
+    "aliases": [
+      "משחק קלפים אונו (UNO)"
+    ],
+    "supermarketPrice": 34.9,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "משחק קלפים אונו UNO מבית Mattel",
+    "source": "google_search",
+    "sourceLabel": "KSP / צעצועים / פארם"
+  },
+  {
+    "id": "my_11091",
+    "name": "משחק מסלול מכוניות",
+    "aliases": [
+      "משחק מסלול מכוניות"
+    ],
+    "supermarketPrice": 110,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "מסלול מרוץ מכוניות אקסטרים 360 3 ב-1 + מכונית - Bburago",
+    "source": "google_search",
+    "sourceLabel": "זאפ / חנויות צעצועים",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_12001",
+    "name": "רכב משטרה קומנדו  - Power Planet",
+    "aliases": [
+      "רכב משטרה קומנדו  - Power Planet"
+    ],
+    "supermarketPrice": 45,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "רכב משטרה / ואן קומנדו Power Planet",
+    "source": "google_search",
+    "sourceLabel": "סופר-פארם / אתרי צעצועים"
+  },
+  {
+    "id": "my_12031",
+    "name": "סקווישי דונאטס/ סופגניה",
+    "aliases": [
+      "סקווישי דונאטס/ סופגניה"
+    ],
+    "supermarketPrice": 19.8,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "סקווישי סופגניה / דונאטס slow rising",
+    "source": "google_search",
+    "sourceLabel": "חנויות צעצועים ואתרים בישראל",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_2165",
+    "name": "ספאטון {124} {איסוף כמוצר בודד} מ.מ. 20 מ\"ל",
+    "aliases": [
+      "ספאטון {124} {איסוף כמוצר בודד} מ.מ."
+    ],
+    "supermarketPrice": 66.9,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "ספאטון 100% טבעי תוסף ברזל (28 שקיות / 20 מ\"ל לשקית)",
+    "source": "google_search",
+    "sourceLabel": "סופר-פארם / ביו גאיה"
+  },
+  {
+    "id": "my_173",
+    "name": "גרעיני תירס מוקפאים - קייטי 1 קילו",
+    "aliases": [
+      "גרעיני תירס מוקפאים - קייטי"
+    ],
+    "supermarketPrice": 12.9,
+    "chains": {},
+    "lastVerified": "2026-12-05",
+    "matchedName": "גרעיני תירס קפואים - קייטי 1 ק\"ג",
+    "source": "google_search",
+    "sourceLabel": "אתרי השוואת מחירים / סופר"
   }
 ]
