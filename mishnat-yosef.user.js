@@ -503,6 +503,34 @@ if (typeof window.__MY_T === 'undefined') {
   /* מעקב אחר קטלוגי מכירות שהוצעו בפועל (כדי להבחין בין דילוג מכוון למוצר שלא הוצע במכירה, כגון מוצרי חגים) */
   let saleCatalogs = jget('sale_catalogs', {});
   let saleCatalogSaveTimer = null;
+  function getProductSaleFrequency(key) {
+    if (!key || prefs.showFrequency === false) return null;
+    const entries = Object.values(saleCatalogs || {})
+      .filter(cat => cat && Array.isArray(cat.keys) && cat.keys.length > 0)
+      .sort((a, b) => (b.t || 0) - (a.t || 0))
+      .slice(0, 12);
+    const total = entries.length;
+    if (total < 4) return null;
+    let appeared = 0;
+    for (let i = 0; i < total; i++) {
+      if (entries[i].keys.includes(key)) appeared++;
+    }
+    const ratio = appeared / total;
+    if (ratio >= 0.75) return null; // נמכר כמעט כל שבוע — אין צורך לסמן
+    if (ratio <= 0.25) {
+      return {
+        label: '📅 לעיתים רחוקות',
+        title: `מוצר זה הופיע ב-${appeared} מתוך ${total} המכירות האחרונות שנרשמו`,
+        cls: 'rare'
+      };
+    }
+    return {
+      label: '📅 לא בכל מכירה',
+      title: `מוצר זה הופיע ב-${appeared} מתוך ${total} המכירות האחרונות שנרשמו`,
+      cls: 'occasional'
+    };
+  }
+
   function recordSaleCatalogKeys(saleId, keys) {
     if (saleId == null || !Array.isArray(keys) || !keys.length) return;
     const sid = String(saleId);
@@ -1605,9 +1633,11 @@ function showToast(msg, type = 'success') {
       const isHistItem = leaf.getAttribute('data-myhist') === '1';
       const suppressHistDecorations = onHistoryPage || isHistItem;
       const n = c[key]?.count || 0, fx = isFixed(key, c);
-      cd.classList.toggle('myfam-fixed', !suppressHistDecorations && fx);
-      cd.classList.toggle('myfam-seen', !suppressHistDecorations && n > 0 && !fx);
-      cd.classList.toggle('myfam-fill', !suppressHistDecorations && (fx ? prefs.fixedFill : (n > 0 && prefs.seenFill)));
+      const showFixedHl = !suppressHistDecorations && fx && prefs.fixedFill !== 'none';
+      const showSeenHl = !suppressHistDecorations && n > 0 && !fx && prefs.seenFill !== 'none';
+      cd.classList.toggle('myfam-fixed', showFixedHl);
+      cd.classList.toggle('myfam-seen', showSeenHl);
+      cd.classList.toggle('myfam-fill', (showFixedHl && prefs.fixedFill === true) || (showSeenHl && prefs.seenFill === true));
       const show = filter === 'all' || (filter === 'seen' && n > 0) || (filter === 'fixed' && fx);
       cd.classList.toggle('myfam-hide', !show);
       if (cd === leaf) return;
@@ -1652,6 +1682,23 @@ function showToast(msg, type = 'success') {
       // כפתור הערות קהילה על כרטיס המוצר (פעיל רק כששרת ההערות מוגדר, אפס עומס)
       if (!isTableRow && !suppressHistDecorations && getCommentsApiBase()) {
         attachCommentButtonToCard(cd, cardHost, key, (leaf.textContent || '').trim());
+      }
+
+      // אינדיקציה לתדירות מכירה — מוצגת רק למוצרים שאינם נמכרים בכל שבוע
+      const freqInfo = (!isTableRow && !suppressHistDecorations) ? getProductSaleFrequency(key) : null;
+      let freqTag = cd.querySelector('.myfam-freq-tag');
+      if (freqInfo) {
+        if (!freqTag) {
+          freqTag = document.createElement('div');
+          freqTag.className = 'myfam-freq-tag';
+          cardHost.appendChild(freqTag);
+        }
+        const targetFreqCls = 'myfam-freq-tag ' + freqInfo.cls;
+        if (freqTag.className !== targetFreqCls) freqTag.className = targetFreqCls;
+        if (freqTag.textContent !== freqInfo.label) freqTag.textContent = freqInfo.label;
+        if (freqTag.title !== freqInfo.title) freqTag.title = freqInfo.title;
+      } else if (freqTag) {
+        freqTag.remove();
       }
 
       // שמירת תמונת המוצר רק אם אינה שמורה כבר (חוסך סריקות מיותרות)
@@ -1877,6 +1924,7 @@ function showToast(msg, type = 'success') {
     $$('.myfam-tag').forEach(t => { if (!region.contains(t) || !t.closest('.myfam-card')) t.remove(); });
     $$('.myfam-starbtn').forEach(s => { if (!region.contains(s) || !s.closest('.myfam-card')) s.remove(); });
     $$('.myfam-cmt-btn').forEach(b => { if (!region.contains(b) || !b.closest('.myfam-card')) b.remove(); });
+    $$('.myfam-freq-tag').forEach(t => { if (!region.contains(t) || !t.closest('.myfam-card')) t.remove(); });
     $$('.myfam-price-comp-tag').forEach(t => { if (!region.contains(t) || !t.closest('.myfam-card')) t.remove(); });
 
     // עדכון כפתורי וסרגל הסינון בתפריט
@@ -7626,13 +7674,17 @@ function showToast(msg, type = 'success') {
         <div class="myfam-row">
           <span>הוזמן בעבר:</span>
           <input type="color" id="mf-seenColor" class="myfam-color-pick">
-          <select id="mf-seenFill" class="myfam-select-box"><option value="0">מסגרת בלבד</option><option value="1">צביעת כל הכרטיס</option></select>
+          <select id="mf-seenFill" class="myfam-select-box"><option value="0">מסגרת בלבד</option><option value="1">צביעת כל הכרטיס</option><option value="2">ללא הדגשה (כבוי)</option></select>
         </div>
         <div class="myfam-row">
           <span>מוצר קבוע:</span>
           <input type="color" id="mf-fixedColor" class="myfam-color-pick">
-          <select id="mf-fixedFill" class="myfam-select-box"><option value="0">מסגרת בלבד</option><option value="1">צביעת כל הכרטיס</option></select>
+          <select id="mf-fixedFill" class="myfam-select-box"><option value="0">מסגרת בלבד</option><option value="1">צביעת כל הכרטיס</option><option value="2">ללא הדגשה (כבוי)</option></select>
         </div>
+        <label class="myfam-row" style="margin-top:8px;cursor:pointer;font-size:12.5px;color:#334155;">
+          <input type="checkbox" id="mf-showFrequency" style="width:15px;height:15px;accent-color:#2e9e5b;cursor:pointer;">
+          <span>הצג אינדיקציה על מוצרים שאינם נמכרים בכל שבוע</span>
+        </label>
         <div class="myfam-row" style="margin-top:10px;">
           <span>טווח סימון היסטוריה וקבועים:</span>
           <select id="mf-historyWindow" class="myfam-select-box" style="flex:1;">
@@ -7772,7 +7824,10 @@ function showToast(msg, type = 'success') {
     const g = id => $('#' + id, m);
     const fill = () => {
       g('mf-seenColor').value = prefs.seenColor; g('mf-fixedColor').value = prefs.fixedColor;
-      g('mf-seenFill').value = prefs.seenFill ? '1' : '0'; g('mf-fixedFill').value = prefs.fixedFill ? '1' : '0';
+      g('mf-seenFill').value = prefs.seenFill === 'none' ? '2' : (prefs.seenFill ? '1' : '0');
+      g('mf-fixedFill').value = prefs.fixedFill === 'none' ? '2' : (prefs.fixedFill ? '1' : '0');
+      const freqCb = g('mf-showFrequency');
+      if (freqCb) freqCb.checked = prefs.showFrequency !== false;
       const hwSel = g('mf-historyWindow');
       if (hwSel) hwSel.value = String(typeof prefs.historyWindow === 'number' ? prefs.historyWindow : 6);
       const selChains = (Array.isArray(prefs.selectedChains) && prefs.selectedChains.length)
@@ -7925,12 +7980,14 @@ function showToast(msg, type = 'success') {
     g('mf-budget-target').oninput = saveBudgetSettings;
 
     const upd = rerender => {
+      const parseFillVal = v => v === '2' ? 'none' : (v === '1');
       prefs = { 
         ...prefs,
         seenColor: g('mf-seenColor').value, 
         fixedColor: g('mf-fixedColor').value,
-        seenFill: g('mf-seenFill').value === '1', 
-        fixedFill: g('mf-fixedFill').value === '1' 
+        seenFill: parseFillVal(g('mf-seenFill').value), 
+        fixedFill: parseFillVal(g('mf-fixedFill').value),
+        showFrequency: g('mf-showFrequency') ? g('mf-showFrequency').checked : true
       };
       jset('prefs', prefs);
       syncSaveGoogle({ myfam_prefs: prefs });
@@ -7941,6 +7998,7 @@ function showToast(msg, type = 'success') {
     g('mf-fixedColor').oninput = () => upd(false);
     g('mf-seenFill').onchange = () => upd(true);
     g('mf-fixedFill').onchange = () => upd(true);
+    if (g('mf-showFrequency')) g('mf-showFrequency').onchange = () => upd(true);
     g('mf-reset').onclick = () => { 
       prefs = { ...PREF_DEFAULT }; 
       jset('prefs', prefs); 
@@ -8425,6 +8483,10 @@ function showToast(msg, type = 'success') {
       .myfam-card:hover .myfam-cmt-btn, .myfam-cmt-btn.has-comments{opacity:1}
       .myfam-cmt-btn.has-comments{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
       .myfam-cmt-btn:hover{background:#dbeafe;border-color:#60a5fa;color:#1e40af;opacity:1}
+
+      .myfam-freq-tag{position:absolute;top:8px;left:10px;z-index:4;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.2;direction:rtl;cursor:help;box-shadow:0 1px 3px rgba(15,23,42,0.1);pointer-events:auto}
+      .myfam-freq-tag.occasional{background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd}
+      .myfam-freq-tag.rare{background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff}
 
       #myfam-chat-popover{position:fixed;bottom:18px;left:18px;z-index:100004;width:min(380px,calc(100vw - 28px));max-height:min(540px,calc(100vh - 36px));background:#fff;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,0.22);display:flex;flex-direction:column;overflow:hidden;direction:rtl;font-family:sans-serif}
       .myfam-chat-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
@@ -9151,7 +9213,7 @@ function showToast(msg, type = 'success') {
         const node = m.addedNodes[i];
         if (node.nodeType === 1) {
           // התעלם מכל אלמנט פנימי של התוסף עצמו
-          if (node.closest?.('#myfam-panel, #myfam-body, #myfam-modal, #myfam-whatsnew-modal, #myfam-budget-modal, #myfam-forgotten-modal, #myfam-savings-modal, #myfam-chat-popover, #myfam-toast, .myfam-tag, .myfam-starbtn, .myfam-cmt-btn, .myfam-price-comp-tag')) continue;
+          if (node.closest?.('#myfam-panel, #myfam-body, #myfam-modal, #myfam-whatsnew-modal, #myfam-budget-modal, #myfam-forgotten-modal, #myfam-savings-modal, #myfam-chat-popover, #myfam-toast, .myfam-tag, .myfam-starbtn, .myfam-cmt-btn, .myfam-freq-tag, .myfam-price-comp-tag')) continue;
           // התעלם מכל שינוי בתוך אזורי סל הקניות, עמודה צדדית, כותרות וניווט
           if (node.closest?.('header, nav, footer, #cart, [id*="cart" i], [class*="cart" i], [class*="basket" i], [class*="drawer" i], aside, dialog')) continue;
           // התעלם משינויים פנימיים בכרטיסי מוצר קיימים (למשל כפתור הוסף לסל או שליטת כמויות)
@@ -9646,16 +9708,44 @@ function showToast(msg, type = 'success') {
       }
       inFlight = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'שולח…';
+      submitBtn.textContent = 'שולח… נא להמתין';
       try {
-        const resp = await fetch(`${base}/api/contact`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Client-Id': getCommentsClientId() },
-          body: JSON.stringify({ category, senderName, replyTo, message, appVersion: APP_VERSION })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || !data.ok) {
-          errEl.textContent = data.error || 'שגיאה בשליחת הפנייה. נסה שוב.';
+        const contactPayload = { category, senderName, replyTo, message, appVersion: APP_VERSION };
+        const clientId = getCommentsClientId();
+        let ok = false, status = 0, data = {};
+
+        // שליחה מועדפת דרך Service Worker של התוסף (חסינה לבעיות CORS / סינון דף)
+        if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function') {
+          const bgRes = await new Promise(resolve => {
+            try {
+              chrome.runtime.sendMessage(
+                { type: 'sendContact', url: `${base}/api/contact`, clientId, payload: contactPayload },
+                res => resolve(chrome.runtime.lastError ? null : res)
+              );
+            } catch (_) { resolve(null); }
+          });
+          if (bgRes && typeof bgRes === 'object' && bgRes.status > 0) {
+            ok = Boolean(bgRes.ok);
+            status = Number(bgRes.status) || 0;
+            data = bgRes.data || {};
+          }
+        }
+
+        if (status === 0) {
+          const resp = await fetch(`${base}/api/contact`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Client-Id': clientId },
+            body: JSON.stringify(contactPayload)
+          });
+          ok = resp.ok;
+          status = resp.status;
+          data = await resp.json().catch(() => ({}));
+        }
+
+        if (!ok) {
+          errEl.textContent = status === 429
+            ? 'הפנייה הקודמת כבר התקבלה! ניתן לשלוח פנייה נוספת בעוד שעה.'
+            : (data.error || 'שגיאה בשליחת הפנייה. נסה שוב בעוד רגע.');
           errEl.style.display = 'block';
           inFlight = false;
           submitBtn.disabled = false;
@@ -9665,7 +9755,7 @@ function showToast(msg, type = 'success') {
         close();
         showToast('הפנייה נשלחה למפתח בהצלחה! תודה רבה 🙏', 'success');
       } catch (_) {
-        errEl.textContent = 'שגיאת תקשורת. נסה שוב בעוד רגע.';
+        errEl.textContent = 'שגיאת תקשורת. אם לחצת כבר פעם אחת, ייתכן שהפנייה התקבלה — המתן רגע לפני ניסיון נוסף.';
         errEl.style.display = 'block';
         inFlight = false;
         submitBtn.disabled = false;

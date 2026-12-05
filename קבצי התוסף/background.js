@@ -340,6 +340,31 @@ chrome.runtime.onMessage.addListener((m, s, send) => {
     return true;
   }
 
+  if (m.type === 'sendContact') {
+    (async () => {
+      try {
+        const url = String(m.url || '').trim();
+        if (!url.startsWith('https://mishnat-yosef-comments.lev-tov-digital.workers.dev/')) {
+          safeSend({ ok: false, status: 400, error: 'כתובת שרת לא תקינה' });
+          return;
+        }
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Client-Id': String(m.clientId || '')
+          },
+          body: JSON.stringify(m.payload || {})
+        });
+        const data = await resp.json().catch(() => ({}));
+        safeSend({ ok: resp.ok, status: resp.status, data });
+      } catch (err) {
+        safeSend({ ok: false, status: 0, error: String(err?.message || err) });
+      }
+    })();
+    return true;
+  }
+
   if (m.type === 'updateSalesMeta') {
     if (Array.isArray(m.sales) && m.sales.length) {
       chrome.storage.local.set({ last_known_sales: m.sales }, () => {
