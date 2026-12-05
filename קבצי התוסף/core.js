@@ -7,7 +7,7 @@
   const T = window.__MY_T;
 
   const APP_NAME = 'מוסיף למשנת';
-  const APP_VERSION = '0.7.2';
+  const APP_VERSION = '0.7.3';
   const ICONS = {
     info: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
     basket: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -7833,42 +7833,34 @@ function showToast(msg, type = 'success') {
 
         <div class="myfam-whatsnew-list">
           <div class="myfam-whatsnew-item">
-            <div class="myfam-whatsnew-item-icon" style="background:#ecfdf5;color:#059669;">⚡</div>
+            <div class="myfam-whatsnew-item-icon" style="background:#ecfdf5;color:#059669;">🎨</div>
             <div class="myfam-whatsnew-item-content">
-              <h4>מהירות שיא וביצועים חלקים</h4>
-              <p>פתרנו לחלוטין את בעיות האיטיות! הוספת והסרת מוצרים מהסל, עדכון כמויות וגלילה באתר מתבצעים כעת במהירות מיידית וללא שום השהיה.</p>
+              <h4>אפשרות לביטול מלא של הדגשת מוצרים קבועים והוזמנו בעבר</h4>
+              <p>מעדיפים דף נקי יותר לסריקה מהירה בעין? בהגדרות התוסף תחת <b>"מראה והדגשות צבעים"</b> תוכלו לבחור כעת <b>"ללא הדגשה (כבוי)"</b> עבור מוצרים שהוזמנו בעבר ו/או מוצרים קבועים — ולהסיר לחלוטין את המסגרת והצביעה מהכרטיסיות.</p>
             </div>
           </div>
 
           <div class="myfam-whatsnew-item">
-            <div class="myfam-whatsnew-item-icon" style="background:#eff6ff;color:#2563eb;">🧲</div>
+            <div class="myfam-whatsnew-item-icon" style="background:#f0f9ff;color:#0369a1;">📅</div>
             <div class="myfam-whatsnew-item-content">
-              <h4>גרירה חופשית של כפתור הסל הצף</h4>
-              <p>רוצים לשנות את מיקום הכפתור הירוק של התוסף? מעכשיו תוכלו ללחוץ עליו ולגרור אותו בחופשיות לכל מקום שנוח לכם במסך! המיקום יישמר אוטומטית.</p>
+              <h4>אינדיקציה לתדירות מכירת המוצר</h4>
+              <p>מוצרים שאינם מופיעים בכל מכירה שבועית מסומנים כעת בתגית עדינה (<b>"לא בכל מכירה"</b> / <b>"לעיתים רחוקות"</b>) לפי היסטוריית המכירות, כדי לעזור לכם להחליט כמה כדאי להזמין מראש. מוצרים שבועיים רגילים נשארים ללא תגית. ניתן לכבות או להדליק בהגדרות.</p>
             </div>
           </div>
 
           <div class="myfam-whatsnew-item">
-            <div class="myfam-whatsnew-item-icon" style="background:#fef3c7;color:#d97706;">🛒</div>
+            <div class="myfam-whatsnew-item-icon" style="background:#fef3c7;color:#d97706;">🖨️</div>
             <div class="myfam-whatsnew-item-content">
-              <h4>הוספת קבועים חכמה לפי הכמות הרגילה שלכם</h4>
-              <p>רגילים להזמין 2 יחידות (או יותר) מחלב או ממוצר קבוע אחר? בלחיצה על "הוסף קבועים לסל" התוסף יוסיף ישירות את הכמות שאתם רגילים להזמין ולא יחידה אחת בלבד.</p>
-            </div>
-          </div>
-
-          <div class="myfam-whatsnew-item">
-            <div class="myfam-whatsnew-item-icon" style="background:#f3e8ff;color:#7e22ce;">⚖️</div>
-            <div class="myfam-whatsnew-item-content">
-              <h4>השוואת מחירים מדויקת מול הרשתות</h4>
-              <p>שכללנו את אלגוריתם ההשוואה של מחירי רשתות השיווק: חישוב מדויק והוגן לפי יחידות משקל ומארזים (למשל השוואת מארז 1.5 ק"ג מול מחיר לק"ג ברשתות).</p>
+              <h4>רשימת הדפסה לפי מחלקות (בסדר האתר) ומחירים בהיסטוריה</h4>
+              <p>רשימת האיסוף להדפסה מסודרת כעת לפי מחלקות ובסדר ההופעה באתר (עם אפשרות מעבר מהיר לא'-ב'), ובהיסטוריית ההזמנות מוצגים מחירי המוצרים, סה"כ לכל הזמנה וממוצע הוצאה.</p>
             </div>
           </div>
 
           <div class="myfam-whatsnew-item">
             <div class="myfam-whatsnew-item-icon" style="background:#f1f5f9;color:#475569;">🛡️</div>
             <div class="myfam-whatsnew-item-content">
-              <h4>יציבות, תיקוני רשת וסנכרון משופר</h4>
-              <p>ביטול שגיאות רשת ברקע, התאמה מלאה לשינויים באתר משנת יוסף וחוויית קנייה מהירה, נוחה ואמינה.</p>
+              <h4>חיווי משופר בשליחת פנייה למפתח</h4>
+              <p>שדרגנו את שליחת הפניות מתוך התוסף למניעת הודעות שגיאה מיותרות ושליחות כפולות.</p>
             </div>
           </div>
         </div>
