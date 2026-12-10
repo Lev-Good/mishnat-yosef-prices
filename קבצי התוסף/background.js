@@ -56,8 +56,30 @@ function isUpgradeFrom065(prevVersion) {
   return false;
 }
 
+function getAdaptiveCheckPeriodMinutes(hasActiveNotifiedSale = false) {
+  try {
+    // חישוב יום ושעה בשעון ישראל: דגימה מהירה (5 דק') רק בחמישי בערב ושישי בבוקר, ורק אם טרם נמצאה מכירה פתוחה
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Jerusalem',
+      weekday: 'short',
+      hour: 'numeric',
+      hour12: false
+    }).formatToParts(new Date());
+    const wd = parts.find(p => p.type === 'weekday')?.value || '';
+    const hr = Number(parts.find(p => p.type === 'hour')?.value || 0);
+    const isOpeningWindow = (wd === 'Thu' && hr >= 18) || (wd === 'Fri' && hr < 10);
+    if (isOpeningWindow && !hasActiveNotifiedSale) return 5;
+  } catch (_) {}
+  return 30;
+}
+
+function scheduleNextSalesAlarm(hasActiveNotifiedSale = false) {
+  const period = getAdaptiveCheckPeriodMinutes(hasActiveNotifiedSale);
+  chrome.alarms.create('check_sales_periodic', { delayInMinutes: period, periodInMinutes: period });
+}
+
 chrome.runtime.onInstalled.addListener(details => {
-  chrome.alarms.create('check_sales_periodic', { periodInMinutes: 30 });
+  scheduleNextSalesAlarm(false);
   syncActionContextMenu();
 
   if (details && details.reason === 'update' && details.previousVersion) {
@@ -77,8 +99,9 @@ chrome.runtime.onInstalled.addListener(details => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
-  chrome.alarms.create('check_sales_periodic', { periodInMinutes: 30 });
+  scheduleNextSalesAlarm(false);
   syncActionContextMenu();
+  setTimeout(() => { checkSalesInBackground(); }, 10000);
 });
 
 if (chrome.contextMenus) {
@@ -167,15 +190,18 @@ async function checkSalesInBackground() {
     try {
       let resp = null;
       try {
-        resp = await fetch('https://mishnatyosef.org/api/profile/open_sales', {
-          credentials: 'include',
-          headers: { 'Accept': 'application/json' }
-        });
-      } catch (_) {
         resp = await fetch('https://v2.mishnatyosef.org/api/profile/open_sales', {
           credentials: 'include',
           headers: { 'Accept': 'application/json' }
         });
+      } catch (_) {}
+      if (!resp || !resp.ok) {
+        try {
+          resp = await fetch('https://mishnatyosef.org/api/profile/open_sales', {
+            credentials: 'include',
+            headers: { 'Accept': 'application/json' }
+          });
+        } catch (_) {}
       }
       if (resp && resp.ok) {
         const json = await resp.json();
@@ -245,8 +271,11 @@ async function checkSalesInBackground() {
     }
 
     chrome.storage.local.set({ sent_notifications: sent });
+    const hasRecentNotifiedStart = Object.keys(sent).some(k => k.startsWith('start_') && (now - Number(sent[k] || 0)) < 18 * 3600 * 1000);
+    scheduleNextSalesAlarm(hasRecentNotifiedStart);
   } catch (err) {
     console.warn('[myfam bg check sales]', err);
+    scheduleNextSalesAlarm(false);
   }
 }
 
