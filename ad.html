@@ -17,12 +17,15 @@
     }
     #ad-root {
       width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      display: block;
     }
     #ad-root img, #ad-root iframe, #ad-root ins, #ad-root div {
       max-width: 100% !important;
+    }
+    #ad-root img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
   </style>
 </head>
@@ -43,9 +46,18 @@
       let lastSentHeight = 0;
       function notifyParent() {
         try {
+          const imgs = root.querySelectorAll('img');
+          let loadedImg = false;
+          imgs.forEach(img => {
+            if (!img.dataset.ecHooked) {
+              img.dataset.ecHooked = '1';
+              img.addEventListener('load', notifyParent);
+            }
+            if (img.complete && img.naturalWidth > 0) loadedImg = true;
+          });
+          if (!loadedImg) return;
           const h = Math.ceil(Math.max(root.scrollHeight || 0, document.body.scrollHeight || 0));
-          const hasVisual = root.querySelector('img, iframe, a, canvas, video, svg') || (root.innerText || '').trim().length > 4;
-          if (hasVisual && h >= 24 && Math.abs(h - lastSentHeight) >= 4) {
+          if (h >= 24 && Math.abs(h - lastSentHeight) >= 4) {
             lastSentHeight = h;
             window.parent.postMessage({ type: 'myfam-ad-ready', uid: uid, slot: slot, height: h }, '*');
           }
