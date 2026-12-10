@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base target="_blank">
+  <title>חסות - מוסיף למשנת</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      direction: rtl;
+      text-align: center;
+    }
+    #ad-root {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #ad-root img, #ad-root iframe, #ad-root ins, #ad-root div {
+      max-width: 100% !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-root"></div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const rawSlot = (params.get('slot') || 'sidebar').toLowerCase();
+      const slot = ['sidebar', 'header', 'story'].includes(rawSlot) ? rawSlot : 'sidebar';
+      const uid = params.get('uid') || '';
+      const root = document.getElementById('ad-root');
+
+      let lastSentHeight = 0;
+      function notifyParent() {
+        try {
+          const h = Math.ceil(Math.max(root.scrollHeight || 0, document.body.scrollHeight || 0));
+          const hasVisual = root.querySelector('img, iframe, a, canvas, video, svg') || (root.innerText || '').trim().length > 4;
+          if (hasVisual && h >= 24 && Math.abs(h - lastSentHeight) >= 4) {
+            lastSentHeight = h;
+            window.parent.postMessage({ type: 'myfam-ad-ready', uid: uid, slot: slot, height: h }, '*');
+          }
+        } catch (_) {}
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        try { new ResizeObserver(notifyParent).observe(root); } catch (_) {}
+      }
+      if (typeof MutationObserver !== 'undefined') {
+        try { new MutationObserver(notifyParent).observe(root, { childList: true, subtree: true, attributes: true }); } catch (_) {}
+      }
+
+      // טעינת קוד ההטמעה של Easy-Click בתוך הדף המבודד (מחוץ לקוד התוסף)
+      const s = document.createElement('script');
+      s.src = 'https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=' + encodeURIComponent(slot);
+      s.async = true;
+      s.onload = () => {
+        setTimeout(notifyParent, 200);
+        setTimeout(notifyParent, 900);
+        setTimeout(notifyParent, 2200);
+      };
+      root.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

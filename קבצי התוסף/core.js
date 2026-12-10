@@ -2168,6 +2168,7 @@ function showToast(msg, type = 'success') {
       </div>
     `;
     document.body.appendChild(b);
+    bindSponsorDismiss(b);
 
     const btnSync = $('#myfam-btn-sync-now', b);
     if (btnSync) {
@@ -6208,6 +6209,8 @@ function showToast(msg, type = 'success') {
           </div>
         </div>
 
+        ${buildSponsorSlotHtml('header', 110)}
+
         <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; padding-top:10px;">
           <div style="font-size:11.5px; color:#64748b;">
             פותח ע"י <b>לב טוב דיגיטל</b> · למידע נוסף: <a href="https://digital.levtov.uk/" target="_blank" style="color:#2e9e5b; text-decoration:none;">digital.levtov.uk</a>
@@ -6218,6 +6221,7 @@ function showToast(msg, type = 'success') {
     `;
 
     document.body.appendChild(m);
+    bindSponsorDismiss(m);
     attachModalFullscreenBtn($('.myfam-savings-box', m), { value: false });
 
     const btnPrint = $('#myfam-btn-print-savings', m);
@@ -6593,7 +6597,7 @@ function showToast(msg, type = 'success') {
           .footer { margin-top: 16px; display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
 
           @media print {
-            .toolbar { display: none !important; }
+            .toolbar, .no-print { display: none !important; }
             .page-wrap { max-width: 100% !important; padding: 0 !important; }
             body { background: #fff !important; }
             tr { page-break-inside: avoid; }
@@ -6630,6 +6634,15 @@ function showToast(msg, type = 'success') {
               🖨️ הדפס רשימה
             </button>
           </div>
+          ${isSponsorDismissed() ? '' : `
+          <div class="no-print" id="print-ad-wrap" style="display:none;max-width:900px;margin:0 auto 12px;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;direction:rtl;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#94a3b8;margin-bottom:4px;">
+              <span>בחסות · עוזר להשאיר את התוסף חינמי (אינו מודפס)</span>
+              <button type="button" id="print-ad-close" style="border:none;background:transparent;color:#94a3b8;cursor:pointer;font-size:12px;">✕</button>
+            </div>
+            <iframe id="print-ad-frame" src="${SPONSOR_AD_BASE}?slot=header&uid=print_hdr" loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:90px;border:none;display:block;overflow:hidden;"></iframe>
+          </div>
+          `}
 
           <!-- כותרת ראשית -->
           <div class="header">
@@ -6682,6 +6695,25 @@ function showToast(msg, type = 'success') {
         const doc = printWin.document;
         const btnPrint = doc.querySelector('.print-now-btn');
         if (btnPrint) btnPrint.onclick = () => printWin.print();
+
+        const pAdWrap = doc.getElementById('print-ad-wrap');
+        const pAdFrame = doc.getElementById('print-ad-frame');
+        const pAdClose = doc.getElementById('print-ad-close');
+        if (pAdClose && pAdWrap) {
+          pAdClose.onclick = () => {
+            pAdWrap.remove();
+            try { sessionStorage.setItem(LS + 'ad_dismissed', '1'); } catch (_) {}
+          };
+        }
+        if (pAdWrap && pAdFrame) {
+          printWin.addEventListener('message', ev => {
+            if (ev.origin !== SPONSOR_AD_ORIGIN) return;
+            const d = ev.data;
+            if (!d || d.type !== 'myfam-ad-ready' || d.uid !== 'print_hdr') return;
+            pAdFrame.style.height = Math.max(40, Math.min(115, Math.ceil(Number(d.height) || 90))) + 'px';
+            pAdWrap.style.display = 'block';
+          });
+        }
 
         const bindThumbFallback = () => {
           doc.querySelectorAll('img.prod-thumb').forEach(img => {
@@ -7097,6 +7129,7 @@ function showToast(msg, type = 'success') {
           </div>
 
           <!-- קרדיטים תחתונים -->
+          ${buildSponsorSlotHtml('header', 110)}
           <div class="myfam-footer-credits" style="margin-top:10px;padding-top:8px;">
             פותח ע"י <b><a href="https://digital.levtov.uk/" target="_blank" rel="noopener">לב טוב דיגיטל</a></b> | כל הזכויות שמורות.<br>
             תוסף אישי ופרטי שאינו קשור כלל למערכת משנת יוסף.
@@ -7105,6 +7138,7 @@ function showToast(msg, type = 'success') {
       `;
 
       attachModalEvents();
+      bindSponsorDismiss(m);
     }
 
     function attachModalEvents() {
@@ -8192,6 +8226,12 @@ function showToast(msg, type = 'success') {
       .myfam-freq-tag.occasional{background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd}
       .myfam-freq-tag.rare{background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff}
 
+      .myfam-ad-wrap{margin:8px 0 4px;padding:6px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;direction:rtl}
+      .myfam-ad-hdr{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:4px;line-height:1.2}
+      .myfam-ad-close{border:none;background:transparent;color:#94a3b8;cursor:pointer;font-size:12px;line-height:1;padding:0 3px;border-radius:4px}
+      .myfam-ad-close:hover{background:#e2e8f0;color:#475569}
+      .myfam-ad-frame{width:100%;height:90px;border:none;display:block;background:transparent;overflow:hidden}
+
       #myfam-chat-popover{position:fixed;bottom:18px;left:18px;z-index:100004;width:min(380px,calc(100vw - 28px));max-height:min(540px,calc(100vh - 36px));background:#fff;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,0.22);display:flex;flex-direction:column;overflow:hidden;direction:rtl;font-family:sans-serif}
       .myfam-chat-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
       .myfam-chat-title{font-size:14px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8772,6 +8812,7 @@ function showToast(msg, type = 'success') {
             <span>פותח ע"י לב טוב דיגיטל</span>
           </a>
         </div>
+        ${buildSponsorSlotHtml('sidebar', 135)}
       </div>
 
       <!-- סטטוס וגרסה -->
@@ -8783,6 +8824,7 @@ function showToast(msg, type = 'success') {
       </div>
     `;
     document.body.appendChild(b);
+    bindSponsorDismiss(b);
 
     const dismissFirstCallout = () => {
       try { localStorage.setItem(LS + 'menu_opened_once', '1'); } catch (_) {}
@@ -8954,6 +8996,60 @@ function showToast(msg, type = 'success') {
       lastRenderTime = performance.now();
       render();
     }, delay);
+  });
+
+  /* ---------- באנר חסות מבודד ב-iframe (תואם Manifest V3, מוסתר אוטומטית אם נחסם) ---------- */
+  const SPONSOR_AD_BASE = 'https://lev-good.github.io/mishnat-yosef-prices/ad.html';
+  const SPONSOR_AD_ORIGIN = 'https://lev-good.github.io';
+  let sponsorUidSeq = 0;
+
+  function isSponsorDismissed() {
+    try { return sessionStorage.getItem(LS + 'ad_dismissed') === '1'; } catch (_) { return false; }
+  }
+
+  function buildSponsorSlotHtml(slot = 'sidebar', maxHeight = 130) {
+    if (isSponsorDismissed()) return '';
+    const safeSlot = (slot === 'header' || slot === 'story') ? slot : 'sidebar';
+    const uid = `ad_${Date.now().toString(36)}_${++sponsorUidSeq}`;
+    const src = `${SPONSOR_AD_BASE}?slot=${encodeURIComponent(safeSlot)}&uid=${encodeURIComponent(uid)}`;
+    return `
+      <div class="myfam-ad-wrap" data-ad-uid="${uid}" data-ad-max="${maxHeight}" style="display:none;">
+        <div class="myfam-ad-hdr">
+          <span>בחסות · עוזר להשאיר את התוסף חינמי</span>
+          <button type="button" class="myfam-ad-close" title="הסתר מודעות בביקור זה">✕</button>
+        </div>
+        <iframe class="myfam-ad-frame" src="${src}" loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      </div>
+    `;
+  }
+
+  function bindSponsorDismiss(root = document) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.myfam-ad-close').forEach(btn => {
+      if (btn.dataset.adBound) return;
+      btn.dataset.adBound = '1';
+      btn.onclick = ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        try { sessionStorage.setItem(LS + 'ad_dismissed', '1'); } catch (_) {}
+        document.querySelectorAll('.myfam-ad-wrap').forEach(w => w.remove());
+      };
+    });
+  }
+
+  window.addEventListener('message', ev => {
+    if (ev.origin !== SPONSOR_AD_ORIGIN) return;
+    const d = ev.data;
+    if (!d || d.type !== 'myfam-ad-ready' || !d.uid) return;
+    if (isSponsorDismissed()) return;
+    const wrap = document.querySelector(`.myfam-ad-wrap[data-ad-uid="${CSS.escape ? CSS.escape(String(d.uid)) : String(d.uid).replace(/"/g, '')}"]`);
+    if (!wrap) return;
+    const frame = wrap.querySelector('.myfam-ad-frame');
+    if (!frame) return;
+    const maxH = Number(wrap.dataset.adMax) || 130;
+    const h = Math.max(40, Math.min(maxH, Math.ceil(Number(d.height) || 90)));
+    frame.style.height = h + 'px';
+    wrap.style.display = 'block';
   });
 
   /* ---------- פורום הערות קהילה למוצרים (Cloudflare Workers + D1, אפס עומס על האתר) ---------- */
