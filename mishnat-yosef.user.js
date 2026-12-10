@@ -770,12 +770,57 @@ if (typeof window.__MY_T === 'undefined') {
           }
         });
       }
+      if (typeof chrome !== 'undefined' && chrome?.storage?.local) {
+        chrome.storage.local.get(['myfam_history_backup', 'myfam_sale_catalogs_backup'], localRes => {
+          if (chrome.runtime.lastError || !localRes) return;
+          let restored = false;
+          if (Array.isArray(localRes.myfam_history_backup) && localRes.myfam_history_backup.length) {
+            const existingIds = new Set((state.history || []).map(o => String(o.id)));
+            localRes.myfam_history_backup.forEach(ord => {
+              if (ord && ord.id != null && !existingIds.has(String(ord.id))) {
+                state.history.push(ord);
+                existingIds.add(String(ord.id));
+                restored = true;
+              }
+            });
+            if (restored) {
+              state.history.sort((a, b) => (a.date || 0) - (b.date || 0));
+              jset('state', state);
+            }
+          }
+          if (localRes.myfam_sale_catalogs_backup && typeof localRes.myfam_sale_catalogs_backup === 'object') {
+            let catRestored = false;
+            for (const [sid, cat] of Object.entries(localRes.myfam_sale_catalogs_backup)) {
+              if (!saleCatalogs[sid] && cat && Array.isArray(cat.keys)) {
+                saleCatalogs[sid] = cat;
+                catRestored = true;
+              }
+            }
+            if (catRestored) {
+              try { jset('sale_catalogs', saleCatalogs); } catch (_) {}
+              restored = true;
+            }
+          }
+          if (restored) {
+            render();
+            updateBudgetUI();
+          }
+        });
+      }
     } catch (e) {}
   }
 
   const save = () => {
     jset('state', state);
     syncSaveGoogle({ myfam_fixed: state.fixed, myfam_budget: state.budget });
+    try {
+      if (typeof chrome !== 'undefined' && chrome?.storage?.local) {
+        chrome.storage.local.set({
+          myfam_history_backup: state.history,
+          myfam_sale_catalogs_backup: saleCatalogs
+        });
+      }
+    } catch (_) {}
   };
 
   /* ---------- יירוט ה-API ---------- */
