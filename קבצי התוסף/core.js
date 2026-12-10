@@ -8812,7 +8812,7 @@ function showToast(msg, type = 'success') {
             <span>פותח ע"י לב טוב דיגיטל</span>
           </a>
         </div>
-        ${buildSponsorSlotHtml('sidebar', 135)}
+        ${buildSponsorSlotHtml('sidebar', 200)}
       </div>
 
       <!-- סטטוס וגרסה -->

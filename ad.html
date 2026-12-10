@@ -35,6 +35,10 @@
       const slot = ['sidebar', 'header', 'story'].includes(rawSlot) ? rawSlot : 'sidebar';
       const uid = params.get('uid') || '';
       const root = document.getElementById('ad-root');
+      if (slot === 'sidebar') {
+        root.style.maxWidth = '185px';
+        root.style.margin = '0 auto';
+      }
 
       let lastSentHeight = 0;
       function notifyParent() {
