@@ -58,7 +58,7 @@ function isUpgradeFrom065(prevVersion) {
 
 function getAdaptiveCheckPeriodMinutes(hasActiveNotifiedSale = false) {
   try {
-    // חישוב יום ושעה בשעון ישראל: דגימה מהירה (5 דק') רק בחמישי בערב ושישי בבוקר, ורק אם טרם נמצאה מכירה פתוחה
+    // חישוב יום ושעה בשעון ישראל: דגימה מהירה (5 דק') רק בחמישי 18:00–23:00, ורק אם טרם נשלחה התראת פתיחה
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Jerusalem',
       weekday: 'short',
@@ -67,10 +67,10 @@ function getAdaptiveCheckPeriodMinutes(hasActiveNotifiedSale = false) {
     }).formatToParts(new Date());
     const wd = parts.find(p => p.type === 'weekday')?.value || '';
     const hr = Number(parts.find(p => p.type === 'hour')?.value || 0);
-    const isOpeningWindow = (wd === 'Thu' && hr >= 18) || (wd === 'Fri' && hr < 10);
+    const isOpeningWindow = (wd === 'Thu' && hr >= 18 && hr < 23);
     if (isOpeningWindow && !hasActiveNotifiedSale) return 5;
   } catch (_) {}
-  return 30;
+  return 120; // שאר השבוע: פעם בשעתיים בלבד
 }
 
 function scheduleNextSalesAlarm(hasActiveNotifiedSale = false) {
@@ -129,7 +129,7 @@ if (chrome.tabs) {
 }
 
 chrome.alarms.onAlarm.addListener(alarm => {
-  if (alarm.name === 'check_sales_periodic') {
+  if (alarm.name === 'check_sales_periodic' || alarm.name === 'check_sales_closing_exact') {
     checkSalesInBackground();
   }
 });
@@ -258,7 +258,7 @@ async function checkSalesInBackground() {
         }
       }
 
-      // ג. התראה דחופה לפני סגירת ההזמנות (כשאינך באתר)
+      // ג. התראה דחופה לפני סגירת ההזמנות (כשאינך באתר) + תזמון התעוררות מקומי מדויק לזמן הסגירה
       if (ns.onClosing && closeTime) {
         const urgentKey = `urgent_${sid}`;
         const diffHours = (closeTime - now) / (1000 * 3600);
@@ -266,6 +266,11 @@ async function checkSalesInBackground() {
           sent[urgentKey] = now;
           const hText = ns.hoursBefore === 1 ? 'שעה אחת' : `${ns.hoursBefore} שעות`;
           showNotification(urgentKey, 'הזדמנות אחרונה להזמנה! ⏳', `נותרו פחות מ-${hText} לסגירת ההזמנות במכירת ${week}. לחצו כאן לסיום ההזמנה.`);
+        } else if (diffHours > ns.hoursBefore && !sent[urgentKey]) {
+          const wakeAt = closeTime - (ns.hoursBefore * 3600 * 1000) + 15000;
+          if (wakeAt > now) {
+            chrome.alarms.create('check_sales_closing_exact', { when: wakeAt });
+          }
         }
       }
     }
@@ -287,6 +292,7 @@ function showNotification(id, title, message) {
       title: title,
       message: message,
       priority: 2,
+      requireInteraction: true,
       silent: false
     });
   } catch (e) {
