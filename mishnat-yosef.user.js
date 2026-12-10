@@ -6923,12 +6923,12 @@ function showToast(msg, type = 'success') {
             </button>
           </div>
           ${isSponsorDismissed() ? '' : `
-          <div class="no-print" id="print-ad-wrap" style="display:none;max-width:900px;margin:0 auto 12px;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;direction:rtl;">
+          <div class="no-print" id="print-ad-wrap" style="height:0;margin:0 auto;padding:0;border:0;opacity:0;overflow:hidden;max-width:900px;background:#f8fafc;border-radius:10px;direction:rtl;pointer-events:none;">
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#94a3b8;margin-bottom:4px;">
               <span>בחסות · עוזר להשאיר את התוסף חינמי (אינו מודפס)</span>
               <button type="button" id="print-ad-close" style="border:none;background:transparent;color:#94a3b8;cursor:pointer;font-size:12px;">✕</button>
             </div>
-            <iframe id="print-ad-frame" src="${SPONSOR_AD_BASE}?slot=header&uid=print_hdr" loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:90px;border:none;display:block;overflow:hidden;"></iframe>
+            <iframe id="print-ad-frame" src="${SPONSOR_AD_BASE}?slot=header&uid=print_hdr" scrolling="no" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:90px;border:none;display:block;overflow:hidden;"></iframe>
           </div>
           `}
 
@@ -6999,7 +6999,12 @@ function showToast(msg, type = 'success') {
             const d = ev.data;
             if (!d || d.type !== 'myfam-ad-ready' || d.uid !== 'print_hdr') return;
             pAdFrame.style.height = Math.max(40, Math.min(115, Math.ceil(Number(d.height) || 90))) + 'px';
-            pAdWrap.style.display = 'block';
+            pAdWrap.style.height = 'auto';
+            pAdWrap.style.margin = '0 auto 12px';
+            pAdWrap.style.padding = '6px 10px';
+            pAdWrap.style.border = '1px solid #e2e8f0';
+            pAdWrap.style.opacity = '1';
+            pAdWrap.style.pointerEvents = 'auto';
           });
         }
 
@@ -8514,7 +8519,8 @@ function showToast(msg, type = 'success') {
       .myfam-freq-tag.occasional{background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd}
       .myfam-freq-tag.rare{background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff}
 
-      .myfam-ad-wrap{margin:8px 0 4px;padding:6px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;direction:rtl}
+      .myfam-ad-wrap{height:0;margin:0;padding:0;border:0;opacity:0;overflow:hidden;background:#f8fafc;border-radius:10px;direction:rtl;pointer-events:none}
+      .myfam-ad-wrap.ready{height:auto;margin:8px 0 4px;padding:6px 8px;border:1px solid #e2e8f0;opacity:1;pointer-events:auto}
       .myfam-ad-hdr{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:4px;line-height:1.2}
       .myfam-ad-close{border:none;background:transparent;color:#94a3b8;cursor:pointer;font-size:12px;line-height:1;padding:0 3px;border-radius:4px}
       .myfam-ad-close:hover{background:#e2e8f0;color:#475569}
@@ -9286,12 +9292,12 @@ function showToast(msg, type = 'success') {
     const uid = `ad_${Date.now().toString(36)}_${++sponsorUidSeq}`;
     const src = `${SPONSOR_AD_BASE}?slot=${encodeURIComponent(safeSlot)}&uid=${encodeURIComponent(uid)}`;
     return `
-      <div class="myfam-ad-wrap" data-ad-uid="${uid}" data-ad-max="${maxHeight}" style="display:none;">
+      <div class="myfam-ad-wrap" data-ad-uid="${uid}" data-ad-max="${maxHeight}">
         <div class="myfam-ad-hdr">
           <span>בחסות · עוזר להשאיר את התוסף חינמי</span>
           <button type="button" class="myfam-ad-close" title="הסתר מודעות בביקור זה">✕</button>
         </div>
-        <iframe class="myfam-ad-frame" src="${src}" loading="lazy" scrolling="no" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <iframe class="myfam-ad-frame" src="${src}" scrolling="no" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
     `;
   }
@@ -9322,7 +9328,7 @@ function showToast(msg, type = 'success') {
     const maxH = Number(wrap.dataset.adMax) || 130;
     const h = Math.max(40, Math.min(maxH, Math.ceil(Number(d.height) || 90)));
     frame.style.height = h + 'px';
-    wrap.style.display = 'block';
+    wrap.classList.add('ready');
   });
 
   /* ---------- פורום הערות קהילה למוצרים (Cloudflare Workers + D1, אפס עומס על האתר) ---------- */
