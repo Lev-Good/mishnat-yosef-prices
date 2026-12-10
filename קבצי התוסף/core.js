@@ -1436,9 +1436,11 @@ function showToast(msg, type = 'success') {
       if (star.title !== targetStarTitle) star.title = targetStarTitle;
       if (!isTableRow) stars.push({ cd, star });
 
-      // כפתור הערות קהילה על כרטיס המוצר (פעיל רק כששרת ההערות מוגדר, אפס עומס)
-      if (!isTableRow && !suppressHistDecorations && getCommentsApiBase()) {
+      // כפתור הערות קהילה על כרטיס המוצר (פעיל רק כששרת ההערות מוגדר ואינו כבוי בהגדרות)
+      if (!isTableRow && !suppressHistDecorations && prefs.showComments !== false && getCommentsApiBase()) {
         attachCommentButtonToCard(cd, cardHost, key, (leaf.textContent || '').trim());
+      } else {
+        cd.querySelector('.myfam-cmt-btn')?.remove();
       }
 
       // אינדיקציה לתדירות מכירה — מוצגת רק למוצרים שאינם נמכרים בכל שבוע
@@ -7481,6 +7483,10 @@ function showToast(msg, type = 'success') {
           <input type="checkbox" id="mf-showFrequency" style="width:15px;height:15px;accent-color:#2e9e5b;cursor:pointer;">
           <span>הצג אינדיקציה על מוצרים שאינם נמכרים בכל שבוע</span>
         </label>
+        <label class="myfam-row" style="margin-top:6px;cursor:pointer;font-size:12.5px;color:#334155;">
+          <input type="checkbox" id="mf-showComments" style="width:15px;height:15px;accent-color:#2e9e5b;cursor:pointer;">
+          <span>הצג בועות צ'אט והערות קהילה על כרטיסי המוצרים</span>
+        </label>
         <div class="myfam-row" style="margin-top:10px;">
           <span>טווח סימון היסטוריה וקבועים:</span>
           <select id="mf-historyWindow" class="myfam-select-box" style="flex:1;">
@@ -7624,6 +7630,8 @@ function showToast(msg, type = 'success') {
       g('mf-fixedFill').value = prefs.fixedFill === 'none' ? '2' : (prefs.fixedFill ? '1' : '0');
       const freqCb = g('mf-showFrequency');
       if (freqCb) freqCb.checked = prefs.showFrequency !== false;
+      const cmtCb = g('mf-showComments');
+      if (cmtCb) cmtCb.checked = prefs.showComments !== false;
       const hwSel = g('mf-historyWindow');
       if (hwSel) hwSel.value = String(typeof prefs.historyWindow === 'number' ? prefs.historyWindow : 6);
       const selChains = (Array.isArray(prefs.selectedChains) && prefs.selectedChains.length)
@@ -7783,11 +7791,13 @@ function showToast(msg, type = 'success') {
         fixedColor: g('mf-fixedColor').value,
         seenFill: parseFillVal(g('mf-seenFill').value), 
         fixedFill: parseFillVal(g('mf-fixedFill').value),
-        showFrequency: g('mf-showFrequency') ? g('mf-showFrequency').checked : true
+        showFrequency: g('mf-showFrequency') ? g('mf-showFrequency').checked : true,
+        showComments: g('mf-showComments') ? g('mf-showComments').checked : true
       };
       jset('prefs', prefs);
       syncSaveGoogle({ myfam_prefs: prefs });
       applyPrefs();
+      if (prefs.showComments === false) $('#myfam-chat-popover')?.remove();
       if (rerender) render();
     };
     g('mf-seenColor').oninput = () => upd(false);
@@ -7795,6 +7805,7 @@ function showToast(msg, type = 'success') {
     g('mf-seenFill').onchange = () => upd(true);
     g('mf-fixedFill').onchange = () => upd(true);
     if (g('mf-showFrequency')) g('mf-showFrequency').onchange = () => upd(true);
+    if (g('mf-showComments')) g('mf-showComments').onchange = () => upd(true);
     g('mf-reset').onclick = () => { 
       prefs = { ...PREF_DEFAULT }; 
       jset('prefs', prefs); 
@@ -9152,6 +9163,7 @@ function showToast(msg, type = 'success') {
   }
 
   async function fetchCommentCounts() {
+    if (prefs.showComments === false) return;
     const base = getCommentsApiBase();
     if (!base) return;
     try {
