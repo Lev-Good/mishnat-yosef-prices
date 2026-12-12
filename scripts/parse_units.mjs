@@ -234,8 +234,8 @@ export function areUnitsCompatible(u1, u2) {
     }
   }
 
-  // 5. אריזה גדולה/משפחתית מול אישית/קטנה
-  if ((u1.isBig && u2.isSmall) || (u1.isSmall && u2.isBig)) {
+  // 5. אריזה גדולה/משפחתית מול אישית/קטנה (רק כשלא מדובר במוצר שכולל את שני המונחים, כמו "מיקס מיני")
+  if ((u1.isBig && !u1.isSmall && u2.isSmall && !u2.isBig) || (u1.isSmall && !u1.isBig && u2.isBig && !u2.isSmall)) {
     return false;
   }
 

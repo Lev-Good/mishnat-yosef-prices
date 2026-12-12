@@ -5685,7 +5685,7 @@ function showToast(msg, type = 'success') {
     }
 
     // 5. בדיקת אריזה גדולה מול אריזה אישית/קטנה
-    if ((u1.isBig && u2.isSmall) || (u1.isSmall && u2.isBig)) {
+    if ((u1.isBig && !u1.isSmall && u2.isSmall && !u2.isBig) || (u1.isSmall && !u1.isBig && u2.isBig && !u2.isSmall)) {
       return false;
     }
 
