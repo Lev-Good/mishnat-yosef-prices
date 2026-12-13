@@ -8255,14 +8255,14 @@ function showToast(msg, type = 'success') {
     const css = document.createElement('style');
     css.id = 'myfam-style';
     css.textContent = `
-      .myfam-seen{outline:3px solid var(--myfam-seen,#2e9e5b)!important;outline-offset:-3px}
-      .myfam-fixed{outline:3px solid var(--myfam-fixed,#e0a800)!important;outline-offset:-3px}
-      .myfam-seen.myfam-fill{background-color:var(--myfam-seen-bg,#2e9e5b33)!important}
-      .myfam-fixed.myfam-fill{background-color:var(--myfam-fixed-bg,#e0a80040)!important}
+      .myfam-seen{box-shadow:inset 0 4px 0 0 var(--myfam-seen,#2e9e5b),0 2px 10px rgba(15,23,42,0.06)!important;outline:1.5px dashed color-mix(in srgb,var(--myfam-seen,#2e9e5b) 55%,transparent)!important;outline-offset:-2px;transition:box-shadow .18s ease,outline-color .18s ease}
+      .myfam-fixed{box-shadow:inset 0 5px 0 0 var(--myfam-fixed,#e0a800),0 4px 14px rgba(224,168,0,0.16)!important;outline:1.5px dashed color-mix(in srgb,var(--myfam-fixed,#e0a800) 70%,transparent)!important;outline-offset:-2px;transition:box-shadow .18s ease,outline-color .18s ease}
+      .myfam-seen.myfam-fill{background-image:linear-gradient(180deg,var(--myfam-seen-bg,#2e9e5b24) 0%,rgba(255,255,255,0) 60%)!important}
+      .myfam-fixed.myfam-fill{background-image:linear-gradient(180deg,var(--myfam-fixed-bg,#e0a80030) 0%,rgba(255,255,255,0) 65%)!important}
       /* מניעה מוחלטת של הופעת מסגרות או רקע צהוב בתוך סל הקניות */
       #cart .myfam-fixed, #cart .myfam-fill, #cart .myfam-seen,
       [id*="cart" i] .myfam-fixed, [id*="cart" i] .myfam-fill, [id*="cart" i] .myfam-seen,
-      [class*="cart-product" i] { outline: none !important; background-color: transparent !important; }
+      [class*="cart-product" i] { outline: none !important; box-shadow: none !important; background-color: transparent !important; background-image: none !important; }
       .myfam-hide{display:none!important}
       .myfam-tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:auto;display:inline-flex;align-items:center;gap:4px;width:fit-content;max-width:calc(100% - 110px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;padding:2px 8px;background:#fff7ed;color:#c2410c;border:1px solid #ffedd5;border-radius:10px;font:bold 11.5px sans-serif;direction:rtl;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:help}
       .myfam-tag.fixed{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
