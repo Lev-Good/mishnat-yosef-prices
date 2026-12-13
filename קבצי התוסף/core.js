@@ -6452,11 +6452,14 @@ function showToast(msg, type = 'success') {
 
   function printOrderList(itemsToPrint, weekTitle = 'רשימת קניות לאיסוף') {
     harvestPageImages();
-    let lines = [...(itemsToPrint || [])];
+    let lines = [...(itemsToPrint || [])].map((l, idx) => ({ ...l, _pidx: idx }));
     if (!lines.length) {
       showAppAlert('אין מוצרים להדפסה.', 'הדפסת רשימה');
       return;
     }
+
+    const removedIdx = new Set();
+    const itemNotes = new Map();
 
     const resolveItemMeta = l => {
       const pidKey = l.pid != null ? ('p' + l.pid) : null;
@@ -6479,28 +6482,38 @@ function showToast(msg, type = 'success') {
       const qtyNum = parseFloat(l.qty) || 1;
       const isMulti = qtyNum > 1;
       let imgUrl = findImageForProduct(l);
+      const noteText = (itemNotes.get(l._pidx) || '').trim();
       return `
-        <tr>
+        <tr data-pidx="${l._pidx}">
           <td class="col-chk"><div class="chk-box"></div></td>
           <td class="col-img">${imgUrl ? `<img src="${esc(imgUrl)}" class="prod-thumb" alt="${esc(l.name)}" >` : `<div class="no-img-box">📦</div>`}</td>
           <td class="col-main">
             <div class="item-wrap">
-              <span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>
-              <span class="prod-name ${isMulti ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
+              <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap;">
+                <span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>
+                <span class="prod-name ${isMulti ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
+              </div>
+              <span class="row-actions no-print">
+                <button type="button" class="row-act-btn row-note-btn${noteText ? ' has-note' : ''}" data-pidx="${l._pidx}" title="${noteText ? 'ערוך הערה למוצר' : 'הוסף הערה למוצר'}">📝</button>
+                <button type="button" class="row-act-btn row-rm-btn" data-pidx="${l._pidx}" title="הסר מוצר זה מההדפסה">✕</button>
+              </span>
             </div>
+            ${noteText ? `<div class="item-note-text">📝 ${esc(noteText)}</div>` : ''}
           </td>
           <td class="col-num">${idx}</td>
         </tr>
       `;
     };
 
+    const getActiveLines = () => lines.filter(l => !removedIdx.has(l._pidx));
+
     const buildAlphaRows = () => {
-      const alphaSorted = [...lines].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
+      const alphaSorted = [...getActiveLines()].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
       return alphaSorted.map((l, i) => renderRow(l, i + 1)).join('');
     };
 
     const buildCategoryRows = () => {
-      const enriched = lines.map(l => ({ line: l, ...resolveItemMeta(l) }));
+      const enriched = getActiveLines().map(l => ({ line: l, ...resolveItemMeta(l) }));
       const groupMap = new Map();
       enriched.forEach(e => {
         if (!groupMap.has(e.cat)) {
@@ -6641,10 +6654,24 @@ function showToast(msg, type = 'success') {
           body.dense .cuts-notice { padding: 4px 8px !important; margin-bottom: 6px !important; font-size: 10.5px !important; }
           body.narrow-slip .cuts-notice { padding: 5px 8px !important; margin-bottom: 8px !important; font-size: 10.5px !important; }
 
+          .general-note-editor { margin-bottom: 10px; }
+          .general-note-editor textarea { width: 100%; min-height: 44px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 13px; color: #0f172a; resize: vertical; background: #f8fafc; }
+          .general-note-editor textarea:focus { outline: none; border-color: #2e9e5b; background: #fff; }
+          .general-note-print { display: none; background: #f0fdf4; border: 1px solid #86efac; border-right: 4px solid #2e9e5b; border-radius: 8px; padding: 7px 11px; margin-bottom: 10px; font-size: 13px; color: #14532d; white-space: pre-wrap; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .row-actions { display: inline-flex; align-items: center; gap: 4px; margin-right: auto; flex-shrink: 0; }
+          .row-act-btn { border: 1px solid #e2e8f0; background: #fff; color: #64748b; border-radius: 6px; padding: 2px 6px; font-size: 11.5px; cursor: pointer; line-height: 1.2; transition: all .12s; }
+          .row-act-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+          .row-rm-btn:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+          .row-note-btn.has-note { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+          .item-note-text { margin-top: 3px; font-size: 12px; color: #475569; background: #f8fafc; border-right: 3px solid #94a3b8; padding: 2px 7px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .restore-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+          .restore-btn:hover { background: #dbeafe; }
+
           .footer { margin-top: 16px; display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
 
           @media print {
             .toolbar, .no-print { display: none !important; }
+            .general-note-print.has-text { display: block !important; }
             .page-wrap { max-width: 100% !important; padding: 0 !important; }
             body { background: #fff !important; }
             tr { page-break-inside: avoid; }
@@ -6677,9 +6704,14 @@ function showToast(msg, type = 'success') {
                 <span>רשימת קניות צרה וארוכה (פתק איסוף)</span>
               </label>
             </div>
-            <button class="print-now-btn">
-              🖨️ הדפס רשימה
-            </button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-restore-removed" class="restore-btn" style="display:none;">
+                ↩️ שחזר מוסרים (<span id="removed-cnt">0</span>)
+              </button>
+              <button class="print-now-btn">
+                🖨️ הדפס רשימה
+              </button>
+            </div>
           </div>
           ${isSponsorDismissed() ? '' : `
           <div class="no-print" id="print-ad-wrap" style="height:0;margin:0 auto;padding:0;border:0;opacity:0;overflow:hidden;max-width:900px;background:#f8fafc;border-radius:10px;direction:rtl;pointer-events:none;">
@@ -6706,6 +6738,11 @@ function showToast(msg, type = 'success') {
           <div class="cuts-notice">
             <b>⚠️ שימו לב לקיצוצים:</b> ייתכן שמוצר מסוים יופיע ברשימה זו (ואף יחולק בתחנה עבור מזמינים אחרים) אך יקוצץ מהזמנתכם האישית עקב חוסר במלאי. מומלץ תמיד לוודא מול דפי החלוקה הרשמיים של משנת יוסף.
           </div>
+
+          <div class="general-note-editor no-print">
+            <textarea id="print-general-note" placeholder="📝 הוסף הערה כללית לרשימת ההדפסה (אופציונלי — למשל: להביא שקיות קירור, איסוף עד 20:30)..."></textarea>
+          </div>
+          <div id="print-general-note-view" class="general-note-print"></div>
 
           <!-- טבלת המוצרים לאיסוף -->
           <table>
@@ -6778,14 +6815,77 @@ function showToast(msg, type = 'success') {
 
         const selSort = doc.getElementById('sel-sort');
         const tbodyEl = doc.querySelector('tbody');
+        const mainNumEl = doc.querySelector('.stats-badge .main-num');
+        const subNumEl = doc.querySelector('.stats-badge .sub-num');
+        const restoreBtn = doc.getElementById('btn-restore-removed');
+        const removedCntEl = doc.getElementById('removed-cnt');
+        const genNoteInput = doc.getElementById('print-general-note');
+        const genNoteView = doc.getElementById('print-general-note-view');
+
+        if (genNoteInput && genNoteView) {
+          genNoteInput.oninput = () => {
+            const val = genNoteInput.value.trim();
+            genNoteView.textContent = val ? `📝 הערות: ${val}` : '';
+            genNoteView.classList.toggle('has-text', Boolean(val));
+          };
+        }
+
+        const bindRowActions = () => {
+          doc.querySelectorAll('.row-rm-btn').forEach(btn => {
+            btn.onclick = () => {
+              const pidx = Number(btn.dataset.pidx);
+              if (Number.isFinite(pidx)) {
+                removedIdx.add(pidx);
+                rerenderTable();
+              }
+            };
+          });
+          doc.querySelectorAll('.row-note-btn').forEach(btn => {
+            btn.onclick = () => {
+              const pidx = Number(btn.dataset.pidx);
+              if (!Number.isFinite(pidx)) return;
+              const cur = itemNotes.get(pidx) || '';
+              const next = printWin.prompt('הערה למוצר (השאר ריק למחיקה):', cur);
+              if (next === null) return;
+              const trimmed = next.trim();
+              if (trimmed) itemNotes.set(pidx, trimmed);
+              else itemNotes.delete(pidx);
+              rerenderTable();
+            };
+          });
+        };
+
+        const rerenderTable = () => {
+          if (!tbodyEl) return;
+          const mode = (selSort && selSort.value === 'alpha') ? 'alpha' : 'category';
+          tbodyEl.innerHTML = mode === 'alpha' ? buildAlphaRows() : buildCategoryRows();
+          const active = getActiveLines();
+          const activeQty = active.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
+          if (mainNumEl) mainNumEl.textContent = `סה"כ ${active.length} מוצרים`;
+          if (subNumEl) subNumEl.textContent = `${activeQty} יחידות`;
+          if (restoreBtn && removedCntEl) {
+            removedCntEl.textContent = String(removedIdx.size);
+            restoreBtn.style.display = removedIdx.size > 0 ? 'inline-block' : 'none';
+          }
+          bindThumbFallback();
+          bindRowActions();
+        };
+
+        if (restoreBtn) {
+          restoreBtn.onclick = () => {
+            removedIdx.clear();
+            rerenderTable();
+          };
+        }
+
         if (selSort && tbodyEl) {
           selSort.onchange = () => {
             const mode = selSort.value === 'alpha' ? 'alpha' : 'category';
-            tbodyEl.innerHTML = mode === 'alpha' ? alphaRowsHtml : categoryRowsHtml;
-            bindThumbFallback();
+            rerenderTable();
             try { localStorage.setItem('myfam_print_sort', mode); } catch (e) {}
           };
         }
+        bindRowActions();
 
         const chkImg = doc.getElementById('chk-images');
         if (chkImg) {
