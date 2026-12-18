@@ -75,7 +75,7 @@
       "yeshHesed",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-12-13"
+    "lastVerified": "2026-12-18"
   },
   "eggs_l12": {
     "id": "eggs_l12",
@@ -133,7 +133,7 @@
       "netoChisachon",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-12-13"
+    "lastVerified": "2026-12-18"
   },
   "yellow_emek": {
     "id": "yellow_emek",
@@ -407,7 +407,7 @@
       "netoChisachon",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-11-22"
+    "lastVerified": "2026-12-18"
   },
   "rice_basmati": {
     "id": "rice_basmati",
@@ -680,7 +680,7 @@
       "netoChisachon",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-12-04"
+    "lastVerified": "2026-12-18"
   },
   "tahini_raw": {
     "id": "tahini_raw",
@@ -1252,7 +1252,7 @@
     "verifiedChains": [
       "ramiLevy"
     ],
-    "lastVerified": "2026-12-13"
+    "lastVerified": "2026-12-18"
   },
   "bourekas_potato": {
     "id": "bourekas_potato",
@@ -1415,7 +1415,7 @@
     "verifiedChains": [
       "osherAd"
     ],
-    "lastVerified": "2026-11-22"
+    "lastVerified": "2026-12-18"
   },
   "delipekan_telma": {
     "id": "delipekan_telma",
@@ -1469,9 +1469,11 @@
     "isProduce": false,
     "harediOnlyProduce": false,
     "verifiedChains": [
-      "ramiLevy"
+      "ramiLevy",
+      "netoChisachon",
+      "shaareiRevaha"
     ],
-    "lastVerified": "2026-11-22"
+    "lastVerified": "2026-12-18"
   },
   "soup_almonds_osem": {
     "id": "soup_almonds_osem",
@@ -1749,7 +1751,7 @@
       "netoChisachon",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-11-22"
+    "lastVerified": "2026-12-18"
   },
   "frozen_mango_chunks": {
     "id": "frozen_mango_chunks",
@@ -1766,7 +1768,7 @@
       "osherAd",
       "ramiLevy"
     ],
-    "lastVerified": "2026-11-22"
+    "lastVerified": "2026-12-18"
   },
   "frozen_strawberries": {
     "id": "frozen_strawberries",
@@ -1868,9 +1870,9 @@
     "isProduce": true,
     "harediOnlyProduce": true,
     "verifiedChains": [
-      "shaareiRevaha"
+      "osherAd"
     ],
-    "lastVerified": "2026-12-04"
+    "lastVerified": "2026-12-18"
   },
   "onion_dry": {
     "id": "onion_dry",
@@ -1938,7 +1940,7 @@
     "verifiedChains": [
       "osherAd"
     ],
-    "lastVerified": "2026-12-13"
+    "lastVerified": "2026-12-18"
   },
   "sweet_potato_fresh": {
     "id": "sweet_potato_fresh",
@@ -1953,7 +1955,7 @@
       "yeshHesed",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-11-27"
+    "lastVerified": "2026-12-18"
   },
   "zucchini_fresh": {
     "id": "zucchini_fresh",
@@ -1972,7 +1974,7 @@
       "netoChisachon",
       "shaareiRevaha"
     ],
-    "lastVerified": "2026-12-04"
+    "lastVerified": "2026-12-18"
   },
   "lemon_fresh": {
     "id": "lemon_fresh",
@@ -2014,9 +2016,12 @@
     "isProduce": true,
     "harediOnlyProduce": true,
     "verifiedChains": [
-      "ramiLevy"
+      "osherAd",
+      "yeshHesed",
+      "netoChisachon",
+      "shaareiRevaha"
     ],
-    "lastVerified": "2026-12-13"
+    "lastVerified": "2026-12-18"
   },
   "pasta_osem_general": {
     "id": "pasta_osem_general",
