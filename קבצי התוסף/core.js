@@ -7,7 +7,7 @@
   const T = window.__MY_T;
 
   const APP_NAME = 'מוסיף למשנת';
-  const APP_VERSION = '0.7.60';
+  const APP_VERSION = '0.7.61';
   const ICONS = {
     info: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
     basket: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -8214,6 +8214,14 @@ function showToast(msg, type = 'success') {
         </div>
 
         <div class="myfam-whatsnew-list">
+          <div class="myfam-whatsnew-item">
+            <div class="myfam-whatsnew-item-icon" style="background:#f5f3ff;color:#7c3aed;">🕯️</div>
+            <div class="myfam-whatsnew-item-content">
+              <h4>לשונית חדשה: הוצאות שבת</h4>
+              <p>בחלון <b>"היסטוריית קניות"</b> יש עכשיו לשונית <b>"הוצאות שבת"</b>. מסמנים 🕯️ את המוצרים שקונים לשבת, ורואים כמה עולה השבת בממוצע בכל הזמנה, כמה עלתה בהזמנה האחרונה ואיזה חלק היא מכלל ההוצאה. כך קל לדעת מה לתכנן כהוצאה חוזרת.</p>
+            </div>
+          </div>
+
           <div class="myfam-whatsnew-item">
             <div class="myfam-whatsnew-item-icon" style="background:#ecfdf5;color:#059669;">🎨</div>
             <div class="myfam-whatsnew-item-content">
