@@ -20,6 +20,16 @@
     "itemSalesId": 231
   },
   {
+    "id": 7500,
+    "name": "צנצנת שום קלוף 1 קילו בד\"ץ עד\"ח",
+    "unitText": "",
+    "description": "",
+    "price": 15.8,
+    "category": "עלים וקצוצים",
+    "subCategory": "",
+    "itemSalesId": 7500
+  },
+  {
     "id": 8814,
     "name": "רביעיית שום יבש XL",
     "unitText": "",
@@ -88,6 +98,16 @@
     "category": "ירקות",
     "subCategory": "",
     "itemSalesId": 6
+  },
+  {
+    "id": 1180,
+    "name": "עגבניות שרי אדומות",
+    "unitText": "",
+    "description": "",
+    "price": 12.8,
+    "category": "ירקות",
+    "subCategory": "",
+    "itemSalesId": 1180
   },
   {
     "id": 211,
@@ -171,10 +191,10 @@
   },
   {
     "id": 25,
-    "name": "קיווי {מ.מ.}",
+    "name": "קיווי",
     "unitText": "",
     "description": "",
-    "price": 9.8,
+    "price": 13.5,
     "category": "פירות",
     "subCategory": "",
     "itemSalesId": 25
@@ -188,16 +208,6 @@
     "category": "פירות",
     "subCategory": "",
     "itemSalesId": 27
-  },
-  {
-    "id": 7410,
-    "name": "ראש אננס - חו\"ל",
-    "unitText": "1.1 קילו",
-    "description": "כ 1.1 קילו לראש",
-    "price": 12.5,
-    "category": "פירות",
-    "subCategory": "",
-    "itemSalesId": 7410
   },
   {
     "id": 55,
@@ -340,16 +350,6 @@
     "itemSalesId": 386
   },
   {
-    "id": 1578,
-    "name": "סלסלה חסה קריספית (לאליק) {לנדא}",
-    "unitText": "",
-    "description": "זוג, בחזקת נקי מחרקים בכשרות לנדא ובד\"ץ בית חלקיה,",
-    "price": 6.8,
-    "category": "עלים וקצוצים",
-    "subCategory": "",
-    "itemSalesId": 1578
-  },
-  {
     "id": 391,
     "name": "סלרי עלים (בשקית) {לנדא}",
     "unitText": "",
@@ -370,16 +370,6 @@
     "itemSalesId": 387
   },
   {
-    "id": 392,
-    "name": "פטרוזליה {לנדא}",
-    "unitText": "",
-    "description": "מאושר בתנאי שטיפה, יתכן ויגיע בכשרות לנדא ובדץ בית חלקיה או בכשרות בד\"ץ עד\"ח",
-    "price": 3.5,
-    "category": "עלים וקצוצים",
-    "subCategory": "",
-    "itemSalesId": 392
-  },
-  {
     "id": 388,
     "name": "כוסברה {לנדא}",
     "unitText": "",
@@ -388,6 +378,16 @@
     "category": "עלים וקצוצים",
     "subCategory": "",
     "itemSalesId": 388
+  },
+  {
+    "id": 392,
+    "name": "פטרוזליה {לנדא}",
+    "unitText": "",
+    "description": "מאושר בתנאי שטיפה, יתכן ויגיע בכשרות לנדא ובדץ בית חלקיה או בכשרות בד\"ץ עד\"ח",
+    "price": 3.5,
+    "category": "עלים וקצוצים",
+    "subCategory": "",
+    "itemSalesId": 392
   },
   {
     "id": 393,
@@ -400,6 +400,16 @@
     "itemSalesId": 393
   },
   {
+    "id": 7039,
+    "name": "עלי בזיליקום טריים {לנדא}",
+    "unitText": "",
+    "description": "בחזקת נקי מחרקים בכשרות לנדא ובד\"ץ בית חלקיה",
+    "price": 5.8,
+    "category": "עלים וקצוצים",
+    "subCategory": "",
+    "itemSalesId": 7039
+  },
+  {
     "id": 14121,
     "name": "שומר",
     "unitText": "",
@@ -410,14 +420,34 @@
     "itemSalesId": 14121
   },
   {
-    "id": 7039,
-    "name": "עלי בזיליקום טריים {לנדא}",
+    "id": 588,
+    "name": "לקט קלאסי קצוץ (350 גרם)",
     "unitText": "",
-    "description": "בחזקת נקי מחרקים בכשרות לנדא ובד\"ץ בית חלקיה",
-    "price": 5.8,
-    "category": "עלים וקצוצים",
+    "description": "חסה, גזר וכרוב סגול חתוכים, בוואקום",
+    "price": 7.8,
+    "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 7039
+    "itemSalesId": 588
+  },
+  {
+    "id": 405,
+    "name": "חסה אייסברג קצוצה (350 גרם)",
+    "unitText": "",
+    "description": "באריזת וואקום",
+    "price": 7.8,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 405
+  },
+  {
+    "id": 404,
+    "name": "כרוב לבן קצוץ 400 גרם",
+    "unitText": "400 גרם",
+    "description": "400 גרם",
+    "price": 7.2,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 404
   },
   {
     "id": 51,
@@ -450,24 +480,14 @@
     "itemSalesId": 52
   },
   {
-    "id": 5584,
-    "name": "קרטון עוף מחולק קפוא בד\"צ העד\"ח",
-    "unitText": "",
-    "description": "8 מגשים בקרטון, מחושב לפי 31.5 ש\"ח לקילו. בכל מגש עוף מחולק ל 4. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למ",
-    "price": 346.5,
+    "id": 6550,
+    "name": "בורקס קפוא במילוי גבינה",
+    "unitText": "800 גרם",
+    "description": "800 גרם,",
+    "price": 12.5,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 5584
-  },
-  {
-    "id": 1552,
-    "name": "סלט חצילים במיונז - סלטי היום",
-    "unitText": "400 גרם",
-    "description": "400 גרם",
-    "price": 8.5,
-    "category": "מוצרי חלב",
-    "subCategory": "",
-    "itemSalesId": 1552
+    "itemSalesId": 6550
   },
   {
     "id": 160,
@@ -560,54 +580,54 @@
     "itemSalesId": 9364
   },
   {
-    "id": 1125,
-    "name": "שלישיית שוקולד חלבי - טעמן",
-    "unitText": "3*100 גרם",
-    "description": "3*100 גרם",
-    "price": 14.5,
-    "category": "דגנים וממתקים ",
+    "id": 8712,
+    "name": "מאגדת מיקס חטיפי שוקולד עלית - אריזה משפחתית",
+    "unitText": "390 גרם",
+    "description": "כ 20 חטיפי פסק זמן, כיף כף ומקופלת, סה\"כ 390 גרם",
+    "price": 27.8,
+    "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 1125
+    "itemSalesId": 8712
   },
   {
-    "id": 395,
-    "name": "זוג שוקולד לבן כרמית",
+    "id": 9356,
+    "name": "חטיף שוקולד קראנץ בלאק אנד וויט - עלית",
     "unitText": "100 גרם",
-    "description": "100 גרם * 2 חפיסות",
-    "price": 11.8,
-    "category": "דגנים וממתקים ",
+    "description": "100 גרם, שוקולד חלב במילוי קרם חלב עם ביסקוויט בטעם שוקולד",
+    "price": 6.6,
+    "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 395
+    "itemSalesId": 9356
   },
   {
-    "id": 9449,
-    "name": "שוקולד פרה במילוי קרם נוגט עלית",
-    "unitText": "100 גרם",
-    "description": "100 גרם, חלבי",
-    "price": 6.9,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 9449
-  },
-  {
-    "id": 14339,
-    "name": "שקית קליק - כריות בטעם וניל פטיסייר",
-    "unitText": "65 גרם",
-    "description": "65 גרם, דגנים במילוי קרם בטעם וניל בציפוי שוקלד חלב",
+    "id": 12478,
+    "name": "טבלת שוקולד חלב עוגיות ופצפוצים - קליק",
+    "unitText": "85 גרם",
+    "description": "85 גרם, עוגיות שוקולד חלב עם עוגיות ופצפוצי דגנים",
     "price": 5.7,
-    "category": "דגנים וממתקים ",
+    "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 14339
+    "itemSalesId": 12478
   },
   {
-    "id": 8188,
-    "name": "חטיף בר פריך ממולא נוגט בציפוי שוקולד חלב - קליק {מ.מ.}",
-    "unitText": "35 גר",
-    "description": "35 גר",
-    "price": 3.9,
-    "category": "דגנים וממתקים ",
+    "id": 527,
+    "name": "רביעיית שוקולד מריר כרמית",
+    "unitText": "100 גרם",
+    "description": "100 גרם * 4 חפיסות",
+    "price": 21.5,
+    "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 8188
+    "itemSalesId": 527
+  },
+  {
+    "id": 5000,
+    "name": "מיקס מיני קורנפלקס מצופה שוקולד חלב - כרמית",
+    "unitText": "55 גרם",
+    "description": "חלבי, שקית 55 גרם",
+    "price": 3.8,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 5000
   },
   {
     "id": 9228,
@@ -620,14 +640,44 @@
     "itemSalesId": 9228
   },
   {
-    "id": 1313,
-    "name": "מרגרינה - פוליבה",
-    "unitText": "200 גרם",
-    "description": "200 גרם",
-    "price": 3.7,
+    "id": 459,
+    "name": "סלט חומוס מסעדה - צבר",
+    "unitText": "700 גרם",
+    "description": "700 גרם",
+    "price": 10.5,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 1313
+    "itemSalesId": 459
+  },
+  {
+    "id": 8936,
+    "name": "ממרח פסטו בזיליקום {בד\"ץ בית חלקיה}",
+    "unitText": "190 גרם",
+    "description": "עם אגוזי קשיו, 190 גרם",
+    "price": 12.8,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 8936
+  },
+  {
+    "id": 14345,
+    "name": "משקה סויה - שדות",
+    "unitText": "1 ליטר",
+    "description": "1 ליטר, ללא תוספת סוכר",
+    "price": 7.8,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 14345
+  },
+  {
+    "id": 330,
+    "name": "משקה שיבולת שועל - תנובה אלטרנטיב (כתום)",
+    "unitText": "1 ליטר",
+    "description": "ללא תוספת סוכר, 1 ליטר,",
+    "price": 11.5,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 330
   },
   {
     "id": 7790,
@@ -640,54 +690,54 @@
     "itemSalesId": 7790
   },
   {
-    "id": 11174,
-    "name": "רביעיית גבינה מותכת 18% - משק צוריאל",
-    "unitText": "25*4 גרם",
-    "description": "25*4 גרם, סה\"כ 100 גרם",
-    "price": 7.5,
+    "id": 14346,
+    "name": "גבינה בולגרית פיראוס 16% - תנובה",
+    "unitText": "200 גרם",
+    "description": "200 גרם",
+    "price": 16.8,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 11174
+    "itemSalesId": 14346
   },
   {
-    "id": 10030,
-    "name": "גבינה בולגרית מעודנת 5% - משק צוריאל",
-    "unitText": "250 גרם",
-    "description": "250 גרם",
-    "price": 20,
-    "category": "מוצרי חלב",
-    "subCategory": "",
-    "itemSalesId": 10030
-  },
-  {
-    "id": 8071,
-    "name": "גבינת שמנת עם זיתים 25% - הכפרייה",
+    "id": 699,
+    "name": "גבינת שמנת 25% - הכפרייה",
     "unitText": "500 גרם",
-    "description": "500 גרם, במרקם עדין",
+    "description": "500 גרם, במרקם עדין וטבעי",
     "price": 20,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 8071
+    "itemSalesId": 699
   },
   {
-    "id": 896,
-    "name": "קוטג' 250 גר' - טרה",
-    "unitText": "",
-    "description": "5%",
-    "price": 6,
+    "id": 5189,
+    "name": "גבינה 5% - טרה",
+    "unitText": "500 גר'",
+    "description": "500 גר'",
+    "price": 8.8,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 896
+    "itemSalesId": 5189
   },
   {
-    "id": 898,
-    "name": "שמנת מתוקה להקצפה 32% טרה",
-    "unitText": "250 מ\"ל",
-    "description": "250 מ\"ל",
-    "price": 7.5,
+    "id": 900,
+    "name": "חמאה טרה",
+    "unitText": "200 גרם",
+    "description": "200 גרם",
+    "price": 9.1,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 898
+    "itemSalesId": 900
+  },
+  {
+    "id": 899,
+    "name": "רביעיית שמנת חמוצה טרה",
+    "unitText": "100*4 מ\"ל",
+    "description": "100*4 מ\"ל",
+    "price": 6.3,
+    "category": "מוצרי חלב",
+    "subCategory": "",
+    "itemSalesId": 899
   },
   {
     "id": 2426,
@@ -700,14 +750,14 @@
     "itemSalesId": 2426
   },
   {
-    "id": 6383,
-    "name": "גבינה צהובה עמק - 600 גר'",
+    "id": 905,
+    "name": "גבינה צהובה 500 גר' - נעם (אריזת וואקום)",
     "unitText": "",
     "description": "פרוסות גבינה צהובה בוואקום",
-    "price": 31.8,
+    "price": 29,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 6383
+    "itemSalesId": 905
   },
   {
     "id": 8112,
@@ -730,24 +780,14 @@
     "itemSalesId": 895
   },
   {
-    "id": 5178,
-    "name": "מאגדת מעדני סימפלי פרוט 3% שומן - מולר {תות ואפרסק}",
+    "id": 5176,
+    "name": "מאגדת מעדני סימפלי פרוט 0% שומן - מולר",
     "unitText": "8*150 מ\"ל",
-    "description": "בטעמי תות ואפרסק 8*150 מ\"ל",
+    "description": "תות ואפרסק 8*150 מ\"ל,",
     "price": 28.4,
     "category": "מוצרי חלב",
     "subCategory": "",
-    "itemSalesId": 5178
-  },
-  {
-    "id": 688,
-    "name": "מאגדת יוגורט במתיקות מעודנת 1.2% - מולר",
-    "unitText": "",
-    "description": "150*8, שמינייה, מולר",
-    "price": 17.8,
-    "category": "מוצרי חלב",
-    "subCategory": "",
-    "itemSalesId": 688
+    "itemSalesId": 5176
   },
   {
     "id": 7596,
@@ -770,1904 +810,1564 @@
     "itemSalesId": 8258
   },
   {
-    "id": 588,
-    "name": "לקט קלאסי קצוץ (350 גרם)",
-    "unitText": "",
-    "description": "חסה, גזר וכרוב סגול חתוכים, בוואקום",
-    "price": 7.8,
-    "category": "עלים וקצוצים",
-    "subCategory": "",
-    "itemSalesId": 588
-  },
-  {
-    "id": 405,
-    "name": "חסה אייסברג קצוצה (350 גרם)",
-    "unitText": "",
-    "description": "באריזת וואקום",
-    "price": 7.8,
-    "category": "עלים וקצוצים",
-    "subCategory": "",
-    "itemSalesId": 405
-  },
-  {
-    "id": 404,
-    "name": "כרוב לבן קצוץ 400 גרם",
-    "unitText": "400 גרם",
-    "description": "400 גרם",
-    "price": 7.2,
-    "category": "עלים וקצוצים",
-    "subCategory": "",
-    "itemSalesId": 404
-  },
-  {
-    "id": 787,
-    "name": "שישיית פפסי ZERO {1.5 ליטר} (מ.מ.)",
-    "unitText": "9 ליטר",
-    "description": "סה\"כ 9 ליטר",
-    "price": 27.8,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 787
-  },
-  {
-    "id": 973,
-    "name": "יין קליל - יקבי ציון",
+    "id": 597,
+    "name": "יין גן עדן מתוק - תווית חום כהה",
     "unitText": "750 מ\"ל",
-    "description": "750 מ\"ל, יין אדום לקידוש בעל תכולת כוהל נמוכה, מכיל 4% כוהל",
-    "price": 13.9,
+    "description": "750 מ\"ל",
+    "price": 18.8,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 973
+    "itemSalesId": 597
   },
   {
-    "id": 419,
-    "name": "קרטון מיץ ענבים אדום תירוש 100% ענבים - קייטי/ציון (6 יח' בקרטון) {מ.מ.}",
-    "unitText": "1 ליטר",
-    "description": "6 בקבוקים 1 ליטר, 100% ענבים מיוצר בטכנולוגיה שונה מעט מהרגיל והוא יותר צלול., יקבי ציון",
-    "price": 60,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 419
-  },
-  {
-    "id": 12279,
-    "name": "קרטון קמח חלה (10 קילו)  {קרטון כחול}",
-    "unitText": "",
-    "description": "10 אריזות של קילו, בחזקת נקי מחרקים ללא צורך בניפוי,",
-    "price": 68,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 12279
-  },
-  {
-    "id": 450,
-    "name": "קמח כוסמין לבן {ישבר} - (קרטון לבן 10 קילו) {מ.מ.}",
+    "id": 546,
+    "name": "קרטון קמח כוסמין 80% (10 יח בקרטון חום) {ישבר}",
     "unitText": "",
     "description": "בחזקת נקי מחרקים ללא צורך בבדיקה",
     "price": 69,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 450
+    "itemSalesId": 546
   },
   {
-    "id": 6107,
-    "name": "קרטון קמח מולינו ללא גלוטן - (ללחם וחלות המוציא)",
-    "unitText": "500 גרם",
-    "description": "7 חבילות 500 גרם כל אחת, תערובת איטלקית לאפייה על בסיס עמילן חיטה ללא גלוטן, מתאים להכנת לחם וחלות שברכתם המוציא לחם מן הארץ",
-    "price": 98,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 6107
-  },
-  {
-    "id": 601,
-    "name": "סוכר עשירייה",
+    "id": 547,
+    "name": "קרטון בצבע כחול קמח לבן מנופה (10 יח')",
     "unitText": "",
-    "description": "",
-    "price": 32.5,
+    "description": "בחזקת נקי מחרקים ללא צורך בניפוי,",
+    "price": 45,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 601
+    "itemSalesId": 547
   },
   {
-    "id": 403,
-    "name": "פסטה (צורות) {מ.מ.}",
+    "id": 401,
+    "name": "ספגטי (מקלות) {מ.מ.}",
     "unitText": "500 גר'",
-    "description": "500 גר',",
+    "description": "500 גר'",
     "price": 2.2,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 403
+    "itemSalesId": 401
   },
   {
-    "id": 415,
-    "name": "אטריות דקיקות למרק קייטי",
-    "unitText": "500 גר'",
-    "description": "500 גר'",
-    "price": 3.4,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 415
-  },
-  {
-    "id": 9231,
-    "name": "טורטייה (מזונות) - קייטי",
-    "unitText": "8 יח",
-    "description": "8 יח, קוטר 20 ס\"מ, סה\"כ 320 גרם, ב. מזונות",
-    "price": 9.7,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 9231
-  },
-  {
-    "id": 586,
-    "name": "אורז פרסי איכותי בוואקום {מ.מ.}",
-    "unitText": "1 קילו",
-    "description": "1 קילו",
-    "price": 7.9,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 586
-  },
-  {
-    "id": 9593,
-    "name": "חומוס ענק בוואקום 1 קילו",
+    "id": 741,
+    "name": "פתיתים אפויים",
     "unitText": "",
     "description": "",
+    "price": 3.5,
+    "category": "מוצרי יסוד",
+    "subCategory": "",
+    "itemSalesId": 741
+  },
+  {
+    "id": 740,
+    "name": "אטריות",
+    "unitText": "400 גר'",
+    "description": "400 גר', מתאים להכנת קוגעל",
+    "price": 3.9,
+    "category": "מוצרי יסוד",
+    "subCategory": "",
+    "itemSalesId": 740
+  },
+  {
+    "id": 1171,
+    "name": "מלפפון חמוץ במלח 18-25 בני דרום",
+    "unitText": "560 גר'",
+    "description": "מלפפונים קטנים, 560 גר'",
+    "price": 7.7,
+    "category": "קטניות ושימורים",
+    "subCategory": "",
+    "itemSalesId": 1171
+  },
+  {
+    "id": 11785,
+    "name": "מארז שלישיית עגבניות מרוסקות",
+    "unitText": "400 גרם",
+    "description": "400 גרם ליחידה, סה\"כ 1.2 ק\"ג",
+    "price": 11.5,
+    "category": "קטניות ושימורים",
+    "subCategory": "",
+    "itemSalesId": 11785
+  },
+  {
+    "id": 14334,
+    "name": "תירס שימורים - קבוצת יבנה {מ.מ.} (לנדא)",
+    "unitText": "370 גרם",
+    "description": "370 גרם לאחר סינון, בכשרות הרב לנדא",
+    "price": 3.9,
+    "category": "מוצרי יסוד",
+    "subCategory": "",
+    "itemSalesId": 14334
+  },
+  {
+    "id": 742,
+    "name": "טבעות זיתים ירוקים - שימורים {מ.מ.}",
+    "unitText": "275 גרם",
+    "description": "275 גרם לאחר סינון, לסלטים פיצות ועוד",
+    "price": 7.7,
+    "category": "קטניות ושימורים",
+    "subCategory": "",
+    "itemSalesId": 742
+  },
+  {
+    "id": 100,
+    "name": "פטריות חתוכות שימורים - קייטי",
+    "unitText": "400 גרם",
+    "description": "400 גרם, לאחר סינון 240 גרם",
+    "price": 3.9,
+    "category": "קטניות ושימורים",
+    "subCategory": "",
+    "itemSalesId": 100
+  },
+  {
+    "id": 877,
+    "name": "טונה במים רביעיה - קייטי",
+    "unitText": "",
+    "description": "",
+    "price": 13.5,
+    "category": "קטניות ושימורים",
+    "subCategory": "",
+    "itemSalesId": 877
+  },
+  {
+    "id": 1502,
+    "name": "ממרח טונה - רביעייה (צהוב)",
+    "unitText": "158 גר'",
+    "description": "158 גר' ליחידה",
     "price": 17.8,
     "category": "קטניות ושימורים",
     "subCategory": "",
-    "itemSalesId": 9593
+    "itemSalesId": 1502
   },
   {
-    "id": 757,
-    "name": "גריסי פנינה בוואקום ",
-    "unitText": "",
-    "description": "",
-    "price": 9.8,
-    "category": "קטניות ושימורים",
+    "id": 10283,
+    "name": "מחיות תפוח בננה לפעוטות בפאווצ' פריפוש - קייטי",
+    "unitText": "4*100 גרם",
+    "description": "4*100 גרם מקור הסוכרים בפרי עצמו",
+    "price": 8.5,
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 757
+    "itemSalesId": 10283
   },
   {
-    "id": 8479,
-    "name": "שעועית בוואקום 900 גר'",
-    "unitText": "",
-    "description": "",
-    "price": 11.8,
-    "category": "קטניות ושימורים",
+    "id": 96,
+    "name": "שמן זית למאור",
+    "unitText": "1 ליטר",
+    "description": "1 ליטר, תוצרת ספרד,",
+    "price": 12.8,
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 8479
+    "itemSalesId": 96
   },
   {
-    "id": 182,
-    "name": "עדשים אדומים בוואקום 1 קילו",
-    "unitText": "",
-    "description": "",
-    "price": 10.7,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 182
-  },
-  {
-    "id": 9817,
-    "name": "בורגול בוואקום 1 קילו - מיה",
-    "unitText": "",
-    "description": "בחזקת נקי מחרקים, המהדר יבדוק קלות",
-    "price": 11.5,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 9817
-  },
-  {
-    "id": 1093,
-    "name": "קינואה בוואקום 500 גרם",
-    "unitText": "",
-    "description": "יתכן ויגיע מיה או זה ברור",
-    "price": 9.8,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 1093
-  },
-  {
-    "id": 104,
-    "name": "אפונה בוואקום 1 קילו",
-    "unitText": "",
-    "description": "",
-    "price": 9.9,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 104
-  },
-  {
-    "id": 490,
-    "name": "שומשום בוואקום אריזה מוגדלת",
-    "unitText": "400 גרם",
-    "description": "400 גרם",
-    "price": 10.8,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 490
-  },
-  {
-    "id": 421,
-    "name": "קווקר הכנה מהירה בוואקום",
-    "unitText": "",
-    "description": "",
-    "price": 7.5,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 421
-  },
-  {
-    "id": 989,
-    "name": "טונה בשמן רביעייה",
-    "unitText": "",
-    "description": "140*4, משקל מסונן 98*4.",
-    "price": 12.7,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 989
-  },
-  {
-    "id": 72,
-    "name": "חצאי אפרסק גדול {שימורים}",
-    "unitText": "820 גרם",
-    "description": "820 גרם, לאחר סינון 460 גרם",
-    "price": 5.8,
-    "category": "קטניות ושימורים",
-    "subCategory": "",
-    "itemSalesId": 72
-  },
-  {
-    "id": 341,
-    "name": "חומץ טבעי 5%",
+    "id": 99,
+    "name": "שמן קנולה",
     "unitText": "1 ליטר",
     "description": "1 ליטר",
-    "price": 3.9,
+    "price": 6.5,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 341
+    "itemSalesId": 99
   },
   {
-    "id": 6186,
-    "name": "מיונז תלמה 0.5 קילו",
+    "id": 8316,
+    "name": "נס-קפה טסטר צ'ויס",
+    "unitText": "200 גרם",
+    "description": "200 גרם",
+    "price": 35.9,
+    "category": "מוצרי יסוד",
+    "subCategory": "",
+    "itemSalesId": 8316
+  },
+  {
+    "id": 821,
+    "name": "שקדי מרק",
+    "unitText": "400 גר'",
+    "description": "מיוצר ע\"י מנה, 400 גר'",
+    "price": 6.6,
+    "category": "מוצרי יסוד",
+    "subCategory": "",
+    "itemSalesId": 821
+  },
+  {
+    "id": 73,
+    "name": "טחינה 0.5 קילו - אחווה",
     "unitText": "",
-    "description": "",
-    "price": 9.9,
+    "description": "מיוצר ע\"י אחווה, יתכן ויגיע ממותג אחווה או טורקיז",
+    "price": 8.3,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 6186
+    "itemSalesId": 73
   },
   {
-    "id": 14061,
-    "name": "רוטב אלף האיים - הלמנס",
-    "unitText": "305 מ\"ל",
-    "description": "מתאים לסלטים ולכריכים, 305 מ\"ל",
-    "price": 9.5,
+    "id": 343,
+    "name": "קטשופ אסם",
+    "unitText": "750 מ\"ל",
+    "description": "750 מ\"ל",
+    "price": 10.5,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 14061
+    "itemSalesId": 343
   },
   {
-    "id": 7734,
-    "name": "שקית רוטב פטריות אסם",
-    "unitText": "30 גרם",
-    "description": "30 גרם",
-    "price": 3.4,
+    "id": 10648,
+    "name": "דבש בבקבוק לחיץ - אריזת ענק",
+    "unitText": "1.25 ק\"ג",
+    "description": "1.25 ק\"ג",
+    "price": 39.7,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 7734
+    "itemSalesId": 10648
   },
   {
-    "id": 241,
-    "name": "תה נמס אנגלי",
-    "unitText": "20 גרם",
-    "description": "בצנצנת זכוכית 20 גרם, מתאים להכנת כ 350 כוסות תה",
-    "price": 14.7,
-    "category": "מוצרי יסוד",
-    "subCategory": "",
-    "itemSalesId": 241
-  },
-  {
-    "id": 335,
-    "name": "פלפל שחור טהור בשקית",
-    "unitText": "150 גרם",
-    "description": "150 גרם",
+    "id": 14311,
+    "name": "קרם קוקוס בפחית - B&D",
+    "unitText": "400 מ\"ל",
+    "description": "400 מ\"ל",
     "price": 7.8,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 335
+    "itemSalesId": 14311
   },
   {
-    "id": 678,
-    "name": "קשיו קלוי - הטיב",
-    "unitText": "200 גרם",
-    "description": "200 גרם",
-    "price": 12.8,
+    "id": 102,
+    "name": "שמרים יבשי-ם - פאקא",
+    "unitText": "500 גרם",
+    "description": "500 גרם",
+    "price": 11,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 678
+    "itemSalesId": 102
   },
   {
-    "id": 89,
-    "name": "גרעיני חמניות קלוף",
-    "unitText": "",
-    "description": "",
-    "price": 6.8,
+    "id": 86,
+    "name": "סוכר חום דמררה",
+    "unitText": "1 קילו",
+    "description": "1 קילו",
+    "price": 5.8,
     "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 89
+    "itemSalesId": 86
   },
   {
-    "id": 1173,
-    "name": "קרמבו וניל 8 יח ריאו",
+    "id": 656,
+    "name": "אבקת סוכר {מ.מ.}",
     "unitText": "",
     "description": "",
-    "price": 10.7,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 1173
-  },
-  {
-    "id": 11848,
-    "name": "מארז חטיף דגנים שוגי (בטעם שוקולד) - תלמה",
-    "unitText": "6 יח'",
-    "description": "חלבי, חטיף פתיתי תירס קלויים בטעם שוקולד, 6 יח' * 26 גר'",
-    "price": 10.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 11848
-  },
-  {
-    "id": 715,
-    "name": "קורנפלקס 750 גרם  - קייטי",
-    "unitText": "",
-    "description": "",
-    "price": 11.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 715
-  },
-  {
-    "id": 525,
-    "name": "דגני בוקר קרמים נוגט xl אריזה מוגדלת",
-    "unitText": "700 גרם",
-    "description": "700 גרם,",
-    "price": 16.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 525
-  },
-  {
-    "id": 8480,
-    "name": "קוקומן חום לבן - תלמה",
-    "unitText": "375 גרם",
-    "description": "375 גרם, דגנים פריכים בטעם שוקולד וניל",
-    "price": 15.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 8480
-  },
-  {
-    "id": 603,
-    "name": "מארז פרכיות אורז מיני (8 יח' במארז)",
-    "unitText": "40 גרם",
-    "description": "8 חבילות פרכיות אורז מיני כ\"א 40 גרם",
-    "price": 16.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 603
-  },
-  {
-    "id": 10702,
-    "name": "מארז פיטנס בר פריכיות עם שוקולד חלב - fitness",
-    "unitText": "14 גרם",
-    "description": "6 אריזות אישיות * 14 גרם, מכיל דגנים מלאים, חלבי",
-    "price": 10.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 10702
-  },
-  {
-    "id": 680,
-    "name": "קרטון ביסקוויט פתיבר 1.6 קילו קייטי {מ.מ.}",
-    "unitText": "",
-    "description": "וניל, מחולק ל 8 אריזות פנימיות",
-    "price": 15.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 680
-  },
-  {
-    "id": 7598,
-    "name": "קרטון עוגיות סנדוויץ - הדר {מ.מ.}",
-    "unitText": "900 גר'",
-    "description": "שוקו שוקו או שוקו וניל, 6 אריזות פנימיות, סה\"כ 900 גר'",
-    "price": 15.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 7598
-  },
-  {
-    "id": 1907,
-    "name": "טבעות מצופות - ברמן",
-    "unitText": "180 גרם",
-    "description": "180 גרם, מצופות שוקולד מלמטה",
-    "price": 4.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 1907
-  },
-  {
-    "id": 838,
-    "name": "נשנושים בטעם שמנת בצל - בייגל בייגל {מ.מ.}",
-    "unitText": "260 גרם",
-    "description": "260 גרם",
-    "price": 9.2,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 838
-  },
-  {
-    "id": 7764,
-    "name": "לחמית חיטה מלאה ושיפון - אסם",
-    "unitText": "230 גרם",
-    "description": "230 גרם",
-    "price": 6.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 7764
-  },
-  {
-    "id": 6544,
-    "name": "גריסיני - מאיר בייגל",
-    "unitText": "200 גרם",
-    "description": "200 גרם,",
-    "price": 6.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 6544
-  },
-  {
-    "id": 9648,
-    "name": "בייגלה אצבעות עם שומשום - מאיר בייגל",
-    "unitText": "300 גרם",
-    "description": "300 גרם",
-    "price": 6.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 9648
-  },
-  {
-    "id": 12169,
-    "name": "בייגלה רשת עם מלח - מאנצ'י",
-    "unitText": "300 גרם",
-    "description": "300 גרם",
     "price": 3.9,
-    "category": "דגנים וממתקים ",
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 12169
+    "itemSalesId": 656
   },
   {
-    "id": 10627,
-    "name": "בייגלה שטוחים שוקולד - אסם",
-    "unitText": "120 גר'",
-    "description": "120 גר', חלבי",
-    "price": 8.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 10627
-  },
-  {
-    "id": 2125,
-    "name": "וופל קראנצ' בטעם שוקולד",
-    "unitText": "200 גרם",
-    "description": "200 גרם,",
-    "price": 2.6,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 2125
-  },
-  {
-    "id": 10716,
-    "name": "שישיית חטיפי צ'יפס קלאסי טבעי - קייטי {מ.מ.}",
-    "unitText": "210 גרם",
-    "description": "35*6, סה\"כ 210 גרם",
-    "price": 10.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 10716
-  },
-  {
-    "id": 8174,
-    "name": "מאגדת במבה נוגט אסם - חמישייה",
-    "unitText": "30 גרם",
-    "description": "5 חבילות * 30 גרם",
-    "price": 9.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 8174
-  },
-  {
-    "id": 7820,
-    "name": "חטיף פופקו - אסם",
-    "unitText": "80 גר",
-    "description": "80 גר, פופקורן בטעם חמאה ודבש",
-    "price": 3.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 7820
-  },
-  {
-    "id": 9754,
-    "name": "נשנושים איירביס - בייגל בייגל (50 גר')",
-    "unitText": "50 גרם",
-    "description": "50 גרם, יתכן ויגיע בטעם בצל או פלאפל",
-    "price": 3.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 9754
-  },
-  {
-    "id": 12278,
-    "name": "חטיף תירס קריספו - קייטי",
-    "unitText": "50 גר'",
-    "description": "50 גר', בטעם טבעי",
-    "price": 2.4,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 12278
-  },
-  {
-    "id": 7824,
-    "name": "חטיף קראנצ'וס (דמוי ביסלי)",
-    "unitText": "55 גרם",
-    "description": "55 גרם, יתכן ויגיע בטעמים שונים, מיוצר ע\"י חברת מנה",
-    "price": 1.9,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 7824
-  },
-  {
-    "id": 1650,
-    "name": "חטיף מקלוני תירס (20 יחידות) ",
-    "unitText": "17 גר",
-    "description": "20 חבילות של 17 גר",
-    "price": 9.2,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 1650
-  },
-  {
-    "id": 511,
-    "name": "מאגדת במבה תות -  תותי (12*10)",
-    "unitText": "",
-    "description": "",
-    "price": 6.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 511
-  },
-  {
-    "id": 727,
-    "name": "מארז טופי פס מיני {אריזה מוגדלת} - קייטי {מ.מ.}",
-    "unitText": "40 יח",
-    "description": "סוכריות טופי בטעם פירות, כ 40 יח סה\"כ 400 גרם",
-    "price": 8.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 727
-  },
-  {
-    "id": 14340,
-    "name": "סוכריות (ג'לי) גומי מסוכרות",
-    "unitText": "150 גר'",
-    "description": "150 גר', יתכן ויסופק בטעם בננה מתוק או תות חמוץ",
-    "price": 4.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 14340
-  },
-  {
-    "id": 10651,
-    "name": "כדורי גומי מצופים סוכריות - קראנצ'י גאמי {מ.מ.}",
-    "unitText": "500 גר'",
-    "description": "500 גר', יתכן ויגיע בטעם פטל או אבטיח",
-    "price": 9.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 10651
-  },
-  {
-    "id": 10482,
-    "name": "מרשמלו בטעם אבטיח {מהדורה חדשה} - כרמית",
-    "unitText": "150 גר'",
-    "description": "150 גר'",
-    "price": 4.5,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 10482
-  },
-  {
-    "id": 221,
-    "name": "מארז דרג'ה (עדשים צבעוניות)",
-    "unitText": "450 גרם",
-    "description": "450 גרם",
-    "price": 12.8,
-    "category": "דגנים וממתקים ",
-    "subCategory": "",
-    "itemSalesId": 221
-  },
-  {
-    "id": 7822,
-    "name": "חיתולים מידה 5 - בייביסיטר {מ.מ.}",
-    "unitText": "34 יח'",
-    "description": "34 יח' (לתשומת לבכם ישנם אריזות של המותג הזה עם כמות נמוכה יותר של חיתולים)",
-    "price": 24.8,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 7822
-  },
-  {
-    "id": 532,
-    "name": "טיטולים פרימיום מידה 4+  חוגלה {מ.מ.}",
-    "unitText": "34 יח'",
-    "description": "34 יח'",
-    "price": 24.8,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 532
-  },
-  {
-    "id": 606,
-    "name": "(ירוק) ג'ל כביסה פרסיל - 3.8 ליטר",
-    "unitText": "",
-    "description": "אוניברסלי",
-    "price": 35.8,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 606
-  },
-  {
-    "id": 580,
-    "name": "שמפו הוואי קשקשים (אדום) {סדרה מחודשת} {מ.מ.}",
-    "unitText": "650 מ\"ל",
-    "description": "650 מ\"ל",
-    "price": 7.7,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 580
-  },
-  {
-    "id": 581,
-    "name": "מרכך לשיער הוואי (ירוק) {סדרה מחודשת} {מ.מ.}",
-    "unitText": "650 מ\"ל",
-    "description": "650 מ\"ל,",
-    "price": 7.7,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 581
-  },
-  {
-    "id": 6404,
-    "name": "נוזל לניקוי והברקת כלי כסף - גודרדס",
-    "unitText": "125 מ\"ל",
-    "description": "125 מ\"ל",
-    "price": 12.9,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 6404
-  },
-  {
-    "id": 535,
-    "name": "קרטונית נרות מילוי - 6 שעות",
-    "unitText": "72 יח'",
-    "description": "72 יח'",
-    "price": 12.8,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 535
-  },
-  {
-    "id": 1049,
-    "name": "מפיות אלגנט 20 יח דוגמאות שונות",
+    "id": 10862,
+    "name": "פפריקה חריפה בשקית",
     "unitText": "",
     "description": "",
     "price": 2.7,
-    "category": "לחד פעמי אלגנט",
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 1049
+    "itemSalesId": 10862
   },
   {
-    "id": 7736,
-    "name": "צלחת אלגנט גדולה שקופה - אריזה מוגדלת",
-    "unitText": "50 יח",
-    "description": "50 יח",
-    "price": 8.5,
-    "category": "לחד פעמי אלגנט",
+    "id": 1821,
+    "name": "חמוציות עם רכז תפוחים",
+    "unitText": "170 גרם",
+    "description": "170 גרם",
+    "price": 7.5,
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 7736
+    "itemSalesId": 1821
   },
   {
-    "id": 7737,
-    "name": "צלחת אלגנט קטנה שקופה - אריזה מוגדלת",
-    "unitText": "50 יח",
-    "description": "50 יח",
-    "price": 5.5,
-    "category": "לחד פעמי אלגנט",
+    "id": 5689,
+    "name": "פיסטוק קלוי בקופסא - הטיב",
+    "unitText": "160 גרם",
+    "description": "160 גרם",
+    "price": 14.8,
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 7737
+    "itemSalesId": 5689
   },
   {
-    "id": 7735,
-    "name": "צלחת אלגנט מרק שקופה - אריזה מוגדלת",
-    "unitText": "50 יח",
-    "description": "50 יח",
-    "price": 5.5,
-    "category": "לחד פעמי אלגנט",
+    "id": 239,
+    "name": "שוקולד ציפס אמיתי - מיה",
+    "unitText": "200 גרם",
+    "description": "200 גרם",
+    "price": 11.5,
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 7735
+    "itemSalesId": 239
   },
   {
-    "id": 5032,
-    "name": "לפתנית אלגנט שקופה - אריזה מוגדלת",
-    "unitText": "50 יח'",
-    "description": "50 יח'",
-    "price": 3.5,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 5032
-  },
-  {
-    "id": 317,
-    "name": "מזלג שקוף 50 יח'",
+    "id": 70,
+    "name": "חלווה - בלוק",
     "unitText": "",
     "description": "",
-    "price": 2.5,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 317
-  },
-  {
-    "id": 319,
-    "name": "סכין שקופה 50 יח'",
-    "unitText": "",
-    "description": "",
-    "price": 2.5,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 319
-  },
-  {
-    "id": 320,
-    "name": "כף שקופה 50 יח'",
-    "unitText": "",
-    "description": "",
-    "price": 2.5,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 320
-  },
-  {
-    "id": 318,
-    "name": "כפית שקופה 50 יח'",
-    "unitText": "",
-    "description": "",
-    "price": 1.8,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 318
-  },
-  {
-    "id": 8246,
-    "name": "כוסות לשתייה קרה 100 יח",
-    "unitText": "1.6 גרם",
-    "description": "כ 1.6 גרם לכוס",
-    "price": 2.8,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 8246
-  },
-  {
-    "id": 5752,
-    "name": "כוסות (10 OZ) לשתיה חמה גדולות ",
-    "unitText": "300 מ\"ל",
-    "description": "300 מ\"ל, 50 יח'",
-    "price": 5.8,
-    "category": "לחד פעמי אלגנט",
-    "subCategory": "",
-    "itemSalesId": 5752
-  },
-  {
-    "id": 313,
-    "name": "מיכל מלבני 2 קילו- שביעייה (מיכלי אחסון)",
-    "unitText": "",
-    "description": "מיכל פלסטיק לאיחסון סלטים ואוכל",
     "price": 9.5,
-    "category": "לחד פעמי אלגנט",
+    "category": "מוצרי יסוד",
     "subCategory": "",
-    "itemSalesId": 313
+    "itemSalesId": 70
   },
   {
-    "id": 1062,
-    "name": "נייר סופג גלילים כפולים",
-    "unitText": "12 ג",
-    "description": "על מנת לחסוך במקום, בכל גליל כמות כפולה, סך הכל שווה ל 12 גלילי נייר סופג רגילים,",
-    "price": 15.8,
-    "category": "טיפוח ונקיון",
+    "id": 10843,
+    "name": "פצפוצי אורז - b&d",
+    "unitText": "500 גרם",
+    "description": "500 גרם",
+    "price": 18.5,
+    "category": "דגנים וממתקים ",
     "subCategory": "",
-    "itemSalesId": 1062
+    "itemSalesId": 10843
   },
   {
-    "id": 12217,
-    "name": "מאגדת מגבוני נייר נשטפים באסלה - קייטי",
-    "unitText": "",
-    "description": "6 חבילות, 60 מגבוני טואלט בחבילה סה\"כ 360 מגבונים.",
-    "price": 21.5,
-    "category": "טיפוח ונקיון",
-    "subCategory": "",
-    "itemSalesId": 12217
-  },
-  {
-    "id": 6209,
-    "name": "עכבר אלחוטי איכותי  למחשב - ASUS",
-    "unitText": "",
-    "description": "",
-    "price": 27.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 6209
-  },
-  {
-    "id": 11727,
-    "name": "תיק מחשב שחור - ASUS",
-    "unitText": "",
-    "description": "דק וקל לנשיאה באמצעות ידיות או רצועת כתף, מתאים למחשבים עד 16 אינץ' וכולל ריפוד פנימי להגנה על המכשיר",
-    "price": 44,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 11727
-  },
-  {
-    "id": 11906,
-    "name": "טלפון אלחוטי+ שלוחה אחת פנסוניק - דגם KXTG6812MBB",
-    "unitText": "",
-    "description": "תפריט וספר טלפונים בעברית, ספר טלפונים עד 100 שמות ו50 שיחות נכנסות אחרונות, צג מואר 1.8 אינץ', ניתן לחבר בתוספת למכשיר ולשלוח עוד 4 שלוחות ",
-    "price": 369,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 11906
-  },
-  {
-    "id": 2086,
-    "name": "שעון מעורר מחוגים אנלוגי מעוצב - CASIO",
-    "unitText": "",
-    "description": "עם צלצול פעמון, תאורה ונודניק, כולל סוללה, יתכן ויגיע בגווני שחור או אדום",
-    "price": 95,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 2086
-  },
-  {
-    "id": 919,
-    "name": "מארז 8 סוללות AA - אנרגייזר",
-    "unitText": "",
-    "description": "",
-    "price": 19.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 919
-  },
-  {
-    "id": 1760,
-    "name": "מגן ברקים",
-    "unitText": "",
-    "description": "עם מנגנון להשהיית החשמל כ 4 דקות מתאים למקררים ולמכונות כביסה",
-    "price": 25,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1760
-  },
-  {
-    "id": 1147,
-    "name": "שישיית נורות לד 12W ",
-    "unitText": "1080 ל",
-    "description": "אור לבן, כ 1080 לומינס",
-    "price": 14.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1147
-  },
-  {
-    "id": 8592,
-    "name": "מעבד מזון Bosch - דגם MCM3110",
-    "unitText": "2.3 ליטר",
-    "description": "תוצרת אירופה, צבע לבן, הספק 800W, קערה בנפח חיצוני 2.3 ליטר (קיבולת נוזלים 1.2 ליטר) עם 2 דיסקיות לגירוד ופריסה גס ועדין, אביזרים לקיצוץ ערב",
-    "price": 394,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 8592
-  },
-  {
-    "id": 14200,
-    "name": "הליכון חשמלי קומפקטי עם ידיות אחיזה נשלפות - SMARTER",
-    "unitText": "1 ל",
-    "description": "דגם: TD03-ET-157, בעל מנוע בהספק 0.6 כ\"ס, ומהירות מתכווננת בין 1 ל-6 קמ\"ש, כולל תצוגת LED המציגה זמן, המהירות, המרחק ושריפת הקלוריות, כולל ש",
-    "price": 668,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 14200
-  },
-  {
-    "id": 11970,
-    "name": "שואב שוטף אלחוטי טינקו - דגם S9 Artist II",
-    "unitText": "1 ליטר",
-    "description": "מנקה משני צידי המברשת, חיישן חכם המזהה את רמת הלכלוך על הרצפה ומתאים אוטומטית את עוצמת השאיבה וזרימת המים, מתאים ללכלוך רטוב ויבש, אבק, פסול",
-    "price": 1648,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 11970
-  },
-  {
-    "id": 6236,
-    "name": "כסא אוכל לתינוק",
-    "unitText": "",
-    "description": "צבע לבן, מושב פלסטיק עם מגש נשלף, עם שקע במגש להנחת כוס, ורגלי מתכת מתפרקות, (דמוי איקאה)",
-    "price": 89,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 6236
-  },
-  {
-    "id": 8918,
-    "name": "מאריך מותאם לעגלת יויו - מנח רגליים",
-    "unitText": "",
-    "description": "שחור",
-    "price": 49,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 8918
-  },
-  {
-    "id": 1757,
-    "name": "רביעיית מוצצים עם פטמת סיליקון אורטודנטית ",
-    "unitText": "",
-    "description": "לגיל שנה פלוס, בצבעים שונים, מבית אריסטוקרט",
-    "price": 13.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1757
-  },
-  {
-    "id": 14194,
-    "name": "שמן לתינוק - אריסטוקרט",
-    "unitText": "400 מ\"ל",
-    "description": "400 מ\"ל",
-    "price": 13.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 14194
-  },
-  {
-    "id": 783,
-    "name": "שמיכת צמר לתינוק צבעונית מודפסת",
-    "unitText": "",
-    "description": "גודל השמיכה 100*130 ס\"מ,100% פוליאסטר.",
-    "price": 29,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 783
-  },
-  {
-    "id": 1553,
-    "name": "משחק מטבח מפלסטיק לילדים",
-    "unitText": "",
-    "description": "בגובה 86 ס\"מ, רוחב 60 ס\"מ, עומק 28 ס\"מ, אלקטרוני עם אורות, צלילים, וכיור עם ברז מוציא מים, מגוון אביזרים למטבח, מדבקות להשלמת האווירה במטבח,",
-    "price": 88,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1553
-  },
-  {
-    "id": 14104,
-    "name": "משחק הרכבה חלקי פלסטיק בשקית",
-    "unitText": "400 גרם",
-    "description": "כ 400 גרם, של חלקי הרכבה צבעוניים במגוון גדלים וצורות, לבנייה כיד הדמיון.",
-    "price": 9.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 14104
-  },
-  {
-    "id": 5213,
-    "name": "ערכת חרוזים להשחלה",
-    "unitText": "",
-    "description": "כ 700 חרוזים במגוון צבעים צורות ואותיות שונות, ואביזרים ליצירת שרשראות צמידים, בקופסת פלסטיק מחולקת",
-    "price": 16.2,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 5213
-  },
-  {
-    "id": 11861,
-    "name": "חוברת ציור לצילום - הלורדים",
-    "unitText": "",
-    "description": "גודל A4, בנושא חוויות בחיק המשפחה, 23 איורים לצביעה, (בקניית החוברת ניתן לצלם את הדפים)",
-    "price": 7.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 11861
-  },
-  {
-    "id": 1312,
-    "name": "חוברת סודוקו A4 - אלפא ביתא",
-    "unitText": "",
-    "description": "עם 190 חידות סדוקו במגוון רמות קושי שונות, מקלי קלות ועד קשה מאוד ואף אתגרי, 78 עמודים, פתרונות מצורפים בסוף החוברת",
-    "price": 8.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1312
-  },
-  {
-    "id": 9353,
-    "name": "מארז דפי איחולים נסתרים",
-    "unitText": "",
-    "description": "כ 40 דפי רקע מעוצבים בגודל 9*9 ס\"מ כשבמרכזם ניתן לרשום איחולים , ו40 מדבקות גירוד לכיסוי הברכה שמתגלת על ידי גירוד המדבקה",
-    "price": 12.6,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 9353
-  },
-  {
-    "id": 14207,
-    "name": "ערכת יצירה מברג קיט",
-    "unitText": "",
-    "description": "להכנת תמונה באמצעות הברגת ברגים על גבי לוח עץ ושזירת חוטים צבעוניים סביב הברגים, פעילות מהנה המפתחת יצירתיות, מוטוריקה עדינה, דיוק וסבלנות, ",
-    "price": 13.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 14207
-  },
-  {
-    "id": 1361,
-    "name": "לורד ארטליין שחור 70 (ראש עגול) {יחידה}",
-    "unitText": "",
-    "description": "",
-    "price": 3.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1361
-  },
-  {
-    "id": 1369,
-    "name": "דפי צילום -500 דף",
-    "unitText": "80 גר'",
-    "description": "80 גר'",
-    "price": 13.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1369
-  },
-  {
-    "id": 1141,
-    "name": "מטריה לילדות מותגים",
-    "unitText": "",
-    "description": "יתכן ויגיע או הלו קיטי או מיקי מאוס בגונים או ורוד או סגול",
+    "id": 10391,
+    "name": "גליליות וופל קצרות למילוי בבליסטר {15 יח} - גלילית",
+    "unitText": "150 גרם",
+    "description": "150 גרם",
     "price": 9.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "category": "דגנים וממתקים ",
     "subCategory": "",
-    "itemSalesId": 1141
+    "itemSalesId": 10391
   },
   {
-    "id": 14195,
-    "name": "זוג גופיות ציצית לילדים - מידה 8 {איסוף כמוצר בודד}",
+    "id": 8395,
+    "name": "כריות נוגט - תלמה {מ.מ}",
+    "unitText": "686 גרם",
+    "description": "686 גרם",
+    "price": 22.8,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 8395
+  },
+  {
+    "id": 422,
+    "name": "קורנפלקס תלמה 850 גר'",
+    "unitText": "",
+    "description": "",
+    "price": 18.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 422
+  },
+  {
+    "id": 11258,
+    "name": "קורנפלקס דבש - קייטי",
+    "unitText": "500 גרם",
+    "description": "500 גרם, {לאלרגנים - מכיל גם קמח בוטנים, לשאר האלרגנים יש לעיין למטה במידע מוצר}",
+    "price": 10.8,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 11258
+  },
+  {
+    "id": 449,
+    "name": "דגני בוקר פירות xl אריזה מוגדלת",
+    "unitText": "600 גרם",
+    "description": "600 גרם",
+    "price": 13.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 449
+  },
+  {
+    "id": 474,
+    "name": "פרכיות אורז - אריזת ג'מבו",
+    "unitText": "800 גרם",
+    "description": "800 גרם",
+    "price": 25.8,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 474
+  },
+  {
+    "id": 1633,
+    "name": "ביסקוויט בטעם חמאה 1.5 ק\"ג קרטון לבן",
+    "unitText": "",
+    "description": "",
+    "price": 22,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 1633
+  },
+  {
+    "id": 5135,
+    "name": "קרטון עוגיות כרמל מצופות שוקולד",
+    "unitText": "600 גרם",
+    "description": "600 גרם, ארוז בשתי אריזות פנימיות.",
+    "price": 12,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 5135
+  },
+  {
+    "id": 6893,
+    "name": "עוגיות ביס ברמן",
+    "unitText": "180 גרם",
+    "description": "עוגיות ביס בטעם שוקולד, 180 גרם",
+    "price": 4.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 6893
+  },
+  {
+    "id": 1159,
+    "name": "חטיף אפוי מלוח דג דג - בייגל בייגל",
+    "unitText": "250 גרם",
+    "description": "250 גרם",
+    "price": 9.8,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 1159
+  },
+  {
+    "id": 665,
+    "name": "בייגלה שמיניות מלח - מאיר בייגל",
+    "unitText": "400 גר'",
+    "description": "400 גר',",
+    "price": 6.6,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 665
+  },
+  {
+    "id": 528,
+    "name": "[שימו לב זה בשקית]קרקר - בשקית",
+    "unitText": "200 גרם",
+    "description": "200 גרם",
+    "price": 3.9,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 528
+  },
+  {
+    "id": 1345,
+    "name": "וופלים",
+    "unitText": "200 גר'",
+    "description": "200 גר', מנעמים/עלמה,",
+    "price": 2.6,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 1345
+  },
+  {
+    "id": 1416,
+    "name": "וופלים מצופים 40 יח",
+    "unitText": "",
+    "description": "מנעמים,",
+    "price": 15,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 1416
+  },
+  {
+    "id": 8391,
+    "name": "קוביס - קוביות אפיפית מצופות שוקולד - כרמית",
+    "unitText": "200 גר'",
+    "description": "קוביות אפיפית במילוי קרם בטעם שוקולד מצופה שוקולד חלב, 200 גר', חלבי, ב. שהכל, מתאים גם ל ללא גלוטן",
+    "price": 9.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 8391
+  },
+  {
+    "id": 10776,
+    "name": "שישיית חטיפי צ'יפס קראנץ' - קייטי {מ.מ.}",
+    "unitText": "210 גרם",
+    "description": "35*6 סה\"כ 210 גרם",
+    "price": 10.8,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 10776
+  },
+  {
+    "id": 427,
+    "name": "במבה אסם מאגדת (ד)",
+    "unitText": "60 גרם",
+    "description": "60 גרם *4",
+    "price": 11.6,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 427
+  },
+  {
+    "id": 8568,
+    "name": "ביסלי פארטי מיקס אריזה גדולה - אסם",
+    "unitText": "150 גרם",
+    "description": "150 גרם, ביסלי, אפרופו ופיצוחים מתובלים",
+    "price": 6.9,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 8568
+  },
+  {
+    "id": 14065,
+    "name": "חטיף כיפלי בצל/גריל - תלמה",
+    "unitText": "70 גרם",
+    "description": "70 גרם",
+    "price": 4.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 14065
+  },
+  {
+    "id": 1638,
+    "name": "חטיף תן צ'אפ מיה",
+    "unitText": "",
+    "description": "יתכן ויגיע בצורות או בטעמים שונים",
+    "price": 2.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 1638
+  },
+  {
+    "id": 559,
+    "name": "מאגדת חטיף דמוי ביסלי {באגסי}",
+    "unitText": "",
+    "description": "20 שקיות, יתכן ויגיע טעמים שונים",
+    "price": 8.9,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 559
+  },
+  {
+    "id": 9369,
+    "name": "קרטונית דמוי מנטוס בשפורפרת - פשקעס {מ.מ.}",
+    "unitText": "720 גרם",
+    "description": "24 שפופרות ארוזות אחת אחת, סה\"כ 720 גרם, יתכן ויגיע בטעמים שונים",
+    "price": 27.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 9369
+  },
+  {
+    "id": 12104,
+    "name": "מארז סוכריות ג'לי בינס - קואלה בינס",
+    "unitText": "24 יח'",
+    "description": "24 יח' * 20 גר', בטעמי פירות",
+    "price": 16.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 12104
+  },
+  {
+    "id": 889,
+    "name": "שרוולי סוכריות קטנטנות 32 יח' לקלוקים {מ.מ.}",
+    "unitText": "",
+    "description": "בטעמי פירות",
+    "price": 6.9,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 889
+  },
+  {
+    "id": 9091,
+    "name": "טופי צבעוני {אריזה מוגדלת} - קייטי",
+    "unitText": "400 גרם",
+    "description": "400 גרם",
+    "price": 9.5,
+    "category": "דגנים וממתקים ",
+    "subCategory": "",
+    "itemSalesId": 9091
+  },
+  {
+    "id": 7802,
+    "name": "חיתולים מידה 4+  בייביסיטר {מ.מ.}",
+    "unitText": "40 יח'",
+    "description": "40 יח', (לתשומת לבכם ישנם אריזות של המותג הזה עם כמות נמוכה יותר של חיתולים)",
+    "price": 24.8,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 7802
+  },
+  {
+    "id": 531,
+    "name": "טיטולים פרימיום מידה 5 - חוגלה {מ.מ.}",
+    "unitText": "30 יח'",
+    "description": "30 יח'",
+    "price": 24.8,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 531
+  },
+  {
+    "id": 12126,
+    "name": "ספריי לשיער לאחיזה חזקה במיוחד WELLAFLEX",
+    "unitText": "250 מ\"ל",
+    "description": "250 מ\"ל, מס' 5 באחיזה חזקה במיוחד, מעניק החזקה ממושכת לתסרוקת מבלי לפגוע בגמישות השיער.",
+    "price": 19.2,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 12126
+  },
+  {
+    "id": 8225,
+    "name": "מרכך כביסה מרוכז סנו מקסימה (מ.מ.)",
+    "unitText": "1 ליטר",
+    "description": "1 ליטר, עד 40 כביסות",
+    "price": 12.9,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 8225
+  },
+  {
+    "id": 10537,
+    "name": "קרם לחות הקסם לעיצוב תלתלים מושלמים - נטורל",
+    "unitText": "350 מ\"ל",
+    "description": "350 מ\"ל, ללא שטיפה, לטיפוח שיער מקורזל ויבש, 92% רכיבים טבעיים",
+    "price": 15.2,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 10537
+  },
+  {
+    "id": 952,
+    "name": "שמפו פינוק - כחול {מ.מ}",
+    "unitText": "700 מ\"ל",
+    "description": "700 מ\"ל",
+    "price": 8.5,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 952
+  },
+  {
+    "id": 452,
+    "name": "תחליב רחצה - פינוק {מ.מ.}",
+    "unitText": "700 מ\"ל",
+    "description": "700 מ\"ל, יתכן ויגיע לבנדר או קלאסי",
+    "price": 8.5,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 452
+  },
+  {
+    "id": 8153,
+    "name": "אל סבון עם משאבה - כיף",
+    "unitText": "1 ליטר",
+    "description": "1 ליטר, בניחוח כותון, מועשר שחלבון כותנה ושמן שקדים",
+    "price": 8.8,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 8153
+  },
+  {
+    "id": 641,
+    "name": "משחת שיניים פלאוריד",
+    "unitText": "100 מ\"ל",
+    "description": "100 מ\"ל, כשל\"פ עד\"ח",
+    "price": 4.3,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 641
+  },
+  {
+    "id": 9377,
+    "name": "מסיר שומנים פורטה פלוס - סנו",
+    "unitText": "750 מ\"ל",
+    "description": "750 מ\"ל",
+    "price": 8.9,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 9377
+  },
+  {
+    "id": 2482,
+    "name": "כפפות נטריל L {קרטונית שחור/כחול}",
+    "unitText": "100 יח",
+    "description": "100 יח, ללא אבקה",
+    "price": 12.5,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 2482
+  },
+  {
+    "id": 11180,
+    "name": "נר חימום דולק כ 8 שעות - קייטי",
+    "unitText": "30 יח'",
+    "description": "30 יח'",
+    "price": 7.5,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 11180
+  },
+  {
+    "id": 1481,
+    "name": "קערות עגולות שקופות",
+    "unitText": "10 יח",
+    "description": "10 יח, להגשה, בגודל בינוני (בקוטר 8 אינ')",
+    "price": 4.7,
+    "category": "חד פעמי רגיל",
+    "subCategory": "",
+    "itemSalesId": 1481
+  },
+  {
+    "id": 117,
+    "name": "כוס קינוחים מרובעת - בראבו",
+    "unitText": "24 יח",
+    "description": "58 סמ\"ק 24 יח",
+    "price": 4.5,
+    "category": "חד פעמי רגיל",
+    "subCategory": "",
+    "itemSalesId": 117
+  },
+  {
+    "id": 190,
+    "name": "כוסות יהלום שקופות 50 יח",
+    "unitText": "",
+    "description": "",
+    "price": 4.8,
+    "category": "חד פעמי רגיל",
+    "subCategory": "",
+    "itemSalesId": 190
+  },
+  {
+    "id": 227,
+    "name": "כוסות (8B) נייר איכותיות 50 יח'",
+    "unitText": "",
+    "description": "",
+    "price": 2.9,
+    "category": "חד פעמי רגיל",
+    "subCategory": "",
+    "itemSalesId": 227
+  },
+  {
+    "id": 875,
+    "name": "שקיות הקפאה 250 יח - קרטונית",
+    "unitText": "",
+    "description": "שקיות בגודל 25X35 ס\"מ,",
+    "price": 6.5,
+    "category": "ניילון",
+    "subCategory": "",
+    "itemSalesId": 875
+  },
+  {
+    "id": 10288,
+    "name": "שקיות אוכל 300 יח - קרטונית",
+    "unitText": "",
+    "description": "",
+    "price": 4,
+    "category": "ניילון",
+    "subCategory": "",
+    "itemSalesId": 10288
+  },
+  {
+    "id": 308,
+    "name": "מפות 45 מטר עבה מאוד",
+    "unitText": "",
+    "description": "",
+    "price": 22.8,
+    "category": "ניילון",
+    "subCategory": "",
+    "itemSalesId": 308
+  },
+  {
+    "id": 248,
+    "name": "מפות ניילון לשולחן {גודל שמינייה} אריזת מוגדלת 14 גלילים - קייטי",
+    "unitText": "",
+    "description": "עבות",
+    "price": 7.8,
+    "category": "ניילון",
+    "subCategory": "",
+    "itemSalesId": 248
+  },
+  {
+    "id": 125,
+    "name": "שקיות אשפה 75/90 (אפור/שחור)",
+    "unitText": "25 יח'",
+    "description": "25 יח'",
+    "price": 8.8,
+    "category": "ניילון",
+    "subCategory": "",
+    "itemSalesId": 125
+  },
+  {
+    "id": 309,
+    "name": "מארז 12 גביעי אחסון חצי ליטר באריזת חיסכון",
+    "unitText": "",
+    "description": "עבים והרמטים במיוחד",
+    "price": 7.8,
+    "category": "חד פעמי רגיל",
+    "subCategory": "",
+    "itemSalesId": 309
+  },
+  {
+    "id": 131,
+    "name": "מגבונים 72 יח - קייטי",
+    "unitText": "",
+    "description": "רכים, עבים וללא בושם",
+    "price": 2.9,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 131
+  },
+  {
+    "id": 569,
+    "name": "חמישיית טישו",
+    "unitText": "",
+    "description": "נייר דו שכבתי רכות משי",
+    "price": 5.9,
+    "category": "טיפוח ונקיון",
+    "subCategory": "",
+    "itemSalesId": 569
+  },
+  {
+    "id": 14223,
+    "name": "שואב שוטף אלחוטי דרימי - H16 Pro Steam + מתנה ערכת אביזרים",
+    "unitText": "800 מ\"ל",
+    "description": "שואב שוטף מתקדם בעל מנוע בהספק 400W ועוצמת שאיבה של 28,000Pa, המשלב שאיבת לכלוך יבש ורטוב, שטיפה במים חמים עד 90°C וניקוי בקיטור בטמפרטורת י",
+    "price": 2090,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14223
+  },
+  {
+    "id": 434,
+    "name": "מגהץ קיטור טפאל - דגם GV9550",
+    "unitText": "1.9 ליטר",
+    "description": "תוצרת צרפת, הספק 2600W, מיכל גדול בנפח 1.9 ליטר, תפוקת אדים מרבית 520 ג' לדקה, לחץ קיטור 8 bar, תחתית מיוחדת להחלקה נוחה ומהירה על הבגד, נית",
+    "price": 1040,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 434
+  },
+  {
+    "id": 8031,
+    "name": "מכשיר אדים קרים - לימו",
+    "unitText": "3.2 ליטר",
+    "description": "להוספת לחות לאוויר להקלה במקרי צינון שיעול וכדו', קיבולת כ 3.2 ליטר, ניתן להפעיל עד 9 שעות ברצף, פתח עילי למילוי מים, שנה אחריות ע\"י הספק",
+    "price": 69,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 8031
+  },
+  {
+    "id": 2421,
+    "name": "פנס כיס 9 לדים",
+    "unitText": "",
+    "description": "גוף מתכתי באורך של כ 8 ס\"מ, דורש 3 סוללות דקות (לא כולל), יתכן ויגיע בצבעים שונים",
+    "price": 3.6,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 2421
+  },
+  {
+    "id": 14209,
+    "name": "מילון אלקטרוני בבילון AI - מבית Babylon",
+    "unitText": "",
+    "description": "דגם 304, מילון עברי-אנגלי ואנגלי-עברי, הכולל כ-350,000 ערכים וביטויים ומאגר עשיר של מילים, מונחים, ניבים וסלנג, וכולל מנגנון חיפוש חכם מבוסס",
+    "price": 198,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14209
+  },
+  {
+    "id": 7412,
+    "name": "מכשיר למינציה משרדי",
+    "unitText": "",
+    "description": "חברת DELI, מותאם לדפים בגודל a4 עד 125 מיקרון, ניתן להפעיל לאחור במקרה תקלה",
+    "price": 126,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 7412
+  },
+  {
+    "id": 5325,
+    "name": "מארז דפי למינציה גודל A4",
+    "unitText": "100 יח",
+    "description": "100 יחידות, כ 75 מיק'",
+    "price": 13.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 5325
+  },
+  {
+    "id": 8061,
+    "name": "סרט לבן למדפסת מדבקות",
+    "unitText": "",
+    "description": "אורך כ 8 מטר רוחב 12 מ\"מ",
+    "price": 14.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 8061
+  },
+  {
+    "id": 14210,
+    "name": "מגש מסמכים 3 קומות - שקוף אקרילי",
+    "unitText": "",
+    "description": "מתאים לאחסון דפים בגודל A4, מידות: גובה 22.5 ס\"מ, עומק 36 ס\"מ, גובה כל מגירה 4.5 ס\"מ",
+    "price": 28.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14210
+  },
+  {
+    "id": 14211,
+    "name": "שמרדף a4 (ניילוניות) - פס שחור",
+    "unitText": "50 יח",
+    "description": "50 יחידות 70 מיקרון, גודל פוליו.",
+    "price": 6.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14211
+  },
+  {
+    "id": 1434,
+    "name": "קלסר משרדי A4 - שחור",
+    "unitText": "",
+    "description": "צבע שחור",
+    "price": 5.2,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1434
+  },
+  {
+    "id": 6501,
+    "name": "חבילת דפים צבעוניים A4",
+    "unitText": "10 ג",
+    "description": "בגווני פסטל, 100 דפים ליצירה וצביעה - 10 גוונים בחבילה",
+    "price": 5.2,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 6501
+  },
+  {
+    "id": 1365,
+    "name": "מהדק קנגרו גדול",
+    "unitText": "",
+    "description": "מתאים לסיכות 26*6 מ\"מ",
+    "price": 7.2,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1365
+  },
+  {
+    "id": 1366,
+    "name": "סיכות למהדק גדול",
+    "unitText": "5000 יח'",
+    "description": "5000 יח' גודל 6*26 מ\"מ",
+    "price": 2.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1366
+  },
+  {
+    "id": 1191,
+    "name": "סלוטייפ שמיניה",
+    "unitText": "",
+    "description": "רוחב 18 מ\"מ, אורך גליל 15 מטר סה\"כ 120 מטר",
+    "price": 2.7,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1191
+  },
+  {
+    "id": 7526,
+    "name": "מספריים עם ידיות גומי",
+    "unitText": "8 ג",
+    "description": "גודל 8",
+    "price": 4.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 7526
+  },
+  {
+    "id": 1356,
+    "name": "עט פיילוט 0.4 כחול",
+    "unitText": "",
+    "description": "",
+    "price": 6.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1356
+  },
+  {
+    "id": 1085,
+    "name": "מארז 12 עטים כדוריים עם לחצן",
+    "unitText": "12 יח",
+    "description": "12 יח, צבע כחול",
+    "price": 5.6,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1085
+  },
+  {
+    "id": 11911,
+    "name": "עט דמוי פרקר - בקופסת מתנה",
+    "unitText": "",
+    "description": "העט בגווני שחור או תכלת, צבע הדיו כחול",
+    "price": 8.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 11911
+  },
+  {
+    "id": 1378,
+    "name": "מארז 12 עפרונות ביק - ירוק",
+    "unitText": "",
+    "description": "",
+    "price": 5.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1378
+  },
+  {
+    "id": 14220,
+    "name": "סט הדגשה 4 צבעים - איכותי",
+    "unitText": "",
+    "description": "",
+    "price": 4.7,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14220
+  },
+  {
+    "id": 1363,
+    "name": "מארז 12 לורדים ארטליין 70 (עגול) - צבעים שונים",
+    "unitText": "",
+    "description": "",
+    "price": 48,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1363
+  },
+  {
+    "id": 9759,
+    "name": "סט 4 לורדים ללוח מחיק - ארטליין",
+    "unitText": "",
+    "description": "בצבעים שחור, כחול, אדום, ירוק",
+    "price": 17.4,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 9759
+  },
+  {
+    "id": 1402,
+    "name": "סט 12 לורדים ג'יוטו",
+    "unitText": "",
+    "description": "לורדים רחיצים דקים",
+    "price": 5.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1402
+  },
+  {
+    "id": 2496,
+    "name": "טושים עבים בדלי - אומגה",
+    "unitText": "48 יח",
+    "description": "48 יחידות, (לידיעתכם: בשבועות הקרובים ימכר טושים עבים בכוס ג'יוטו במחיר 33 ש\"ח)",
+    "price": 24.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 2496
+  },
+  {
+    "id": 7839,
+    "name": "מארז טוש גואש",
+    "unitText": "",
+    "description": "עם ראש ספוג, 6 צבעים, 6 טושים",
+    "price": 12.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 7839
+  },
+  {
+    "id": 1175,
+    "name": "צבעי פסטל ביק",
+    "unitText": "",
+    "description": "12 צבעים רגילים, (ללא זהב וכסף)",
+    "price": 7.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1175
+  },
+  {
+    "id": 7843,
+    "name": "צבעי שעווה עבים ג'יוטו",
+    "unitText": "36 יח",
+    "description": "36 יחידות בכוס",
+    "price": 20.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 7843
+  },
+  {
+    "id": 2065,
+    "name": "עט נצנצים מארז שמיניה",
+    "unitText": "",
+    "description": "",
+    "price": 5.2,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 2065
+  },
+  {
+    "id": 7399,
+    "name": "דבק סטיק ג'מבו U {גדול במיוחד}",
+    "unitText": "40 גרם",
+    "description": "40 גרם",
+    "price": 8.4,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 7399
+  },
+  {
+    "id": 6499,
+    "name": "בקבוק דבק פלסטי לבן - גדול",
+    "unitText": "1 ק\"ג",
+    "description": "כ 1 ק\"ג",
+    "price": 9.3,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 6499
+  },
+  {
+    "id": 1461,
+    "name": "אקדח דבק חם",
+    "unitText": "",
+    "description": "80W",
+    "price": 17.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1461
+  },
+  {
+    "id": 1462,
+    "name": "מארז נרות דבק חם",
+    "unitText": "1 ק\"ג",
+    "description": "1 ק\"ג, כ 32 נרות",
+    "price": 22.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1462
+  },
+  {
+    "id": 14214,
+    "name": "בקבוק ספריי קצף ידיים - אומגה",
+    "unitText": "400 מ\"ל",
+    "description": "400 מ\"ל ליצירה ופיסול, יתכן ויגיע צהוב או ירוק",
+    "price": 15.6,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14214
+  },
+  {
+    "id": 14212,
+    "name": "מארז 40 מכתביות לאיסוף והחלפה  - מבית סטי",
+    "unitText": "",
+    "description": "בכל מארז דמויות חינניות להרחבת האוסף, המופיעות בסיטואציות ורגעים מתוקים, בכל מארז 4 בלוקים שונים מהסדרה שבכל בלוק 10 מכתביות זהות סה\"כ 40 מכ",
+    "price": 8.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14212
+  },
+  {
+    "id": 14217,
+    "name": "ערכת יצירה תמונת גבס לצביעה - פרחים",
+    "unitText": "",
+    "description": "תמונה בגודל 10*15 ס\"מ, מיני סטנד ציור להעמדת התמונה, וסט צבעי אקריליק ומכחול לצביעה, יתכן ויגיע בדוגמאות שונות",
+    "price": 19.4,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14217
+  },
+  {
+    "id": 8611,
+    "name": "ריקמת שטיח ערכה ליצירת תמונה",
+    "unitText": "",
+    "description": "בערכה, רשת מודפסת בגודל כ 17*17 ס\"מ, מסרגה מתאימה, 3 חבילות חוטי רקמה קצרים בצבעים מתאימים לתמונה ודף הסבר, יתכן ויגיע צורות או תמונות שונות",
+    "price": 7.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 8611
+  },
+  {
+    "id": 7841,
+    "name": "בר בצק בקופסא - גדול",
+    "unitText": "1.4 קילו",
+    "description": "כ 1.4 קילו, 10 צבעים שונים",
+    "price": 12.6,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 7841
+  },
+  {
+    "id": 10585,
+    "name": "פנקס דפי רקע לאיחולים - 72 דפים",
+    "unitText": "",
+    "description": "גודל 13*19 ס\"מ, עיצובים שונים בפנקס, מבית אלפא ביתא .",
+    "price": 11.9,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 10585
+  },
+  {
+    "id": 14213,
+    "name": "כרטיס ברכה להקלטה  - \"מקול הלב\"",
+    "unitText": "",
+    "description": "להיט! כרטיס ברכה מעוצב בגודל 13×19 ס\"מ, המאפשר להקליט ברכה אישית בקולכם, המושמעת בעת פתיחת הכרטיס, זמן הקלטה עד 30 שניות, (ניתן למחוק את ההק",
+    "price": 17.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14213
+  },
+  {
+    "id": 5210,
+    "name": "משחק הרכבה קליקס המקורי 750 חלקים",
+    "unitText": "",
+    "description": "כולל גלגלים להרכבה",
+    "price": 269,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 5210
+  },
+  {
+    "id": 1150,
+    "name": "פליימוביל בית בובות {דגם 70985}",
+    "unitText": "",
+    "description": "מזוודת בית בובות דו קומתי עם ריהוט ואביזרי בית שונים. לתשומת לב יתכן וישנם חלקים שאינם תואמים לצביון חיינו מומלץ להוציאם לפני השימוש.",
+    "price": 98,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1150
+  },
+  {
+    "id": 11300,
+    "name": "משחק מנוף עגורן ענק על שלט - טימסטרז",
+    "unitText": "",
+    "description": "גובה 100 ס\"מ על 90 ס\"מ, מסתובב 180 מעלות, וזרוע הרמה עולה ויורדת, (השלט מופעל ע\"י 3 סוללות AA רגילות לא כלול)",
+    "price": 84,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 11300
+  },
+  {
+    "id": 12000,
+    "name": "מסוק אמבולנס - Power Planet",
+    "unitText": "",
+    "description": "כולל שלוש דמויות משחק, ואביזרים משלמים",
+    "price": 42.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 12000
+  },
+  {
+    "id": 14079,
+    "name": "תלת אופן  3 גלגלים לילדים איכותי - בעיצוב רטרו",
+    "unitText": "30 ל",
+    "description": "צבע שחור בשילוב קאמל, שלדת מתכת חזקה ואיכותית, הרכבה קלה, גובה הכסא מהרצפה ניתן לכוונון בין 30 ל 38 ס\"מ, מתאים מגיל שנתיים ומעלה ובהתאם לגוב",
+    "price": 118,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14079
+  },
+  {
+    "id": 14202,
+    "name": "זוג גופיות ציצית לילדים - מידה 10 {איסוף כמוצר בודד}",
     "unitText": "",
     "description": "100% כותנה",
     "price": 36.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 14195
+    "itemSalesId": 14202
   },
   {
-    "id": 14196,
-    "name": "זוג ציציות מוכנות לילדים מידה 4 {איסוף כמוצר בודד}",
+    "id": 14203,
+    "name": "זוג ציציות מוכנות לילדים מידה 3 {איסוף כמוצר בודד}",
     "unitText": "",
     "description": "100% כותנה",
     "price": 30.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 14196
+    "itemSalesId": 14203
   },
   {
-    "id": 14198,
-    "name": "קופסת נשיאה קומפקטית לכובע",
+    "id": 14222,
+    "name": "שמיכת פוך איכותית - 50% נוצות פלומה",
+    "unitText": "1.2 ק\"ג",
+    "description": "בד חיצוני כותנה סאטן בצפיפות גבוהה, מילוי 50% פלומה ו- 50% נוצות קטנות, במשקל 1.2 ק\"ג",
+    "price": 298,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14222
+  },
+  {
+    "id": 14218,
+    "name": "סט 3 סלסלאות קש מלבניות בחיפוי בד - לאחסון",
     "unitText": "",
-    "description": "עם ידית וחגורת נשיאה + רצועה אחורית המשמש לתפיסה על מזוודת נסיעה, מתאים למידות כובע עד 55, שוליים 6 ס\"מ.",
+    "description": "מעוצבות בגדלים שונים, עם ריפוד בד פנימי, לאחסון ואירגון הבית, מידות: 30×20×12, 28×18×10 ו-25×14×8 ס\"מ, יתכן ויגיע בגווני לבן או טבעי",
+    "price": 28,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14218
+  },
+  {
+    "id": 14219,
+    "name": "אירגונית אקרילית מחולקת ל 8 - עם מכסה",
+    "unitText": "",
+    "description": "8 תאי אחסון ומכסה מחובר נפתח, לאירגון וסידור פריטים קטנים בבית, מידות: 27×17.5×9.5 ס\"מ.",
+    "price": 22.5,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 14219
+  },
+  {
+    "id": 1961,
+    "name": "סל כביסה - חלון (נמוך)",
+    "unitText": "",
+    "description": "יתכן ויגיע בצבעים אפור או לבן. רוחב כ 53 בעומק כ 43 ס\"מ בגובה של כ 33 ס\"מ, ניתן להרכיבו בקומות",
+    "price": 45,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1961
+  },
+  {
+    "id": 1960,
+    "name": "סל כביסה - בסיס עם גלגלים",
+    "unitText": "",
+    "description": "יתכן ויגיע בצבעים אפור או לבן, גובה כ67 ס\"מ רוחב כ 53 ס\"מ בעומק 44 ס\"מ",
+    "price": 74,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 1960
+  },
+  {
+    "id": 8647,
+    "name": "סט 10 קולבים ממתכת",
+    "unitText": "",
+    "description": "איכותי בציפוי פלסטיק, גודל כ 40.5 ס\"מ",
+    "price": 9.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 8647
+  },
+  {
+    "id": 9806,
+    "name": "שרפרף מתקפל - איכותי",
+    "unitText": "28*21 ג",
+    "description": "עם ידית נשיאה, גודל 28*21 גובה 22 ס\"מ (המוצר מיועד לישיבה)",
+    "price": 15.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 9806
+  },
+  {
+    "id": 8456,
+    "name": "בקבוק ספורט איכותי 580 מ\"ל {מפלסטיק חצי שקוף}",
+    "unitText": "580 מ\"ל",
+    "description": "מחומר לא שביר, בנפח כ 580 מ\"ל, קש עם פיה מתרוממת מסליקון ופקק למילוי ושתיה, יתכן ויגיע בצבעי מוקה או ירוק תפוח.",
+    "price": 9.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 8456
+  },
+  {
+    "id": 267,
+    "name": "סיר אלון סולתם 10 ליטר ",
+    "unitText": "",
+    "description": "קוטר 26 ס\"מ,",
+    "price": 98,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 267
+  },
+  {
+    "id": 458,
+    "name": "מארז זוג מחבתות נירוסטה סדרת אלון - סולתם",
+    "unitText": "",
+    "description": "בגדלים 24 ס\"מ ו-20 ס\"מ",
+    "price": 96,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
+    "subCategory": "",
+    "itemSalesId": 458
+  },
+  {
+    "id": 7998,
+    "name": "סט 4 סכיני סולתם מסדרת Luxury",
+    "unitText": "",
+    "description": "סכין שף וסכין פריסה עם להב חד באורך 20 ס\"מ, סכין עם להב משונן באורך כ 12.5 ס\"מ, סכין עם להב חלק באורך 9 ס\"מ",
     "price": 56,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 14198
+    "itemSalesId": 7998
   },
   {
-    "id": 7252,
-    "name": "כיפת לילה למבוגרים מידה L",
-    "unitText": "",
-    "description": "מבית פרפר, מיוחדת למניעת החלקה",
-    "price": 20.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 7252
-  },
-  {
-    "id": 536,
-    "name": "שמיכת פוך איכותית - קייטי",
-    "unitText": "1.7 ק\"ג",
-    "description": "במילוי הוליפייבר, במשקל כולל של כ 1.7 ק\"ג, גודל 1.5X2 מטר",
-    "price": 43,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 536
-  },
-  {
-    "id": 14201,
-    "name": "זוג מגבות רחצה איכותיות 70*130 ס\"מ",
-    "unitText": "500 גר'",
-    "description": "כ- 500 גר' למ\"ר, יתכן ויגיע בצבעים שונים",
-    "price": 36,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 14201
-  },
-  {
-    "id": 620,
-    "name": "שטיח קטיפתי לרצפת חדר האמבטיה ",
-    "unitText": "",
-    "description": "עם תחתית גומי, גודל 50*80 ס\"מ, יתכן ויגיע בצבע קרם או אפור",
-    "price": 24.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 620
-  },
-  {
-    "id": 8651,
-    "name": "שלישיית ספוגי רחצה ליפה",
+    "id": 14215,
+    "name": "שישיית כפיות מתכת - סולתם",
     "unitText": "",
     "description": "",
-    "price": 6.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "price": 8.6,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 8651
+    "itemSalesId": 14215
   },
   {
-    "id": 1610,
-    "name": "מושב אסלה לבן - SPACE",
+    "id": 14216,
+    "name": "סט סכו\"ם נירוסטה 24 חלקים במעמד תלייה - סולתם",
     "unitText": "",
-    "description": "עם בולמי סיליקון למושב",
-    "price": 32.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "description": "בגוון כסוף מבריק ובעיצוב חלק ואלגנטי, מתאים ל-6 סועדים, כולל מעמד תלייה ממתכת.",
+    "price": 52,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 1610
+    "itemSalesId": 14216
   },
   {
-    "id": 14199,
-    "name": "מערכת שטיפה היגיינית  - ניצן",
+    "id": 8301,
+    "name": "שלישית מגשים שקוף קריסטלי עם פס זהב",
     "unitText": "",
-    "description": "מערכת שוטפן מלאה לשירותים בגימור לבן, הכוללת ראש שטיפה עם ידית שליטה בזרימה, צינור ספירלה נמתח עד 2 מטר, מתלה וברז, התקנה קלה עפ\"י דף הוראות",
-    "price": 25.6,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "description": "גודל 26*32 ס\"מ",
+    "price": 8.8,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 14199
+    "itemSalesId": 8301
   },
   {
-    "id": 6617,
-    "name": "זוג תרסיסי סרקל (כתום) ד\"ר פישר",
-    "unitText": "340 מ\"ל",
-    "description": "340 מ\"ל כל אחד, תרסיס מתיר קשרים, לסירוק קל",
-    "price": 36.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 6617
-  },
-  {
-    "id": 14197,
-    "name": "מארז שלישיית קרם ידיים פנג'ל קלאסיק {איסוף כמוצר בודד}",
-    "unitText": "80 מ\"ל",
-    "description": "קרם ידיים איכותי, המגן באופן מושלם מפני פגעי מזג האוויר - קור, רוח, שמש, המייבשים את העור, אינו שמנוני ונספג במהירות, 3 שפורפרות * 80 מ\"ל",
-    "price": 13.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 14197
-  },
-  {
-    "id": 6795,
-    "name": "שפתון - בד\"ץ העדה החרדית {איסוף כמוצר בודד}",
-    "unitText": "15 מ\"ל",
-    "description": "לריכוך שפתיים יבשות, 15 מ\"ל,",
-    "price": 4.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 6795
-  },
-  {
-    "id": 10527,
-    "name": "ווזלין אוריגינל 100% טהור -Vaseline {איסוף כמוצר בודד}",
-    "unitText": "100 גרם",
-    "description": "100 גרם, בצנצנת פלסטיק",
-    "price": 7.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 10527
-  },
-  {
-    "id": 1196,
-    "name": "פלסטר צבעוני לילדים",
-    "unitText": "40 יח",
-    "description": "40 יח",
-    "price": 3.6,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1196
-  },
-  {
-    "id": 1329,
-    "name": "מד חום זכוכית",
+    "id": 6715,
+    "name": "פמוט קנדלברה (דמוי קריסטל) 5 קנים",
     "unitText": "",
-    "description": "בלי כספית",
-    "price": 15,
-    "category": "כלי בית, חשמל ויצירות לחורף",
+    "description": "דמוי קריסטל עם מילוי קריסלי זכוכית בפמוט המרכזי, גובה כולל של כ 32 ס\"מ",
+    "price": 79,
+    "category": "ממלאים קלמרים שבוע 1 ומוצרים לבית",
     "subCategory": "",
-    "itemSalesId": 1329
+    "itemSalesId": 6715
   },
   {
-    "id": 8074,
-    "name": "תרסיס אלכוהול 100 מ\"ל",
+    "id": 5120,
+    "name": "ספאטון בטעם תפוח בד\"ץ העד\"ח מ.מ. {145} - {איסוף כמוצר בודד}",
+    "unitText": "20 מ\"ל",
+    "description": "28 שקיות של 20 מ\"ל, תוסף ברזל 100% טבעי, עם יכולת ספיגה גבוהה במיוחד המספקת מענה להעלאת רמת ברזל בדם וללא תופעות לוואי במערכת העיכול.",
+    "price": 49.8,
+    "category": "תוספי תזונה",
+    "subCategory": "",
+    "itemSalesId": 5120
+  },
+  {
+    "id": 2471,
+    "name": "דובוני ג'לי מולטי ויטמין - אריזת חיסכון {1} - {איסוף כמוצר בודד}",
     "unitText": "",
-    "description": "70%",
-    "price": 7.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 8074
-  },
-  {
-    "id": 886,
-    "name": "בקבוק פלסטיק עם מתז (שפריצר)",
-    "unitText": "750 מ\"ל",
-    "description": "בנפח כ 750 מ\"ל, יתכן ויגיע בצבעים שונים",
-    "price": 2.9,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 886
-  },
-  {
-    "id": 636,
-    "name": "מטאטא שיער סוס גב עץ",
-    "unitText": "",
-    "description": "שילוב שיער סוס וסיבים סינתטיים, (ללא מקל)",
-    "price": 19.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 636
-  },
-  {
-    "id": 2119,
-    "name": "מתלה כביסה איכותי נירוסטה",
-    "unitText": "",
-    "description": "קל במיוחד",
-    "price": 46.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 2119
-  },
-  {
-    "id": 9477,
-    "name": "ספריי להסרת מדבקות ומסטיקים - מיקו",
-    "unitText": "200 מ\"ל",
-    "description": "200 מ\"ל, להסרה מהירה מכל משטח וללא שריטות (עלול למחוק הדפסות)",
-    "price": 25.7,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 9477
-  },
-  {
-    "id": 11278,
-    "name": "נוזל ניקוי לשואבים שוטפים - דרימי המקורי",
-    "unitText": "1 ליטר",
-    "description": "1 ליטר, מתאים לכל השואבים שוטפים",
-    "price": 49,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 11278
-  },
-  {
-    "id": 11728,
-    "name": "מארז תחנות פיתיון לתיקנים K3 - סנו",
-    "unitText": "4 יח",
-    "description": "4 יחידות, מושך תיקנים בזמן חיפושם אחר מזון ומים, יעיל וקל לשימוש התחנה נותרת פעילה ומגינה על המרחב למשך עד 6 חודשים",
-    "price": 39,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 11728
-  },
-  {
-    "id": 501,
-    "name": "עגלת שוק מתכת - איכותית(שימו לב בכל קרטון יש  2 יחי')",
-    "unitText": "",
-    "description": "דגם משופר, שילדה חזקה, גלגלים איכותיים, גלגלים קדמיים מסתובבים 360 מעלות, פשוטה להרכבה מצורף הוראות בעברית",
-    "price": 148,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 501
-  },
-  {
-    "id": 9435,
-    "name": "קוצץ ירקות קוביות - סלייסר פרימיום המקורי",
-    "unitText": "",
-    "description": "עם 3 סכינים מתחלפים, סכין קוביות 9 מ\"מ ו 6 מ\"מ, וסכין פרוסות 6 מ\"מ",
-    "price": 118,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 9435
-  },
-  {
-    "id": 869,
-    "name": "סט צלחות פורצלן 18 חלקים",
-    "unitText": "",
-    "description": "עם דיגום אפור עדין מסביב לצלחת",
-    "price": 78,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 869
-  },
-  {
-    "id": 8121,
-    "name": "שלישיית צלחות עמוקות שקופות מפלסטיק קשיח",
-    "unitText": "",
-    "description": "קוטר 21 ס\"מ, עומק 5 ס\"מ",
-    "price": 9.6,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 8121
-  },
-  {
-    "id": 932,
-    "name": "כוס (מאג) תרמית מעוצבת מאלומיניום",
-    "unitText": "500 מ\"ל",
-    "description": "בנפח כ 500 מ\"ל, מכסה הברגה אטום ודופן כפולה לשמירה על חום וקור לזמן ממושך יותר, יתכן ויגע בצבעים שחור, מוזהב או לבן",
-    "price": 19.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 932
-  },
-  {
-    "id": 6803,
-    "name": "בקבוק תרמוס נירוסטה 1 ליטר",
-    "unitText": "",
-    "description": "פקק עם לחצן מזיגה וכוס",
-    "price": 24.8,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 6803
-  },
-  {
-    "id": 1604,
-    "name": "סט 2 קופסאות פלסטיק גבוהות לקטניות/דגנים",
-    "unitText": "2.8 ליטר",
-    "description": "נפחים: 2.8 ליטר, 1.2 ליטר",
-    "price": 14.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1604
-  },
-  {
-    "id": 1169,
-    "name": "קליפסים ארוכים לסגירת שקיות מזון",
-    "unitText": "20יח",
-    "description": "20יחי' אורך כ 10 סמ",
-    "price": 5.5,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 1169
-  },
-  {
-    "id": 7388,
-    "name": "מצע ספוגי למגירת הירקות והפירות במקרר",
-    "unitText": "",
-    "description": "גודל 30*47, עוזר לשמירת הטריות",
-    "price": 4.4,
-    "category": "כלי בית, חשמל ויצירות לחורף",
-    "subCategory": "",
-    "itemSalesId": 7388
-  },
-  {
-    "id": 1830,
-    "name": "דובוני ג'לי ויטמין C - אריזת חיסכון {5} {איסוף כמוצר בודד}",
-    "unitText": "",
-    "description": "300 דובוני ג'לי ויטמין C לילדים - בוטיק, המכילות 60 מ\"ג ויטמין C ומיצוי פקעות ורדים.",
+    "description": "300 דובוני ג'לי - בוטיק, מכיל 8 ויטמינים ומינרלים ויטמין C, ויטמין B3, B5, B6, B12 ביוטין, חומצה פולית ואבץ.",
     "price": 50,
     "category": "תוספי תזונה",
     "subCategory": "",
-    "itemSalesId": 1830
+    "itemSalesId": 2471
   },
   {
-    "id": 1021,
-    "name": "כבד עוף צלוי קפוא - בד\"צ עד\"ח",
-    "unitText": "250 גרם",
-    "description": "250 גרם",
-    "price": 42.5,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 1021
-  },
-  {
-    "id": 375,
-    "name": "קרטון עוף שלם קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "10 עופות בקרטון, מחושב לפי 29.7 ש\"ח לקילו. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 07731680",
-    "price": 415.8,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 375
-  },
-  {
-    "id": 140,
-    "name": "קרטון כרעיים עוף קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "8 מגשים בקרטון, מחושב לפי 43.5 ש\"ח לקילו. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 077316808",
-    "price": 478.5,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 140
-  },
-  {
-    "id": 8832,
-    "name": "קרטון כנפיים עוף קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "8 מגשים בקרטון, מחושב לפי 10.8 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 077316808",
-    "price": 108,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8832
-  },
-  {
-    "id": 373,
-    "name": "קרטון חזה עוף קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "12 מגשים בקרטון, מחושב לפי 49.5 ש\"ח לקילו. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 07731680",
-    "price": 544.5,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 373
-  },
-  {
-    "id": 12288,
-    "name": "קרטון שניצל קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "12 מגשים בקרטון, מחושב לפי 55 ש\"ח לקילו. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080",
-    "price": 495,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 12288
-  },
-  {
-    "id": 1559,
-    "name": "קרטון ירכיים עוף קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "12 מגשים בקרטון, מחושב לפי 41.5 ש\"ח לקילו. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 07731680",
-    "price": 415,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 1559
-  },
-  {
-    "id": 14057,
-    "name": "קרטון שוקיים עוף קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "12 מגשים בקרטון, מחושב לפי 52.5 ש\"ח לקילו. ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 07731680",
-    "price": 472.5,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 14057
-  },
-  {
-    "id": 8532,
-    "name": "קרטון חזה בריסקט בקר קפוא (מס 3) בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 89 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ה",
-    "price": 534,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8532
-  },
-  {
-    "id": 8533,
-    "name": "קרטון כתף בקר קפוא (מס 4) בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 99 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ה",
-    "price": 594,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8533
-  },
-  {
-    "id": 8534,
-    "name": "קרטון צלי כתף קפוא (מס 5) בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 135 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 810,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8534
-  },
-  {
-    "id": 8535,
-    "name": "קרטון פילה מדומה קפוא (מס 6) בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 115 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 690,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8535
-  },
-  {
-    "id": 8536,
-    "name": "קרטון שריר בקר קפוא (מס 8) בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 118 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 708,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8536
-  },
-  {
-    "id": 8531,
-    "name": "קרטון צוואר בקר קפוא (מס 10) בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 91 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ה",
-    "price": 546,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8531
-  },
-  {
-    "id": 8828,
-    "name": "קרטון סטייק אנטריקוט פרוס בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "ארוז זוגות בוואקום, מחושב לפי 135 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 077316",
-    "price": 607.5,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8828
-  },
-  {
-    "id": 8826,
-    "name": "קרטון צלעות (אונטריב) בשר בקר קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 93 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ה",
-    "price": 558,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8826
-  },
-  {
-    "id": 8539,
-    "name": "קרטון קשתית (קוביות לחמין) עם עצם בקר קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 89 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ה",
-    "price": 534,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8539
-  },
-  {
-    "id": 8540,
-    "name": "קרטון קשתית פרוסות אסאדו עגל (עם עצם) קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 109 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 654,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8540
-  },
-  {
-    "id": 8544,
-    "name": "קרטון בשר ראש קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 150 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 900,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8544
-  },
-  {
-    "id": 12219,
-    "name": "קרטון שניצל הודו מעובד קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "4 אריזות בקרטון כ 10 שניצלים באריזה, מחושב לפי 52.5 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למער",
-    "price": 315,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 12219
-  },
-  {
-    "id": 8825,
-    "name": "קרטון אצבעות אנטריקוט (ללא עצם) קפוא בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 126 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 756,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8825
-  },
-  {
-    "id": 155,
-    "name": "קרטון לשונות עגל קפואות בד\"צ עד\"ח",
-    "unitText": "",
-    "description": "מחושב לפי 150 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ",
-    "price": 900,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 155
-  },
-  {
-    "id": 8702,
-    "name": "קרטון בשר טחון בד\"צ עד\"ח מותג פליישיג תוויית אדומה",
-    "unitText": "2 קילו",
-    "description": "ב 8 אריזות פנימיות של 1/2 קילו, מחושב לפי 89 ש\"ח לקילו, הנתונים המדויקים מופיעים על גבי המוצר, אין להסתמך על הפירוט המופיע באתר, יתכנו טעויו",
-    "price": 356,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 8702
-  },
-  {
-    "id": 995,
-    "name": "קרטון מנות פילה סלמון נורווגי עם עור",
-    "unitText": "",
-    "description": "בד\"ץ 100% דג, ארוז אחד אחד בוואקום. הנתונים המדויקים מופיעים על גבי המוצר, אין להסתמך על הפירוט המופיע באתר, יתכנו טעויות או אי התאמות, יש ל",
-    "price": 395,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 995
-  },
-  {
-    "id": 11085,
-    "name": "קרטון מושט (פילה אמנון) עם פס עור עד\"ח",
-    "unitText": "5-7 ג",
-    "description": "גודל 5-7",
-    "price": 198,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 11085
-  },
-  {
-    "id": 11741,
-    "name": "נגיסי דג אמנון (מושט) בציפוי טמפורה - רוזנערס",
-    "unitText": "600 גרם",
-    "description": "600 גרם, לאפייה או לטיגון",
+    "id": 9895,
+    "name": "חטיפי פיצה קפואים - מעדנות",
+    "unitText": "650 גרם",
+    "description": "650 גרם, 24 יח, חלבי",
     "price": 27.8,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 11741
+    "itemSalesId": 9895
   },
   {
-    "id": 996,
-    "name": "קרטון סטייק טונה בהירה בד\"ץ העד\"ח - קייטי",
-    "unitText": "",
-    "description": "ארוז אחד אחד בוואקום כ 28 מנות בקרטון, מחושב לפי 42.5 ש\"ח לקילו. הנתונים המדויקים מופיעים על גבי המוצר, אין להסתמך על הפירוט המופיע באתר, ית",
-    "price": 212.5,
+    "id": 154,
+    "name": "מארז שלישיית פיצות מרגריטה - Bellino",
+    "unitText": "1.02 ק\"ג",
+    "description": "סה\"כ כ 1.02 ק\"ג, חלבי, ברכתו המוציא",
+    "price": 29.7,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 996
+    "itemSalesId": 154
   },
   {
-    "id": 147,
-    "name": "רולדת וויט פיש אושן גורמה קפוא - העד\"ח",
-    "unitText": "567 גרם",
-    "description": "567 גרם",
-    "price": 29.8,
+    "id": 10910,
+    "name": "קוביות מחית תות קפואות {אריזה משפחתית}",
+    "unitText": "800 גרם",
+    "description": "800 גרם, תות שדה טחון קפוא",
+    "price": 22.5,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 147
+    "itemSalesId": 10910
   },
   {
-    "id": 6192,
-    "name": "תות שדה קפוא {לנדא}",
-    "unitText": "1 ק\"ג",
-    "description": "1 ק\"ג, ייבול חו\"ל, מאושר לטחינה דקה בלבד בהשגחת הרב לנדא",
-    "price": 19.8,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 6192
-  },
-  {
-    "id": 5908,
-    "name": "קוביות מנגו קפוא {אריזה מוגדלת} - קייטי",
-    "unitText": "850 גרם",
-    "description": "850 גרם, לסלט פירות או לשייקים 100% פרי - יבול חו\"ל",
+    "id": 6269,
+    "name": "קוביות פסיפלורה קפואה אריזה משפחתית - קייטי",
+    "unitText": "500 גרם",
+    "description": "500 גרם, לסלט פירות או לשייקים 100% פרי - יבול חו\"ל",
     "price": 16,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 5908
+    "itemSalesId": 6269
   },
   {
-    "id": 5907,
-    "name": "קוביות אננס קפוא {אריזה מוגדלת} - קייטי",
-    "unitText": "850 גרם",
-    "description": "850 גרם, לסלט פירות או לשייקים 100% פרי - יבול חו\"ל",
-    "price": 16,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 5907
-  },
-  {
-    "id": 5813,
-    "name": "לקט ירקות מוקפאים - קייטי",
-    "unitText": "1 קילו",
-    "description": "1 קילו, שעועית, אפונה, תירס וגזר",
-    "price": 10.8,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 5813
-  },
-  {
-    "id": 207,
-    "name": "שעועית ירוקה חתוכה קפואה קייטי",
+    "id": 202,
+    "name": "גרגירי אפונה קפואה - קייטי",
     "unitText": "1 קילו",
     "description": "1 קילו",
     "price": 10.8,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 207
+    "itemSalesId": 202
   },
   {
-    "id": 173,
-    "name": "גרעיני תירס מוקפאים - קייטי",
-    "unitText": "1 קילו",
-    "description": "1 קילו",
-    "price": 10.8,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 173
-  },
-  {
-    "id": 607,
-    "name": "שקית גרגירי חומוס מוקפאים",
-    "unitText": "1 קילו",
-    "description": "מתאים לבישול, אידוי, אפיה והקפצה, 1 קילו",
-    "price": 9,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 607
-  },
-  {
-    "id": 215,
-    "name": "ברוקולי מוקפא - ליפרש",
+    "id": 8306,
+    "name": "שקית פרחי כרובית מוקפאים עד\"ח",
     "unitText": "600 גרם",
     "description": "600 גרם, בחזקת נקי מחרקים",
-    "price": 21.5,
+    "price": 20.5,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 215
+    "itemSalesId": 8306
   },
   {
-    "id": 11201,
-    "name": "כרובית קפואה בציפוי פריך - תפוגן",
-    "unitText": "450 גרם",
-    "description": "כרובית מצופה בפירורי לחם, 450 גרם",
-    "price": 19.5,
+    "id": 14143,
+    "name": "קלחי תירס מוקפאים - קטיף הטבע",
+    "unitText": "600 גר",
+    "description": "600 גר, הקלחים חתוכים לחצי",
+    "price": 14.8,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 11201
+    "itemSalesId": 14143
   },
   {
-    "id": 14058,
-    "name": "סטייק צ'יפס קפוא - קייטי",
-    "unitText": "1.75 ק\"ג",
-    "description": "טוגני תפו\"א עבים 1.75 ק\"ג",
+    "id": 164,
+    "name": "ציפס קפוא - קייטי",
+    "unitText": "2 קילו",
+    "description": "2 קילו",
     "price": 22.8,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 14058
+    "itemSalesId": 164
   },
   {
-    "id": 1431,
-    "name": "בורקס קפוא תפוא",
-    "unitText": "",
-    "description": "",
-    "price": 11.7,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 1431
-  },
-  {
-    "id": 443,
-    "name": "בצק עלים - שחף",
-    "unitText": "",
-    "description": "",
-    "price": 11,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 443
-  },
-  {
-    "id": 11738,
-    "name": "דפי עלים קפואים לסיגר - מהמטבח של נועה (לנדא)",
+    "id": 6621,
+    "name": "בצק פילו מוקפא - זוגלובק",
     "unitText": "500 גרם",
-    "description": "500 גרם, לסיגרים לאגרול ולעוגות, כ 15 דפים מרובעים, בכשרות הרב לנדא",
-    "price": 13.5,
+    "description": "500 גרם",
+    "price": 13.9,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 11738
+    "itemSalesId": 6621
   },
   {
-    "id": 1491,
-    "name": "מלאוח - שחף {ט. לאחר הפסח}",
-    "unitText": "",
-    "description": "נטחן ונאפה לאחר הפסח",
-    "price": 11.3,
+    "id": 11739,
+    "name": "סיגרים קפואים במילוי תפוח אדמה - בלינו (לנדא)",
+    "unitText": "500 גרם",
+    "description": "500 גרם, כ 25 יח, ניתן לטגן או לאפות, בכשרות הרב לנדא",
+    "price": 12.9,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 1491
+    "itemSalesId": 11739
   },
   {
-    "id": 9796,
-    "name": "שלישיית פיצה קפואה - מעדנות",
-    "unitText": "1.24 קילו",
-    "description": "1.24 קילו, ב. המוציא",
-    "price": 39.8,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 9796
-  },
-  {
-    "id": 209,
-    "name": "כדורי פלאפל מוכנים קפואים",
-    "unitText": "600 גרם",
-    "description": "600 גרם,",
-    "price": 15.5,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 209
-  },
-  {
-    "id": 158,
-    "name": "נקנקיות סויה - זוגלובק",
+    "id": 6622,
+    "name": "נגאטס תירס - קייטי (ריבוע צהוב)",
     "unitText": "",
     "description": "",
-    "price": 50,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 158
-  },
-  {
-    "id": 522,
-    "name": "שניצל צמחי (סויה) - קייטי (ריבוע כתום)",
-    "unitText": "1 ק\"ג",
-    "description": "1 ק\"ג,",
     "price": 24.8,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 522
+    "itemSalesId": 6622
   },
   {
-    "id": 1558,
-    "name": "שניצל תירס - זוגלובק",
-    "unitText": "",
-    "description": "",
-    "price": 50,
+    "id": 5036,
+    "name": "טבעות בצל מצופות קפואות - קייטי (ריבוע חום)",
+    "unitText": "700 גרם",
+    "description": "700 גרם, לאפייה וטיגון",
+    "price": 18.8,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 1558
-  },
-  {
-    "id": 12077,
-    "name": "שניצלוני פירה {צורות שונות}",
-    "unitText": "1 קילו",
-    "description": "1 קילו",
-    "price": 22.8,
-    "category": "קפואים",
-    "subCategory": "",
-    "itemSalesId": 12077
+    "itemSalesId": 5036
   },
   {
     "id": 927,
@@ -2680,6 +2380,56 @@
     "itemSalesId": 927
   },
   {
+    "id": 11740,
+    "name": "אצבעות דג אמנון (מושט) בציפוי פירורי לחם - רוזנערס",
+    "unitText": "600 גרם",
+    "description": "600 גרם, לאפייה או לטיגון",
+    "price": 27.8,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 11740
+  },
+  {
+    "id": 954,
+    "name": "רולדה גפילטע פיש 0.5 קילו",
+    "unitText": "",
+    "description": "טעם הונגרי,",
+    "price": 18.5,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 954
+  },
+  {
+    "id": 1490,
+    "name": "קרטון מושט (פילה אמנון) עם עור עד\"ח - קייטי",
+    "unitText": "5-7 ג",
+    "description": "גודל 5-7",
+    "price": 148,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 1490
+  },
+  {
+    "id": 105,
+    "name": "קרטון סטייק טונה חומה בד\"ץ העד\"ח - קייטי {צהובת סנפיר}",
+    "unitText": "",
+    "description": "ארוז אחד אחד בוואקום כ 28 מנות בקרטון, מחושב לפי 39 ש\"ח לקילו",
+    "price": 195,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 105
+  },
+  {
+    "id": 5334,
+    "name": "קרטון פילה סלמון נורבגי בד\"ץ העד\"ח - קייטי",
+    "unitText": "",
+    "description": "כ 4 חתיכות פילה, בגודל 1.1-1.4, מחושב לפי 70 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפ",
+    "price": 385,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 5334
+  },
+  {
     "id": 8854,
     "name": "נקנקיות עוף בד\"צ בית חלקיה",
     "unitText": "400 גרם",
@@ -2690,783 +2440,1473 @@
     "itemSalesId": 8854
   },
   {
-    "id": 2337,
-    "name": "קרטון צלעות בקר קפוא (מס 2) בד\"צ בית חלקיה",
+    "id": 447,
+    "name": "קישקע ממולא בשרי קפוא גלאט עוף",
+    "unitText": "500 גרם",
+    "description": "500 גרם, בדץ העדה החרדית,",
+    "price": 14.8,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 447
+  },
+  {
+    "id": 178,
+    "name": "כבד צלוי קפוא - בד\"צ בית חלקיה {משקל חדש}",
+    "unitText": "250 גרם",
+    "description": "250 גרם, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה",
+    "price": 28.8,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 178
+  },
+  {
+    "id": 1543,
+    "name": "קרטון עוף שלם קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "8-10 עופות בקרטון, מחושב לפי 24.5 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייב",
+    "price": 367.5,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 1543
+  },
+  {
+    "id": 773,
+    "name": "קרטון פרגית עוף קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 67 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 670,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 773
+  },
+  {
+    "id": 141,
+    "name": "קרטון חזה עוף קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 38.2 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ול",
+    "price": 573,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 141
+  },
+  {
+    "id": 2155,
+    "name": "קרטון עוף מחולק (מפורק) קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "שישה עופות מפורקים וארוזים כל חלק בנפרד חזה כרעיים כנפיים ושקית של עצם וגרון, מחושב לפי 27.5 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נ",
+    "price": 302.5,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 2155
+  },
+  {
+    "id": 374,
+    "name": "קרטון כרעיים עוף קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 33.3 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ול",
+    "price": 366.3,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 374
+  },
+  {
+    "id": 448,
+    "name": "קרטון שוקיים עוף קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 37 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 444,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 448
+  },
+  {
+    "id": 2154,
+    "name": "קרטון ירכיים עוף קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 32 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 416,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 2154
+  },
+  {
+    "id": 882,
+    "name": "קרטון כנפיים עוף קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 9.8 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולא",
+    "price": 147,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 882
+  },
+  {
+    "id": 2156,
+    "name": "קרטון שניצל קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 39.7 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ול",
+    "price": 397,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 2156
+  },
+  {
+    "id": 397,
+    "name": "קרטון בשר טחון קפוא בד\"צ בית חלקיה {לא שקיל-מחיר קבוע}",
+    "unitText": "2 קילו",
+    "description": "ב 8 אריזות פנימיות של 1/2 קילו, מחושב לפי 69 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה. הנתונים המדויקים מופיע",
+    "price": 276,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 397
+  },
+  {
+    "id": 11178,
+    "name": "קרטון אצבעות אנטריקוט {ללא עצם} בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 98 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 490,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 11178
+  },
+  {
+    "id": 994,
+    "name": "קרטון סטייק אנטריקוט פרוס קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 100 ש\"ח לקילו, משחיטת החבורה המיוחדת הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר ",
+    "price": 500,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 994
+  },
+  {
+    "id": 355,
+    "name": "קרטון קשתית חתוכה עם עצם (קוביות לחמין) קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 82 ש\"ח לקילו, משחיטת החבורה המיוחדת הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר ה",
+    "price": 492,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 355
+  },
+  {
+    "id": 2343,
+    "name": "קרטון קשתית פרוסות אסאדו עגל (עם עצם) קפוא בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 92 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 552,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 2343
+  },
+  {
+    "id": 506,
+    "name": "קרטון צלעות אונטריב בקר בד\"צ בית חלקיה",
+    "unitText": "",
+    "description": "מחושב לפי 78 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 468,
+    "category": "קפואים",
+    "subCategory": "",
+    "itemSalesId": 506
+  },
+  {
+    "id": 2338,
+    "name": "קרטון חזה בקר קפוא (מס 3) בד\"צ בית חלקיה",
     "unitText": "",
     "description": "מחושב לפי 75 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
     "price": 450,
     "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 2337
+    "itemSalesId": 2338
   },
   {
-    "id": 9861,
-    "name": "חולצה לבנה M.L מכופתרת ילדות - מידות 4-16",
+    "id": 2339,
+    "name": "קרטון כתף בקר קפוא (מס 4) בד\"צ בית חלקיה",
     "unitText": "",
-    "description": "40% כותנה, רוחב החולצה בחלק העליון מתחת לשרוול כ 33 ס\"מ ובמותן כ 34 ס\"מ, אורך שרוול כ 39 ס\"מ",
-    "price": 39,
-    "category": "ביגוד",
+    "description": "מחושב לפי 84 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 504,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4217
+    "itemSalesId": 2339
   },
   {
-    "id": 10434,
-    "name": "חולצה לבנה M.L מכופתרת ילדות - מידות 10-16 {LONG}",
+    "id": 2340,
+    "name": "קרטון צלי כתף קפוא (מס 5) בד\"צ בית חלקיה",
     "unitText": "",
-    "description": "40% כותנה, רוחב החולצה בחלק העליון מתחת לשרוול כ 39 ס\"מ ובמותן כ 40 ס\"מ, אורך שרוול כ 51.5 ס\"מ, בנוסף אורך החולצה מעט ארוך מהרגיל",
-    "price": 39,
-    "category": "ביגוד",
+    "description": "מחושב לפי 105 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולא",
+    "price": 630,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4275
+    "itemSalesId": 2340
   },
   {
-    "id": 11751,
-    "name": "חולצה לבנה M.L מכופתרת נערות",
+    "id": 2341,
+    "name": "קרטון פילה מדומה קפוא (מס 6) בד\"צ בית חלקיה",
     "unitText": "",
-    "description": "40% כותנה, רוחב החולצה בחלק העליון מתחת לשרוול כ 46 ס\"מ ובמותן כ 46 ס\"מ, אורך שרוול כ 58 ס\"מ",
-    "price": 45.5,
-    "category": "ביגוד",
+    "description": "מחושב לפי 92 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 552,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4406
+    "itemSalesId": 2341
   },
   {
-    "id": 11759,
-    "name": "חולצה תכלת M.L מכופתרת נערות",
+    "id": 2342,
+    "name": "קרטון שריר בקר קפוא (מס 8) בד\"צ בית חלקיה",
     "unitText": "",
-    "description": "70% כותנה, רוחב החולצה בחלק העליון מתחת לשרוול כ 46 ס\"מ ובמותן כ 46 ס\"מ, אורך שרוול כ 58 ס\"מ",
-    "price": 45.5,
-    "category": "ביגוד",
+    "description": "מחושב לפי 94 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 564,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4407
+    "itemSalesId": 2342
   },
   {
-    "id": 7480,
-    "name": "טי שירט MAX LAUREN עבה לנערות - שחור",
+    "id": 2344,
+    "name": "קרטון צוואר בקר קפוא (מס 10) בד\"צ בית חלקיה",
     "unitText": "",
-    "description": "מקס לורן 100% כותנה מידות בס\"מ-כתף 38הקף חצי חזה 44 אורך 59 אורך שרוול 62",
-    "price": 54.5,
-    "category": "ביגוד",
+    "description": "מחושב לפי 72 ש\"ח לקילו, משחיטת החבורה המיוחדת של הרב יחיאל נדל בכשרות בד\"ץ בית חלקיה, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאח",
+    "price": 432,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4084
+    "itemSalesId": 2344
   },
   {
-    "id": 7484,
-    "name": "טי שירט MAX LAUREN עבה לנערות - שחור",
-    "unitText": "",
-    "description": "מקס לורן 100% כותנה מידות בס\"מ-כתף 42הקף חצי חזה 54 אורך 67 אורך שרוול 68",
-    "price": 54.5,
-    "category": "ביגוד",
+    "id": 8830,
+    "name": "קרטון עוף טחון קפוא בד\"צ עד\"ח {לא שקיל-מחיר קבוע}",
+    "unitText": "2 קילו",
+    "description": "ב 8 אריזות פנימיות של 1/2 קילו, מחושב לפי 47.5 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הט",
+    "price": 190,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4084
+    "itemSalesId": 8830
   },
   {
-    "id": 7672,
-    "name": "טי שירט MAX LAUREN עבה לנערות - כחול",
+    "id": 8530,
+    "name": "קרטון צלעות בקר קפוא (מס 2) בד\"צ עד\"ח",
     "unitText": "",
-    "description": "מקס לורן, 100% כותנה",
-    "price": 54.5,
-    "category": "ביגוד",
+    "description": "מחושב לפי 89 ש\"ח לקילו, ע\"מ לדייק במשקל, במכירה זו תחוייבו במשקל המקסימלי ולאחר החלוקה יש להתקשר למערכת הטלפונית 0773168080, להקיש את מספר ה",
+    "price": 534,
+    "category": "קפואים",
     "subCategory": "",
-    "itemSalesId": 4085
+    "itemSalesId": 8530
   },
   {
-    "id": 7470,
-    "name": "חצאית פליסה איכותית לילדות לתלבושת צ.כחול MAX LAUREN",
+    "id": 7980,
+    "name": "שישיית גרביונים לילדות 48 דנייר שחור מידות 4/6-14/16",
     "unitText": "",
-    "description": "מקס לורן, באורך כולל של 38 ס\"מ, רוחב חצי מותן 24 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3 ס\"מ, ו 6 ס\"מ נוספים של קפלים תפורים",
-    "price": 59.5,
-    "category": "ביגוד",
+    "description": "מתאים לגילאי 2-3, גזרה צרה, colanta",
+    "price": 56,
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 2661
+    "itemSalesId": 4109
   },
   {
-    "id": 9791,
-    "name": "חצאית פליסה לילדות צ.כחול  LONG",
+    "id": 7964,
+    "name": "שישיית גרביונים לילדות 48 דנייר מלון",
     "unitText": "",
-    "description": "מקס לורן, באורך כולל של 50 ס\"מ, רוחב חצי מותן 28 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3 ס\"מ, ו 8 ס\"מ נוספים של קפלים תפורים",
-    "price": 59.5,
-    "category": "ביגוד",
+    "description": "מתאים לגילאי 2-3, גזרה צרה, colanta",
+    "price": 56,
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4214
+    "itemSalesId": 2613
   },
   {
-    "id": 9788,
-    "name": "חצאית פליסה איכותית לילדות לתלבושת צ.שחור MAX LAURE",
+    "id": 10609,
+    "name": "שישיית גרביונים לילדות 40 דנייר מלון - colanta",
     "unitText": "",
-    "description": "מקס לורן, עשוי מבד עבה יותר, באורך כולל של 46 ס\"מ, רוחב חצי מותן 28 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3 ס\"מ, ו 8 ס\"מ נוספים של קפ",
-    "price": 59.5,
-    "category": "ביגוד",
+    "description": "מתאים לגילאי 2-3, גזרה צרה, colanta",
+    "price": 42,
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4202
+    "itemSalesId": 4291
   },
   {
-    "id": 9679,
-    "name": "חצאית פליסה צ.שחור MAX LAUREN לנערות - (66)",
+    "id": 5978,
+    "name": "שישיית גרביונים לילדות 50 דנייר מלון",
     "unitText": "",
-    "description": "מקס לורן, עשוי מבד עבה יותר, באורך כולל של 66 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של",
+    "description": "(אטום במיוחד), מתאים לגילאי 5-7, גזרה צרה, colanta",
+    "price": 60,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 2670
+  },
+  {
+    "id": 8099,
+    "name": "זוג ירכוני נשים 80 דנייר אטום שחור",
+    "unitText": "",
+    "description": "ירכון איכותי, בגימור משי, קולנטה",
+    "price": 24.5,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 8099
+  },
+  {
+    "id": 5617,
+    "name": "שישיית ירכוני נשים 40 דנייר שחור - colanta",
+    "unitText": "",
+    "description": "לתשומת לבכם! הירכון שודרג וכעת מיוצר מבד הפלמינגו ובגיזרה צרה תוצרת איטליה",
+    "price": 65,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 5617
+  },
+  {
+    "id": 2030,
+    "name": "שישיית ירכוני נשים 40 דנייר מלון - colanta",
+    "unitText": "",
+    "description": "לתשומת לבכם! הירכון שודרג וכעת מיוצר מבד הפלמינגו ובגיזרה צרה תוצרת איטליה",
     "price": 69,
-    "category": "ביגוד",
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4203
+    "itemSalesId": 2030
   },
   {
-    "id": 9855,
-    "name": "חצאית פליסה צ.שחור MAX LAUREN לנערות - (75)",
+    "id": 5837,
+    "name": "שישיית ירכוני נשים 40 דנייר ויזון - colanta",
     "unitText": "",
-    "description": "מקס לורן, עשוי מבד עבה יותר, באורך כולל של 75 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של",
+    "description": "לתשומת לבכם! הירכון שודרג וכעת מיוצר מבד הפלמינגו ובגיזרה צרה תוצרת איטליה",
     "price": 69,
-    "category": "ביגוד",
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4216
+    "itemSalesId": 5837
   },
   {
-    "id": 12108,
-    "name": "חצאית פליסה צ.שחור MAX LAUREN לנערות - (83)",
+    "id": 5384,
+    "name": "שישיית ירכוני נשים 50 דנייר אטום מלון - colanta",
     "unitText": "",
-    "description": "מקס לורן, עשוי מבד עבה יותר, באורך כולל של 83 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4420
-  },
-  {
-    "id": 14111,
-    "name": "חצאית פליסה צ.שחור MAX LAUREN לנערות - (88)",
-    "unitText": "",
-    "description": "מקס לורן, עשוי מבד עבה יותר, באורך כולל של 88 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4486
-  },
-  {
-    "id": 6253,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות - (66)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 66 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים.",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2575
-  },
-  {
-    "id": 5867,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות - (69)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 69 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים.",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2662
-  },
-  {
-    "id": 5875,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות - (72)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 72 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2663
-  },
-  {
-    "id": 7472,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות -  (75)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 75 ס\"מ, רוחב חצי מותן 36 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4083
-  },
-  {
-    "id": 7664,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות - (78)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 78 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4097
-  },
-  {
-    "id": 8663,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות - (83)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 83 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4147
-  },
-  {
-    "id": 12114,
-    "name": "חצאית פליסה צ.כחול MAX LAUREN לנערות - (88)",
-    "unitText": "",
-    "description": "מקס לורן, באורך כולל של 88 ס\"מ, רוחב חצי מותן 34 ס\"מ, עם גומי פנימי להתאמה מירבית גובה החגורה 3.5 ס\"מ, ו 15 ס\"מ נוספים של קפלים תפורים",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4276
-  },
-  {
-    "id": 10185,
-    "name": "סריג לנוער ribbed צ. עגול - שחור - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 59.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4247
-  },
-  {
-    "id": 10188,
-    "name": "סריג לנוער ribbed צ. עגול - שחור - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 59.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4247
-  },
-  {
-    "id": 10199,
-    "name": "סריג לנוער ribbed צ. עגול - אפור כהה מלאנג' - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 59.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4249
-  },
-  {
-    "id": 10192,
-    "name": "סריג לנוער ribbed צ. עגול - כחול מלנג' - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 59.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4248
-  },
-  {
-    "id": 10206,
-    "name": "סריג לנוער ribbed צ. עגול - חום כהה מלאנג' - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 59.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4250
-  },
-  {
-    "id": 12809,
-    "name": "סריג לנוער ribbed עם רוכסן (Z) - אפור כהה מלאנג' - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 76,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4458
-  },
-  {
-    "id": 12816,
-    "name": "סריג לנוער ribbed עם רוכסן (Z) - כחול - מידות 6-18",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 76,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4459
-  },
-  {
-    "id": 10219,
-    "name": "סריג לגבר ribbed צ. עגול - אפור כהה מלאנג' - מידות xs-xxl",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4252
-  },
-  {
-    "id": 10213,
-    "name": "סריג לגבר ribbed צ. עגול - כחול מלנג' מידות - xs-xxl",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4251
-  },
-  {
-    "id": 10225,
-    "name": "סריג לגבר ribbed צ. עגול - חום כהה מלאנג' - מידות xs-xxl",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה, עם סמל רקום בגוון זהה",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4253
-  },
-  {
-    "id": 12824,
-    "name": "סריג לגבר ribbed מכופתר - שחור - מידות s-xxxl",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה",
-    "price": 76.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4255
-  },
-  {
-    "id": 12807,
-    "name": "סריג לגבר ribbed מכופתר - אפור כהה מלאנג' - מידות s-xxl",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה",
-    "price": 76.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4257
-  },
-  {
-    "id": 12825,
-    "name": "סריג לגבר ribbed מכופתר - כחול מלאנג' - מידות s-xxl",
-    "unitText": "",
-    "description": "100% כותנה, טקסטורת פסים באריגה",
-    "price": 76.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4256
-  },
-  {
-    "id": 5933,
-    "name": "פפיון בקופסא בצבעים שונים",
-    "unitText": "",
-    "description": "0",
-    "price": 10,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 5934
-  },
-  {
-    "id": 11183,
-    "name": "חולצת ילדים 100% כותנה די פי גיהוץ פסים קבוע ג.צ. (תווית טורקיז)",
-    "unitText": "",
-    "description": "גזרה צרה, הדבקות להחלקת התפרים ולמראה יוקרתי, חפת כפתור ללא כיס מידת חצי היקף חזה 38.5 ס\"מ, מידת חצי היקף בטן 37.5 ס\"מ, אורך שרוול 50 ס\"מ",
+    "description": "(אטום במיוחד), תוצרת איטליה",
     "price": 78,
-    "category": "ביגוד",
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4317
+    "itemSalesId": 5384
   },
   {
-    "id": 11188,
-    "name": "חולצת ילדים ספורטיבית 100% כותנה צ. כפתורים ג.צ. די פי (תווית טורקיז)",
+    "id": 5753,
+    "name": "שישיית ירכוני נשים 50 דנייר אטום ויזון - colanta",
     "unitText": "",
-    "description": "גזרה צרה, בד ספורטיבי 100% כותנה, הדבקות להחלקת התפרים ולמראה יוקרתי, חפת כפתור ללא כיס, מידת חצי היקף חזה 38.5 ס\"מ, מידת חצי היקף בטן 37.5 ",
+    "description": "(אטום במיוחד), תוצרת איטליה",
     "price": 78,
-    "category": "ביגוד",
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4318
+    "itemSalesId": 5753
   },
   {
-    "id": 6926,
-    "name": "חולצת ילדים 100% כותנה אל קמט (תווית זהב)",
+    "id": 6164,
+    "name": "שישיית ירכוני נשים 50 דנייר אטום שחור - colanta",
     "unitText": "",
-    "description": "100% כותנה, אריגת פינפוינט עם הדבקות למראה יוקרתי וגיהוץ קל, גיזרה צרה ללא כיס,כפתור/חפת, מידת חצי היקף חזה 36.5 ס\"מ, מידת חצי היקף בטן 35.5",
-    "price": 68,
-    "category": "ביגוד",
+    "description": "(אטום במיוחד), תוצרת איטליה",
+    "price": 78,
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 2584
+    "itemSalesId": 6164
   },
   {
-    "id": 8740,
-    "name": "חולצת ילדים 100% כותנה אל קמט ג.ר. (תווית יין)",
+    "id": 5383,
+    "name": "שישיית ירכוני נשים 60 דנייר מלון - colanta",
     "unitText": "",
-    "description": "גזרה רגילה עם כיס, הדבקות להחלקת התפרים ולמראה יוקרתי, רוחב החולצה בחלק העליון מתחת לשרוול 41 ס\"מ ורוחב חולצה כפתור 5 מהצווארון 40 ס\"מ",
-    "price": 68,
-    "category": "ביגוד",
+    "description": "מבריק בגימור משי, תוצרת איטליה",
+    "price": 84,
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 4152
+    "itemSalesId": 5383
   },
   {
-    "id": 8972,
-    "name": "חולצת ילדים 70% כותנה סאטן 80/2 ג.צ. מקס לורן אדום",
+    "id": 5754,
+    "name": "שישיית ירכוני נשים 70 דנייר אטום מלון - colanta",
     "unitText": "",
-    "description": "כותנה70% אריגת סאטן חוט כפול למראה יוקרתי וגיהוץ קל , גיזרה צרה ללא כיס, כפתור/חפת, מידת חצי היקף חזה 32 ס\"מ, מידת חצי היקף בטן 32 ס\"מ, אורך",
-    "price": 59,
-    "category": "ביגוד",
+    "description": "מבריק בגימור משי, תוצרת איטליה",
+    "price": 86,
+    "category": "גרביונים",
     "subCategory": "",
-    "itemSalesId": 2669
+    "itemSalesId": 5754
   },
   {
-    "id": 6013,
-    "name": "חולצה לילדים (תווית כחולה)",
+    "id": 2380,
+    "name": "שישיית גרביונים לנשים 40 דנייר מלון - colanta",
     "unitText": "",
-    "description": "70% כותנה, גיזרה צרה ללא כיס, מידת חצי היקף חזה 32 ס\"מ, מידת חצי היקף בטן 32 ס\"מ, אורך שרוול 32 ס\"מ",
+    "description": "תוצרת איטליה",
+    "price": 66.5,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 2628
+  },
+  {
+    "id": 2382,
+    "name": "שישיית גרביונים לנשים 40 דנייר מלון - colanta",
+    "unitText": "",
+    "description": "תוצרת איטליה",
+    "price": 66.5,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 2628
+  },
+  {
+    "id": 5609,
+    "name": "שישיית גרביונים לנשים 40 דנייר ויזון - colanta",
+    "unitText": "",
+    "description": "תוצרת איטליה",
+    "price": 66.5,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 2629
+  },
+  {
+    "id": 5613,
+    "name": "שישיית גרביונים לנשים 40 דנייר שחור - colanta",
+    "unitText": "",
+    "description": "תוצרת איטליה",
+    "price": 66.5,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 2630
+  },
+  {
+    "id": 7313,
+    "name": "שישיית גרביונים לנשים 50 דנייר אטום מלון - colanta",
+    "unitText": "",
+    "description": "תוצרת איטליה",
+    "price": 85,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 4068
+  },
+  {
+    "id": 7766,
+    "name": "שישיית גרביונים לנשים 60 דנייר מלון - דונה",
+    "unitText": "",
+    "description": "מבריק בגימור משי, תוצרת איטליה",
+    "price": 80,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 4103
+  },
+  {
+    "id": 6051,
+    "name": "שישיית גרביונים לנשים 70 דנייר אטום מלון - colanta",
+    "unitText": "",
+    "description": "גרביון מבריק בגימור משי, colanta תוצרת איטליה",
+    "price": 99,
+    "category": "גרביונים",
+    "subCategory": "",
+    "itemSalesId": 2683
+  },
+  {
+    "id": 7304,
+    "name": "טיפות הרטבה ליובש בעיניים - אביזור",
+    "unitText": "15 מ\"ל",
+    "description": "15 מ\"ל",
+    "price": 40,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 7304
+  },
+  {
+    "id": 831,
+    "name": "סיילין - תמיסה לשבת",
+    "unitText": "500 מ\"ל",
+    "description": "500 מ\"ל",
+    "price": 26.5,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 831
+  },
+  {
+    "id": 5300,
+    "name": "תמיסה לעדשות יוניקה",
+    "unitText": "350 מ\"ל",
+    "description": "350 מ\"ל מתאים גם לעיניים רגישות יותר",
+    "price": 33,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 5300
+  },
+  {
+    "id": 907,
+    "name": "תמיסה לעדשות דיספו",
+    "unitText": "350 מל",
+    "description": "350 מל",
+    "price": 26.5,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 907
+  },
+  {
+    "id": 6055,
+    "name": "עדשות מגע יומיות - Levante",
+    "unitText": "",
+    "description": "30 עדשות בחבילה,",
+    "price": 65.8,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 2684
+  },
+  {
+    "id": 1833,
+    "name": "עדשות מגע חודשיות - eoptic",
+    "unitText": "",
+    "description": "6 עדשות מגע חודשיות א-ספריות",
+    "price": 55.7,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 2623
+  },
+  {
+    "id": 7847,
+    "name": "עדשות מגע סיליקון חודשיות",
+    "unitText": "",
+    "description": "6 עדשות סיליקון נושמות, ניתן להרכיב גם עד 16 שעות ברציפות.",
+    "price": 96,
+    "category": "עדשות מגע",
+    "subCategory": "",
+    "itemSalesId": 2622
+  },
+  {
+    "id": 13059,
+    "name": "שמלת סווטשירט בנות דגם סקוטי - מידות 3-14",
+    "unitText": "",
+    "description": "שמלת פוטר בגוון כחול עמוק עם צווארון סקוטי ועיטור רקום בסגנון קולג' בחזית. 60% כותנה, 40% פוליאסטר.",
     "price": 50,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2644
+    "itemSalesId": 4487
   },
   {
-    "id": 168,
-    "name": "חולצה לילדים MAX LAUREN (תווית אפורה)",
+    "id": 13069,
+    "name": "חולצת סווטשירט ילדים דגם סקוטי - מידות 3-12",
     "unitText": "",
-    "description": "40% כותנה, גיזרה צרה ללא כיס, מידת חצי היקף חזה 32 ס\"מ, מידת חצי היקף בטן 32 ס\"מ, אורך שרוול 32 ס\"מ",
-    "price": 40,
+    "description": "חולצת פוטר בגוון כחול עמוק עם צווארון סקוטי ועיטור רקום בסגנון קולג' בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 38,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2624
+    "itemSalesId": 4488
   },
   {
-    "id": 6660,
-    "name": "חליפת ילד איכותית בצבע כחול",
+    "id": 13070,
+    "name": "חולצת סווטשירט ילדים דגם סקוטי - מידות 3-12",
     "unitText": "",
-    "description": "גזרה צרה, עם מכנס, 65% פוליאסטר 35% ויסקוזה, בחלק העליון מתחת לשרוול כ 33 ס\"מ, רוחב המותן כ 31 ס\"מ, אורך אמצע גב 43.5 ס\"מ, אורך שרוול החליפה",
-    "price": 165,
+    "description": "חולצת פוטר בגוון כחול עמוק עם צווארון סקוטי ועיטור רקום בסגנון קולג' בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 38,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2585
+    "itemSalesId": 4488
   },
   {
-    "id": 6673,
-    "name": "חליפת ילד איכותית בצבע שחור",
+    "id": 13075,
+    "name": "חולצת סווטשירט תינוקות דגם סקוטי - מידות 6/9M-2",
     "unitText": "",
-    "description": "גזרה צרה, עם מכנס, 65% פוליאסטר 35% ויסקוזה, בחלק העליון מתחת לשרוול כ 33 ס\"מ, רוחב המותן כ 31 ס\"מ, אורך אמצע גב 43.5 ס\"מ, אורך שרוול החליפה",
-    "price": 165,
+    "description": "חולצת פוטר בגוון כחול עמוק ועיטור רקום בסגנון קולג' בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 29,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2586
+    "itemSalesId": 4489
   },
   {
-    "id": 2059,
-    "name": "מכנס ילדים אלגנט - שחור",
+    "id": 13118,
+    "name": "מכנסי שלייקס בנים דגם קלאב בורדו - מידות 3/6M-24/30M",
     "unitText": "",
-    "description": "הרכב הבד 65% פוליאסטר 35% ויסקוזה, גיזרה צרה עם גומי להתאמה, הקף חצי מותן 34 ס\"מ אורך מכנס 90 ס\"מ.",
-    "price": 55.5,
+    "description": "מכנסי שלייקס מבד ריב עם כתפיות ולוגו עגול - ג'ינס בורדו בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 28,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2664
+    "itemSalesId": 4494
   },
   {
-    "id": 5918,
-    "name": "מכנס ילדים אלגנט - כחול",
+    "id": 13080,
+    "name": "שמלת פוטר כיווצים בנות דגם קלאב בורדו - מידות 2-14",
     "unitText": "",
-    "description": "הרכב הבד 65% פוליאסטר 35% ויסקוזה, גיזרה צרה עם גומי להתאמה, הקף חצי מותן 25.5 ס\"מ אורך מכנס 60 ס\"מ.",
-    "price": 55.5,
+    "description": "שמלה קלאסית בגוון כחול עמוק עם צווארון ג'ינס בורדו ותג מעוצב בשרוול 60% כותנה, 40% פוליאסטר",
+    "price": 57,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2564
+    "itemSalesId": 4490
   },
   {
-    "id": 8621,
-    "name": "מכנס לילדים כחול פראדה מידות 3-14",
+    "id": 13100,
+    "name": "חולצת פוטר בנים דגם קלאב בורדו - מידות 2-12",
     "unitText": "",
-    "description": "55% כותנה בשילוב סיבי לייקרה נמתחים, גיזרה צרה עם גומי להתאמה, הקף חצי מותן 29 ס\"מ אורך מכנס 62 ס\"מ.",
-    "price": 68,
+    "description": "חולצה קלאסית בגוון כחול עמוק עם צווארון ג'ינס בורדו ותג מעוצב בשרוול 60% כותנה, 40% פוליאסטר",
+    "price": 37,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4143
+    "itemSalesId": 4492
   },
   {
-    "id": 8633,
-    "name": "מכנס לילדים אפור פראדה מידות 3-14",
+    "id": 13090,
+    "name": "שמלת פוטר כיווצים בנות דגם קלאב כחול ג'ינס - מידות 2-14",
     "unitText": "",
-    "description": "55% כותנה בשילוב סיבי לייקרה נמתחים, גיזרה צרה עם גומי להתאמה, הקף חצי מותן 29 ס\"מ אורך מכנס 62 ס\"מ.",
-    "price": 68,
+    "description": "שמלה קלאסית בגוון כחול עמוק עם צווארון ג'ינס כחול ותג מעוצב בשרוול 60% כותנה, 40% פוליאסטר",
+    "price": 57,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4142
+    "itemSalesId": 4491
   },
   {
-    "id": 8100,
-    "name": "מכנס לילדים שחור פראדה - מידות 3-14",
+    "id": 13124,
+    "name": "מכנסי שלייקס בנים דגם קלאב כחול ג'ינס - מידות 3/6M-24/30M",
     "unitText": "",
-    "description": "55% כותנה בשילוב סיבי לייקרה נמתחים, גיזרה צרה עם גומי להתאמה, הקף חצי מותן 29 ס\"מ אורך מכנס 62 ס\"מ.",
-    "price": 68,
+    "description": "מכנסי שלייקס מבד ריב עם כתפיות ולוגו עגול - ג'ינס כחול בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 28,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4119
+    "itemSalesId": 4495
   },
   {
-    "id": 8101,
-    "name": "מכנס לילדים שחור פראדה - מידות 3-14",
+    "id": 13109,
+    "name": "חולצת פוטר בנים דגם קלאב כחול ג'ינס - מידות 2-12",
     "unitText": "",
-    "description": "55% כותנה בשילוב סיבי לייקרה נמתחים, גיזרה צרה עם גומי להתאמה, הקף חצי מותן 30 ס\"מ אורך מכנס 66 ס\"מ.",
-    "price": 68,
+    "description": "חולצה קלאסית בגוון כחול עמוק עם צווארון ג'ינס כחול ותג מעוצב בשרוול 60% כותנה, 40% פוליאסטר",
+    "price": 37,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4119
+    "itemSalesId": 4493
   },
   {
-    "id": 6869,
-    "name": "צעיפים איכותיים דו צדדיים 100% ויסקוזה (טבעי) בצבעים ודיגומים שונים",
+    "id": 12986,
+    "name": "סריג אלגנט ארוג לבנים צבע יין - מידות 9/12-14Y חודשים",
     "unitText": "",
-    "description": "גודל 180*30 ס\"מ",
-    "price": 23.5,
+    "description": "100% כותנה, סריג ארוג במראה יוקרתי עם צווארון עגול",
+    "price": 58,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4155
+    "itemSalesId": 4466
   },
   {
-    "id": 9448,
-    "name": "חגורות אלגנט לגבר ונוער בדגמים שונים",
+    "id": 12996,
+    "name": "סריג אלגנט ארוג לבנים צבע שמנת - מידות 9/12-14Y חודשים",
     "unitText": "",
-    "description": "אורך החגורה כ130 ס\"מ, (ניתן לקצר בקלות), מתאים עד מכנס מידה 60",
-    "price": 19,
+    "description": "100% כותנה, סריג ארוג במראה יוקרתי עם צווארון עגול",
+    "price": 58,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4156
+    "itemSalesId": 4467
   },
   {
-    "id": 12797,
-    "name": "חגורת דורן איכותית לילדים (16)",
+    "id": 12956,
+    "name": "קרדיגן לבנות בורדו - מידות 12/18-18Y חודשים",
     "unitText": "",
-    "description": "אבזם כסף או זהב, חזקה במיוחד, אורך החגורה כמטר, ניתן לקצר, יתכן ויגיעו אבזמים בדוגמאות שונות",
-    "price": 14.7,
+    "description": "100% כותנה, קרדיגן עבה לשבת, בגוון בורדו עמוק עם כפתורים בהירים דמוי עץ.",
+    "price": 58,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 12797
+    "itemSalesId": 4464
   },
   {
-    "id": 10182,
-    "name": "חגורת קלאץ' לילדים  - אבזם מעוצב (17)",
+    "id": 12969,
+    "name": "קרדיגן לבנות שמנת - מידות 12/18-18Y חודשים",
     "unitText": "",
-    "description": "אבזם כסף או זהב, חזקה במיוחד, אורך החגורה כמטר, ניתן לקצר, יתכן ויגיעו אבזמים בדוגמאות שונות",
+    "description": "100% כותנה, קרדיגן עבה לשבת, בגוון שמנת עם כפתורים בהירים דמוי עץ.",
+    "price": 58,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4465
+  },
+  {
+    "id": 13536,
+    "name": "מכנס אלגנט בנים שחור קלאס - מידות 2-14",
+    "unitText": "",
+    "description": "מכנס אלגנט בגזרה ישרה ומחויטת מבד טוויל מוברש בגוון שחור, 69% פוליאסטר, 29% ויסקוזה, 2% אלסטן.",
+    "price": 55,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4537
+  },
+  {
+    "id": 13538,
+    "name": "מכנס אלגנט בנים שחור קלאס - מידות 2-14",
+    "unitText": "",
+    "description": "מכנס אלגנט בגזרה ישרה ומחויטת מבד טוויל מוברש בגוון שחור, 69% פוליאסטר, 29% ויסקוזה, 2% אלסטן.",
+    "price": 55,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4537
+  },
+  {
+    "id": 13546,
+    "name": "מכנס אלגנט בנים כחול קלאס - מידות 2-14",
+    "unitText": "",
+    "description": "מכנס אלגנט בגזרה ישרה ומחויטת מבד טוויל מוברש בגוון כחול, 69% פוליאסטר, 29% ויסקוזה, 2% אלסטן.",
+    "price": 55,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4538
+  },
+  {
+    "id": 13618,
+    "name": "טייץ ריב לתינוקות צבע שחור - מידות 0/6M-24/30M",
+    "unitText": "",
+    "description": "טייץ ארוך לתינוקות מבד ריב גמיש, בגוון שחור בגזרה נוחה וצמודה. 96% כותנה, 4% ספנדקס.",
     "price": 16,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 10182
+    "itemSalesId": 4548
   },
   {
-    "id": 6388,
-    "name": "עניבת רבנים שחורה",
+    "id": 13625,
+    "name": "טייץ ריב לתינוקות צבע כחול - מידות 0/6M-24/30M",
     "unitText": "",
-    "description": "מגיע בדגמים שונים",
-    "price": 22.5,
+    "description": "טייץ ארוך לתינוקות מבד ריב גמיש, בגוון כחול בגזרה נוחה וצמודה. 96% כותנה 4% ספנדקס.",
+    "price": 16,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 6388
+    "itemSalesId": 4549
   },
   {
-    "id": 6387,
-    "name": "עניבת חתנים בגווני שמנת",
+    "id": 13632,
+    "name": "טייץ ריב לתינוקות צבע בורדו - מידות 0/6M-24/30M",
     "unitText": "",
-    "description": "מגיע בדגמים שונים",
-    "price": 22.5,
+    "description": "טייץ ארוך לתינוקות מבד ריב גמיש, בגוון בורדו בגזרה נוחה וצמודה. 96% כותנה 4% ספנדקס.",
+    "price": 16,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 6387
+    "itemSalesId": 4550
   },
   {
-    "id": 10059,
-    "name": "מארז 4 מחזקי צווארון מנירוסטה {באריזה מהודרת}",
+    "id": 13639,
+    "name": "טייץ ריב לתינוקות צבע אפור כהה - מידות 0/6M-24/30M",
     "unitText": "",
-    "description": "",
-    "price": 14,
+    "description": "טייץ ארוך לתינוקות מבד ריב גמיש, בגוון אפור כהה בגזרה נוחה וצמודה. 96% כותנה 4% ספנדקס.",
+    "price": 16,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 10059
+    "itemSalesId": 4551
   },
   {
-    "id": 7760,
-    "name": "חפתים בקופסא עם אבנים - זהב",
+    "id": 13646,
+    "name": "טייץ ריב לתינוקות צבע ורוד פודרה - מידות 0/6M-24/30M",
     "unitText": "",
-    "description": "מגיע בדגמים שונים",
-    "price": 18,
+    "description": "טייץ ארוך לתינוקות מבד ריב גמיש, בגוון ורוד פודרה בגזרה נוחה וצמודה. 96% כותנה 4% ספנדקס.",
+    "price": 16,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 7760
+    "itemSalesId": 4552
   },
   {
-    "id": 7069,
-    "name": "חפתים בקופסא עם אבנים - כסף",
+    "id": 13653,
+    "name": "טייץ ריב לתינוקות צבע כחול ג'ינס - מידות 0/6M-24/30M",
     "unitText": "",
-    "description": "מגיע בדגמים שונים",
-    "price": 18,
+    "description": "טייץ ארוך לתינוקות מבד ריב גמיש, בגוון כחול ג'ינס בגזרה נוחה וצמודה. 96% כותנה 4% ספנדקס.",
+    "price": 16,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 7069
+    "itemSalesId": 4553
   },
   {
-    "id": 8657,
-    "name": "שלייקעס איכותי לגבר",
+    "id": 13372,
+    "name": "חולצת פולו ילדים ש. ארוך דגם מלאנז' - מידות 4-14",
     "unitText": "",
-    "description": "רצועות גומי איכותיות ואבזמים חזקים",
+    "description": "חולצת פולו קלאסית ונוחה, בצבע כחול מעושן, עם צווארון בהיר וכפתורים קדמיים. 95% כותנה 5% ספנדקס",
     "price": 25,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4145
+    "itemSalesId": 4518
   },
   {
-    "id": 8618,
-    "name": "חמישיית גרבי גברים (חלק) מידה 38-44 - דיאמונדס",
+    "id": 13378,
+    "name": "חולצת פולו ילדים ש. ארוך דגם כחול נייבי - מידות 4-14",
     "unitText": "",
-    "description": "מבית דיאמונדס ללא תפרים85% כותנה סרוקה איכותית בצפיפות גבוהה",
+    "description": "חולצת פולו קלאסית ונוחה, בצבע כחול נייבי, עם צווארון בהיר וכפתורים קדמיים. 95% כותנה 5% ספנדקס",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4519
+  },
+  {
+    "id": 13384,
+    "name": "חולצת פולו ילדים ש. ארוך דגם אגוז - מידות 4-14",
+    "unitText": "",
+    "description": "חולצת פולו קלאסית ונוחה, בצבע חום מעושן, עם צווארון בהיר וכפתורים קדמיים. 95% כותנה 5% ספנדקס",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4520
+  },
+  {
+    "id": 13390,
+    "name": "חולצת פולו ילדים ש. ארוך דגם זית - מידות 4-14",
+    "unitText": "",
+    "description": "חולצת פולו קלאסית ונוחה, בצבע זית בשילוב גימורי בורדו, עם כפתורים קדמיים. 95% כותנה 5% ספנדקס",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4521
+  },
+  {
+    "id": 13009,
+    "name": "סוודר סריג לבנים דגם טריקולור ירוק - מידות 2-14",
+    "unitText": "",
+    "description": "100% כותנה, בגזרה נוחה ומעוצבת בגווני כחול, לבן וירוק",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4468
+  },
+  {
+    "id": 13019,
+    "name": "סוודר סריג לבנים דגם טריקולור חרדל - מידות 2-14",
+    "unitText": "",
+    "description": "100% כותנה, בגזרה נוחה ומעוצבת בגווני כחול, שמנת וחרדל",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4469
+  },
+  {
+    "id": 13029,
+    "name": "סוודר סריג לבנים דגם סטריפ כחול ירוק - מידות 2-14",
+    "unitText": "",
+    "description": "100% כותנה, בגזרה נוחה ומעוצבת, בגווני כחול ירוק עם פסי צבע לבנים בחלק העליון",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4470
+  },
+  {
+    "id": 13040,
+    "name": "סוודר סריג לבנים דגם טומי אדום לבן - מידות 2-14",
+    "unitText": "",
+    "description": "100% כותנה, בגזרה נוחה ומעוצבת, בצבע כחול עמוק עם פסי צבע אדום לבן בחלק העליון",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4471
+  },
+  {
+    "id": 13396,
+    "name": "חולצת צווארון פלנל בנים דגם סקוטי שחור שמנת - מידות 4-14",
+    "unitText": "",
+    "description": "מידות קטנות, חולצת צווארון משובצת, גזרה נוחה, בעיצוב סקוטי בגווני שחור שמנת, 100% כותנה",
+    "price": 45,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4522
+  },
+  {
+    "id": 13401,
+    "name": "חולצת צווארון פלנל בנים דגם סקוטי שחור שמנת - מידות 4-14",
+    "unitText": "",
+    "description": "מידות קטנות, חולצת צווארון משובצת, גזרה נוחה, בעיצוב סקוטי בגווני שחור שמנת, 100% כותנה",
+    "price": 45,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4522
+  },
+  {
+    "id": 13404,
+    "name": "חולצת צווארון פלנל בנים דגם סקוטי כחול ירוק - מידות 4-14",
+    "unitText": "",
+    "description": "מידות קטנות, חולצת צווארון משובצת, גזרה נוחה, בעיצוב סקוטי בגווני כחול ירוק, 100% כותנה",
+    "price": 45,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4523
+  },
+  {
+    "id": 13412,
+    "name": "חולצת צווארון פלנל בנים דגם סקוטי אדום שמנת - מידות 4-14",
+    "unitText": "",
+    "description": "מידות קטנות, חולצת צווארון משובצת, גזרה נוחה, בעיצוב סקוטי בגווני אדום שמנת, 100% כותנה",
+    "price": 45,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4524
+  },
+  {
+    "id": 13420,
+    "name": "חולצת צווארון פלנל בנים דגם סקוטי כחול שמנת - מידות 4-14",
+    "unitText": "",
+    "description": "מידות קטנות, חולצת צווארון משובצת, גזרה נוחה, בעיצוב סקוטי בגווני כחול שמנת, 100% כותנה",
+    "price": 45,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4525
+  },
+  {
+    "id": 13497,
+    "name": "קפוצ'ון פוטר לילדים דגם קז'ואל שחור - מידות 3-14",
+    "unitText": "",
+    "description": "קפוצ'ון פוטר שחור דגם קז'ואל, עם רוכסן קדמי וכיסים בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 38,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4533
+  },
+  {
+    "id": 13488,
+    "name": "קפוצ'ון פוטר לילדים דגם קז'ואל כחול - מידות 3-14",
+    "unitText": "",
+    "description": "מתאים לבית הספר, קפוצ'ון פוטר כחול דגם קז'ואל עם רוכסן קדמי וכיסים בחזית. 60% כותנה, 40% פוליאסטר.",
+    "price": 38,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4532
+  },
+  {
+    "id": 13478,
+    "name": "חולצת פוטר בייסיק לילדים דגם כחול נייבי - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע כחול נייבי, 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4531
+  },
+  {
+    "id": 13468,
+    "name": "חולצת פוטר בייסיק לילדים דגם כחול - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע כחול, 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4530
+  },
+  {
+    "id": 13428,
+    "name": "חולצת פוטר בייסיק לילדים דגם בורדו - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע בורדו 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4526
+  },
+  {
+    "id": 13438,
+    "name": "חולצת פוטר בייסיק לילדים דגם אפור - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע אפור 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4527
+  },
+  {
+    "id": 13448,
+    "name": "חולצת פוטר בייסיק לילדים דגם ירוק - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע ירוק 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4528
+  },
+  {
+    "id": 13458,
+    "name": "חולצת פוטר בייסיק לילדים דגם רויאל - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע כחול רויאל, 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4529
+  },
+  {
+    "id": 13464,
+    "name": "חולצת פוטר בייסיק לילדים דגם רויאל - מידות 2-14",
+    "unitText": "",
+    "description": "חולצת פוטר קלאסית בצבע כחול רויאל, 60% כותנה, 40% פוליאסטר",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4529
+  },
+  {
+    "id": 12922,
+    "name": "סריג לבנות כחול רויאל דגם צמה - מידות 2-18",
+    "unitText": "",
+    "description": "100% כותנה, דגם צמה - צמת סריגה לאורך החזית למראה אלגנטי ומוקפד.",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4461
+  },
+  {
+    "id": 13056,
+    "name": "סריג לבנות ורוד פוקסיה דגם צמה - מידות 2-18",
+    "unitText": "",
+    "description": "100% כותנה, דגם צמה - צמת סריגה לאורך החזית למראה אלגנטי ומוקפד.",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4462
+  },
+  {
+    "id": 12944,
+    "name": "סריג לבנות ורוד רך דגם צמה - מידות 2-18",
+    "unitText": "",
+    "description": "100% כותנה, דגם צמה - צמת סריגה לאורך החזית למראה אלגנטי ומוקפד.",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4463
+  },
+  {
+    "id": 13321,
+    "name": "חצאית סריג גזרת A בנות · צבע כחול נייבי - מידות 2-22",
+    "unitText": "",
+    "description": "חצאית סריג אלגנטית בגזרה נוחה, 65% ויסקוזה, 35% ניילון",
+    "price": 39,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4514
+  },
+  {
+    "id": 13261,
+    "name": "חצאית סריג גזרת A בנות · צבע שחור - מידות 2-22",
+    "unitText": "",
+    "description": "חצאית סריג אלגנטית בגזרה נוחה, 65% ויסקוזה, 35% ניילון",
+    "price": 39,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4510
+  },
+  {
+    "id": 13276,
+    "name": "חצאית סריג גזרת A בנות · צבע אפור - מידות 2-22",
+    "unitText": "",
+    "description": "חצאית סריג אלגנטית בגזרה נוחה, 65% ויסקוזה, 35% ניילון",
+    "price": 39,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4511
+  },
+  {
+    "id": 13291,
+    "name": "חצאית סריג גזרת A בנות · צבע בורדו - מידות 2-22",
+    "unitText": "",
+    "description": "חצאית סריג אלגנטית בגזרה נוחה, 65% ויסקוזה, 35% ניילון",
+    "price": 39,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4512
+  },
+  {
+    "id": 13306,
+    "name": "חצאית סריג גזרת A בנות · צבע חום - מידות 2-22",
+    "unitText": "",
+    "description": "חצאית סריג אלגנטית בגזרה נוחה, 65% ויסקוזה, 35% ניילון",
+    "price": 39,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4513
+  },
+  {
+    "id": 13132,
+    "name": "חולצת קפוצ'ון ילדים דגם רויאל - מידות 2-12",
+    "unitText": "",
+    "description": "חולצת פוטר בגווני כחול וירוק עם קפוצ'ון ותפר קדמי 60% כותנה, 40% פוליאסטר",
+    "price": 38,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4496
+  },
+  {
+    "id": 13136,
+    "name": "חולצת קפוצ'ון ילדים דגם רויאל - מידות 2-12",
+    "unitText": "",
+    "description": "חולצת פוטר בגווני כחול וירוק עם קפוצ'ון ותפר קדמי 60% כותנה, 40% פוליאסטר",
+    "price": 38,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4496
+  },
+  {
+    "id": 13138,
+    "name": "שמלת קפוצ'ון בנות דגם רויאל - מידות 2-14",
+    "unitText": "",
+    "description": "שמלת פוטר בגווני כחול וירוק עם קפוצ'ון ותפר קדמי 60% כותנה, 40% פוליאסטר",
+    "price": 45,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4497
+  },
+  {
+    "id": 12915,
+    "name": "סוודר סריג לבנות כחול נייבי - מידות 5-18",
+    "unitText": "",
+    "description": "100% כותנה, סוודר קלאסי לבית הספר.",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4460
+  },
+  {
+    "id": 13209,
+    "name": "זוג חולצות בסיס שרוול ארוך בנות · צבע שחור - מידות 4-22",
+    "unitText": "",
+    "description": "חולצות בסיס איכותיות ונוחות, מבד כותנה נעים וגמיש, 95% כותנה, 5% לייקרה",
+    "price": 27,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4506
+  },
+  {
+    "id": 13220,
+    "name": "חולצת ריב חצי גולף בנות · צבע שחור - מידות 3-22",
+    "unitText": "",
+    "description": "חולצת ריב עם צווארון חצי גולף מבד רך וגמיש, 92% ריון, 8% ספנדקס",
+    "price": 22,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4507
+  },
+  {
+    "id": 13234,
+    "name": "חולצת ריב חצי גולף בנות · צבע כחול - מידות 3-22",
+    "unitText": "",
+    "description": "חולצת ריב עם צווארון חצי גולף מבד רך וגמיש, 92% ריון, 8% ספנדקס",
+    "price": 22,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4508
+  },
+  {
+    "id": 13249,
+    "name": "חולצת ריב חצי גולף בנות · צבע שמנת - מידות 3-22",
+    "unitText": "",
+    "description": "חולצת ריב עם צווארון חצי גולף מבד רך וגמיש, 92% ריון, 8% ספנדקס",
+    "price": 22,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4509
+  },
+  {
+    "id": 13660,
+    "name": "כותונת לנשים שחור לבן דגם ברטון - מידות XS-XXL",
+    "unitText": "",
+    "description": "כותונת ארוכה ונוחה, פסים שחור לבן בחלק העליון, מנג'ט ריב ועיטור לב ורוד פוקסיה, מתאים להנ., 95% כותנה, 5% ספנדקס.",
+    "price": 98,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4554
+  },
+  {
+    "id": 13666,
+    "name": "כותונת לנשים כחול לבן דגם ברטון - מידות XS-XXL",
+    "unitText": "",
+    "description": "כותונת ארוכה ונוחה, פסים כחול לבן בחלק העליון, מנג'ט ריב ועיטור לב אדום, מתאים להנ., 95% כותנה, 5% ספנדקס.",
+    "price": 98,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4555
+  },
+  {
+    "id": 13673,
+    "name": "חצאית ארוכה לנשים דגם פלואו שחור - מידות XS-XXL",
+    "unitText": "",
+    "description": "חצאית ארוכה בגזרה מתרחבת ונוחה עם כיווץ במותן ופפיון. 100% כותנה.",
+    "price": 68,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4556
+  },
+  {
+    "id": 13685,
+    "name": "כותונת מעבר לילדות דגם פליי - מידות 4-22",
+    "unitText": "",
+    "description": "כותונת מעבר ארוכה לילדות, עם הדפס פרפרים עדין מבד כותנה איכותי, נעים וגמיש, ונוחה לשינה 95% כותנה, 5% לייקרה.",
+    "price": 28,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4558
+  },
+  {
+    "id": 13694,
+    "name": "פיג'מת מעבר לילדים דגם פליי - מידות 2-14",
+    "unitText": "",
+    "description": "פיג'מת מעבר 2 חלקים עם הדפס פרפרים עדין .מבד כותנה איכותי, נעים וגמיש, ונוחה לשינה .95% כותנה, 5% לייקרה",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4559
+  },
+  {
+    "id": 13747,
+    "name": "כותונת חורף לילדות דגם דובי - ורוד מעושן - מידות 6-16",
+    "unitText": "",
+    "description": "כותונת פוטר נעימה וחמימה, עם עיטור דובי קטן בחזית.60% כותנה, 40% פוליאסטר.",
+    "price": 37,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4567
+  },
+  {
+    "id": 13742,
+    "name": "פיג'מת חורף לילדות דגם דובי - ורוד מעושן - מידות 2-8",
+    "unitText": "",
+    "description": "פיג'מת 2 חלקים מבד פוטר נעים וחמים, עם חולצה ומכנסיים ארוכים ועיטור דובי קטן בחזית.60% כותנה, 40% פוליאסטר.",
+    "price": 36.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4566
+  },
+  {
+    "id": 13731,
+    "name": "פיג'מת חורף לילדים דגם דובי - תכלת מעושן - מידות 2-12",
+    "unitText": "",
+    "description": "פיג'מת 2 חלקים מבד פוטר נעים וחמים, עם חולצה ומכנסיים ארוכים ועיטור דובי קטן בחזית.60% כותנה, 40% פוליאסטר.",
+    "price": 36.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4565
+  },
+  {
+    "id": 13148,
+    "name": "קפוצ'ון פליז ילדות שזיף דגם דוטס - מידות 12M-8",
+    "unitText": "",
+    "description": "קפוצ'ון רך עם נקודות, וכובע עם אוזניים וכיסים קדמיים, 100% פוליאסטר",
+    "price": 35,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4498
+  },
+  {
+    "id": 13149,
+    "name": "קפוצ'ון פליז ילדות שזיף דגם דוטס - מידות 12M-8",
+    "unitText": "",
+    "description": "קפוצ'ון רך עם נקודות, וכובע עם אוזניים וכיסים קדמיים, 100% פוליאסטר",
+    "price": 32,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4498
+  },
+  {
+    "id": 13158,
+    "name": "קפוצ'ון פליז ילדים טורקיז דגם דוטס - מידות 12M-8",
+    "unitText": "",
+    "description": "קפוצ'ון רך עם נקודות, וכובע עם אוזניים וכיסים קדמיים, 100% פוליאסטר",
+    "price": 32,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4499
+  },
+  {
+    "id": 13765,
+    "name": "שלישיית גרביוני כותנה לילדות דגם חלק - שחור - מידות 0/6M-14/16",
+    "unitText": "",
+    "description": "גרביוני כותנה איכותיים, רכים ונוחים, במראה חלק בצבע שחור. 85% כותנה, 15% ספנדקס.",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4570
+  },
+  {
+    "id": 13789,
+    "name": "שלישיית גרביוני כותנה לילדות דגם חלק - כחול - מידות 0/6M-14/16",
+    "unitText": "",
+    "description": "גרביוני כותנה איכותיים, רכים ונוחים, במראה חלק בצבע כחול. 85% כותנה, 15% ספנדקס.",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4572
+  },
+  {
+    "id": 13777,
+    "name": "שלישיית גרביוני כותנה לילדות דגם חלק - אפור - מידות 0/6M-14/16",
+    "unitText": "",
+    "description": "גרביוני כותנה איכותיים, רכים ונוחים, במראה חלק בצבע אפור. 85% כותנה, 15% ספנדקס.",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4571
+  },
+  {
+    "id": 12179,
+    "name": "שישיית גרביוני כותנה weston לבן בדיגום עדין מידות 0-6/10-12",
+    "unitText": "",
+    "description": "",
+    "price": 48,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4425
+  },
+  {
+    "id": 13860,
+    "name": "שלישיית ירכוני כותנה דגם קלאסיק לבן - מידות 27/30-39/41",
+    "unitText": "",
+    "description": "גרבי ירך מכותנה איכותית, רכים ונוחים, במראה חלק וקלאסי. 85% כותנה, 15% ספנדקס",
+    "price": 24,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4573
+  },
+  {
+    "id": 12786,
+    "name": "שלישיית גרבי שינה לנשים",
+    "unitText": "",
+    "description": "גרבי שינה מבד פליז רך ונעים, בצבעי שמנת, בז', ורוד בייבי",
+    "price": 16.8,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4455
+  },
+  {
+    "id": 12794,
+    "name": "שלישיית גרבי שינה לילדים",
+    "unitText": "",
+    "description": "גרבי שינה מבד פליז רך ונעים, בצבעי כחול מעושן, אפור, תכלת",
+    "price": 13.8,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4454
+  },
+  {
+    "id": 13753,
+    "name": "שלישיית גרבי דנטל weston בצבע שחור - מידות 0/6M-31/34",
+    "unitText": "",
+    "description": "גרבי כותנה עם דנטל למראה חגיגי ואלגנטי 85% כותנה, 15% ספנדקס.",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4568
+  },
+  {
+    "id": 10788,
+    "name": "שלישיית גרבי דנטל weston בצבע שמנת מידות 0/6-23-26",
+    "unitText": "",
+    "description": "גרבי כותנה עם דנטל למראה חגיגי ואלגנטי 85% כותנה, 15% ספנדקס.",
+    "price": 25,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 4298
+  },
+  {
+    "id": 13832,
+    "name": "תשיעיית גרבי גברים weston מידה 39-41 {דגם מלאנז'-A}",
+    "unitText": "",
+    "description": "גרבי כותנה עם דיגום לוגו בגווני אפור, נייבי וחום, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 13832
+  },
+  {
+    "id": 13833,
+    "name": "תשיעיית גרבי גברים weston מידה 42-46 {דגם מלאנז'-A}",
+    "unitText": "",
+    "description": "גרבי כותנה עם דיגום לוגו בגווני אפור, נייבי וחום, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 13833
+  },
+  {
+    "id": 13834,
+    "name": "תשיעיית גרבי גברים weston מידה 39-41 {דגם קלאסיק מעוצב-A}",
+    "unitText": "",
+    "description": "גרבי כותנה בשלושה דיגומים קלאסיים בגווני בורדו, זית ושמנת, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 13834
+  },
+  {
+    "id": 13835,
+    "name": "תשיעיית גרבי גברים weston מידה 42-46 {דגם קלאסיק מעוצב-A}",
+    "unitText": "",
+    "description": "גרבי כותנה בשלושה דיגומים קלאסיים בגווני בורדו, זית ושמנת, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 13835
+  },
+  {
+    "id": 13868,
+    "name": "תשיעיית גרבי גברים weston מידה 39-41 {דגם צבעוני-A}",
+    "unitText": "",
+    "description": "גרבי כותנה בשלושה דיגומים שונים בגווני בורדו, ירוק וחרדל, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 13868
+  },
+  {
+    "id": 13869,
+    "name": "תשיעיית גרבי גברים weston מידה 42-46 {דגם צבעוני-A}",
+    "unitText": "",
+    "description": "גרבי כותנה בשלושה דיגומים שונים בגווני בורדו, ירוק וחרדל, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
+    "category": "ביגוד",
+    "subCategory": "",
+    "itemSalesId": 13869
+  },
+  {
+    "id": 13870,
+    "name": "תשיעיית גרבי נוער weston מידה 27-30 {דגם דיגום עדין-A}",
+    "unitText": "",
+    "description": "גרבי כותנה בשלושה דיגומים עדינים בגוונים כהים וקלאסיים, 80% כותנה 5% ספנדקס",
     "price": 33.5,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4144
+    "itemSalesId": 13870
   },
   {
-    "id": 8661,
-    "name": "חמישיית גרבי גברים מדוגמות מידה 38-44 - דיאמונדס",
+    "id": 13871,
+    "name": "תשיעיית גרבי נוער weston מידה 31-34 {דגם דיגום עדין-A}",
     "unitText": "",
-    "description": "ממותג דיימונס, 85% כותנה איכותית, ללא תפר",
+    "description": "גרבי כותנה בשלושה דיגומים עדינים בגוונים כהים וקלאסיים, 80% כותנה 5% ספנדקס",
     "price": 33.5,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4146
+    "itemSalesId": 13871
   },
   {
-    "id": 8431,
-    "name": "שלישיית בוקסרים לגבר FAMOUS BRAND",
+    "id": 13873,
+    "name": "תשיעיית גרבי גברים weston מידה 39-41 {דגם דיגום עדין-A}",
     "unitText": "",
-    "description": "95% כותנה 5% לייקרה, יתכן ויגיע צבעוני",
-    "price": 42,
+    "description": "גרבי כותנה בשלושה דיגומים עדינים בגוונים כהים וקלאסיים, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4129
+    "itemSalesId": 13873
   },
   {
-    "id": 12143,
-    "name": "חליפת גבר שחורה MAX LAUREN גזרה צרה - מידות 44/52",
+    "id": 13872,
+    "name": "תשיעיית גרבי נוער weston מידה 35-38 {דגם דיגום עדין-A}",
     "unitText": "",
-    "description": "גזרה צרה, עם מכנס, 65% פוליאסטר 35% ויסקוזה, בחלק העליון מתחת לשרוול 49 ס\"מ, רוחב המותן 45 ס\"מ, אורך אמצע גב 70 ס\"מ, אורך שרוול החליפה 62 ס\"",
-    "price": 228,
+    "description": "גרבי כותנה בשלושה דיגומים עדינים בגוונים כהים וקלאסיים, 80% כותנה 5% ספנדקס",
+    "price": 33.5,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4424
+    "itemSalesId": 13872
   },
   {
-    "id": 10557,
-    "name": "חליפת גבר שחורה MAX LAUREN - מידה 44/66",
+    "id": 13874,
+    "name": "תשיעיית גרבי גברים weston מידה 42-46 {דגם דיגום עדין-A}",
     "unitText": "",
-    "description": "גזרה רגילה, עם מכנס, 65% פוליאסטר 35% ויסקוזה, בחלק העליון מתחת לשרוול 54 ס\"מ, רוחב המותן 51 ס\"מ, אורך אמצע גב 75 ס\"מ, אורך שרוול החליפה 64 ",
-    "price": 228,
+    "description": "גרבי כותנה בשלושה דיגומים עדינים בגוונים כהים וקלאסיים, 80% כותנה 5% ספנדקס",
+    "price": 37.5,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4286
+    "itemSalesId": 13874
   },
   {
-    "id": 12798,
-    "name": "ג'קט חורף אלגנט לגברים עם רוכסן - מידות 46-60",
+    "id": 1855,
+    "name": "זוג גופיות לגבר שרוול ארוך - מידות S-XXL",
     "unitText": "",
-    "description": "גזרת סלים פיט, בטנה פנימית עבה, צווארון עומד וכיסים עם רוכסן",
-    "price": 145,
+    "description": "",
+    "price": 35,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4457
+    "itemSalesId": 4285
   },
   {
-    "id": 10748,
-    "name": "חולצת גברים ספורטיבית 100% כותנה צ. כפתורים ג.צ. די פי (תווית טורקיז)",
+    "id": 11820,
+    "name": "גופיות V חצי שרוול שלישייה weston",
     "unitText": "",
-    "description": "גזרה צרה, בד ספורטיבי 100% כותנה, הדבקות להחלקת התפרים ולמראה יוקרתי, חפת כפתור ללא כיס רוחב החולצה בחלק העליון מתחת לשרוול 49 ס\"מ ורוחב חול",
-    "price": 89,
+    "description": "90% כותנה",
+    "price": 36,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 4294
+    "itemSalesId": 4410
   },
   {
-    "id": 7469,
-    "name": "חולצת גברים 100% כותנה אל קמט (תווית זהב)",
+    "id": 2139,
+    "name": "שלישיית גופיות שרוול ארוך מידות 2-18",
     "unitText": "",
-    "description": "100% כותנה, אריגת פינפוינט עם הדבקות למראה יוקרתי וללא גיהוץ , גיזרה צרה ללא כיס, כפתור/חפת, מידת חצי היקף חזה 45 ס\"מ, מידת חצי היקף בטן 41 ",
-    "price": 77,
+    "description": "",
+    "price": 30,
     "category": "ביגוד",
     "subCategory": "",
-    "itemSalesId": 2600
-  },
-  {
-    "id": 6448,
-    "name": "חולצת גברים 100% כותנה אל קמט גזרה רגילה (תווית יין)",
-    "unitText": "",
-    "description": "100% כותנה, אריגת טוויל עם הדבקות למראה יוקרתי וללא גיהוץ, גיזרה רגולר עם כיס, מידת חצי היקף חזה 49 ס\"מ, מידת חצי היקף בטן 45 ס\"מ, אורך שרוו",
-    "price": 77,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2597
-  },
-  {
-    "id": 6134,
-    "name": "חולצת גברים 100% כותנה אל קמט גזרה רגילה (תווית יין)",
-    "unitText": "",
-    "description": "100% כותנה, אריגת טוויל עם הדבקות למראה יוקרתי וללא גיהוץ , גיזרה רגולר עם כיס, מידת חצי היקף חזה 82 ס\"מ, מידת חצי היקף בטן 78 ס\"מ, אורך שרו",
-    "price": 77,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2597
-  },
-  {
-    "id": 10756,
-    "name": "חולצת גברים 100% כותנה אל קמט ( M.L- תווית יין ) ג'קארד",
-    "unitText": "",
-    "description": "100% כותנה, אריגת ג'קארד (דיגום עדין) עם הדבקות למראה יוקרתי וללא גיהוץ , גיזרה רגולר עם כיס, מידת חצי היקף חזה 53 ס\"מ, מידת חצי היקף בטן 49",
-    "price": 77,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4295
-  },
-  {
-    "id": 10047,
-    "name": "חולצת גברים 100% כותנה צווארון אמריקאי ג.צ. {DIMORO} - מידות 13-18.5",
-    "unitText": "",
-    "description": "גזרה טיילורד, 100% כותנה עם טכנולוגיית DP GARMENT, חוט כפול, אל-קמט, קפלי גיהוץ קבועים, מידת חצי היקף בטן 45.5 ס\"מ, קו מדידה גב 75.5 ס\"מ, או",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4239
-  },
-  {
-    "id": 1868,
-    "name": "חולצת גברים (תווית כחולה)",
-    "unitText": "",
-    "description": "חולצה גזרה רגילה מקס לורן כחול 70% כותנה רוחב החולצה בחלק העליון מתחת לשרוול 53 ס\"מ ורוחב חולצה כפתור 5 מהצווארון 49 ס\"מ",
-    "price": 59.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2643
-  },
-  {
-    "id": 5599,
-    "name": "חולצת גברים MAX LAUREN ג.ר",
-    "unitText": "",
-    "description": "40% כותנה, גיזרה רגולר עם כיס, מידת חצי היקף חזה 51 ס\"מ, מידת חצי היקף בטן 47 ס\"מ, אורך שרוול 61.5 ס\"מ",
-    "price": 45.5,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2601
-  },
-  {
-    "id": 10882,
-    "name": "מכנס לייקרה קלאסי לגבר (בד נמתח) - שחור ",
-    "unitText": "",
-    "description": "13% לייקרה, גזרה קלאסית, הקף מותן 78 ס\"מ, הקף חצי רוחב בברך 19 ס\"מ, הקף חצי רוחב למטה 15.5 ס\"מ",
-    "price": 82,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 4304
-  },
-  {
-    "id": 5997,
-    "name": "מכנס אלגנט לגברים שחור",
-    "unitText": "",
-    "description": "הרכב הבד 65% פוליאסטר 35% ויסקוזה, גיזרה רגילה, הקף חצי מותן 39 ס\"מ אורך מכנס 110 ס\"מ.",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2681
-  },
-  {
-    "id": 5936,
-    "name": "מכנס אלגנט כחול לגברים",
-    "unitText": "",
-    "description": "הרכב הבד 65% פוליאסטר 35% ויסקוזה, גיזרה רגילה, הקף חצי מותן 39 ס\"מ אורך מכנס 110 ס\"מ.",
-    "price": 69,
-    "category": "ביגוד",
-    "subCategory": "",
-    "itemSalesId": 2665
+    "itemSalesId": 2696
   }
 ]

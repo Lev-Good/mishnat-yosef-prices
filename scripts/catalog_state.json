@@ -1,11 +1,20 @@
 {
-  "lastTargetId": 26690440,
+  "lastTargetId": 26774017,
   "lastSaleName": "",
-  "lastHash": "db005a662744c517135f7e8a7319052fd581b3c1de5730894d7052ab4f8239e8",
-  "lastUpdatedAt": "2026-12-17T23:59:47.838Z",
-  "lastUpdatedIsraelTime": "18.12.2026, 01:59:47",
-  "itemCount": 347,
+  "lastHash": "ffea05249e6d2e334196fb3c0791db0643a39005e71abb5768d60e31cc1e1cd1",
+  "lastUpdatedAt": "2026-12-24T21:44:24.252Z",
+  "lastUpdatedIsraelTime": "24.12.2026, 23:44:24",
+  "itemCount": 391,
   "history": [
+    {
+      "targetId": 26774017,
+      "targetType": "order",
+      "saleName": "",
+      "detectedAt": "2026-12-24T21:44:24.252Z",
+      "israelTime": "24.12.2026, 23:44:24",
+      "itemCount": 391,
+      "hash": "ffea05249e6d"
+    },
     {
       "targetId": 26690440,
       "targetType": "order",
