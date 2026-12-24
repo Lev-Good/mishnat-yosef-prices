@@ -7068,6 +7068,8 @@ function showToast(msg, type = 'success') {
     let searchQuery = '';
     let filterFixedOnly = false;
     let sortBy = 'orders'; // 'orders' | 'qty' | 'name'
+    let showAllShabbatOrders = false;
+    const SHABBAT_ORDERS_PREVIEW = 8;
     const histFsState = { value: false };
 
     const m = document.createElement('div');
@@ -7250,7 +7252,9 @@ function showToast(msg, type = 'success') {
           </div>
         `;
 
-        const ordersTableHtml = !shabbatProductsCount ? '' : `
+        const visibleOrderRows = showAllShabbatOrders ? orderRows : orderRows.slice(0, SHABBAT_ORDERS_PREVIEW);
+        const hiddenOrdersCount = orderRows.length - visibleOrderRows.length;
+        const ordersTableHtml = !shabbatProductsCount || !orderRows.length ? '' : `
           <div class="myfam-sec-heading" style="margin:6px 0;">הוצאת שבת בכל הזמנה</div>
           <div class="myfam-hist-table-wrap" style="margin-bottom:14px;">
             <table class="myfam-hist-table">
@@ -7263,7 +7267,7 @@ function showToast(msg, type = 'success') {
                 </tr>
               </thead>
               <tbody>
-                ${orderRows.map(r => {
+                ${visibleOrderRows.map(r => {
                   const dt = r.o.date ? new Date(r.o.date) : null;
                   const dStr = dt && !isNaN(dt.getTime()) ? dt.toLocaleDateString('he-IL') : '';
                   const names = r.shabItems.map(it => it.name).join(', ');
@@ -7278,10 +7282,14 @@ function showToast(msg, type = 'success') {
                 }).join('')}
               </tbody>
             </table>
+            ${hiddenOrdersCount > 0 ? `<button id="myfam-shab-more" class="myfam-hist-pill-btn" style="margin:8px auto 0;display:flex;">הצג את כל ${orderRows.length} ההזמנות</button>` : ''}
+            ${showAllShabbatOrders && orderRows.length > SHABBAT_ORDERS_PREVIEW ? `<button id="myfam-shab-less" class="myfam-hist-pill-btn" style="margin:8px auto 0;display:flex;">הצג רק את ${SHABBAT_ORDERS_PREVIEW} האחרונות</button>` : ''}
           </div>
         `;
 
-        const pickHtml = !shabProducts.length
+        const pickHtml = !allProducts.length
+          ? `<div class="myfam-hist-empty">עדיין אין היסטוריית הזמנות בתוסף. לחצו "סנכרן מהאתר" למעלה, ואז תוכלו לסמן את מוצרי השבת.</div>`
+          : !shabProducts.length
           ? `<div class="myfam-hist-empty">לא נמצאו מוצרים התואמים לחיפוש/סינון.</div>`
           : `
             <div class="myfam-sec-heading" style="margin:6px 0;">אילו מוצרים קונים לשבת? (לחצו 🕯️ לסימון)</div>
@@ -7292,7 +7300,7 @@ function showToast(msg, type = 'success') {
                     <th style="width:44px;text-align:center;">שבת</th>
                     <th>שם המוצר</th>
                     <th style="text-align:center;width:95px;">מספר הזמנות</th>
-                    <th style="text-align:center;width:110px;">ממוצע להזמנה</th>
+                    <th style="text-align:center;width:120px;" title="סך ההוצאה על המוצר מחולק במספר ההזמנות שיש להן מחיר">ממוצע לכל הזמנה</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -7324,9 +7332,10 @@ function showToast(msg, type = 'success') {
         shabbatHtml = `
           <div class="myfam-shabbat-intro">
             סמנו 🕯️ את המוצרים שאתם קונים לשבת, והתוסף יחשב כמה עולה לכם השבת בכל הזמנה ובממוצע, כדי לדעת מה לתכנן כהוצאה חוזרת.
-            ${!shabbatProductsCount ? '<br><b>עוד לא סימנתם מוצרים לשבת.</b> התחילו מהרשימה שלמטה.' : ''}
+            ${!shabbatProductsCount && allProducts.length ? '<br><b>עוד לא סימנתם מוצרים לשבת.</b> התחילו מהרשימה שלמטה.' : ''}
+            ${shabbatProductsCount && !pricedOrders.length ? '<br><b>אין מחירים שמורים להזמנות שלכם,</b> ולכן אין עדיין סכומים. לחצו "סנכרן מהאתר" כדי למשוך אותם.' : ''}
           </div>
-          ${statsHtml}
+          ${allProducts.length ? statsHtml : ''}
           ${ordersTableHtml}
           ${pickHtml}
         `;
@@ -7463,6 +7472,10 @@ function showToast(msg, type = 'success') {
       if (tabOrd) tabOrd.onclick = () => { currentTab = 'orders'; renderModalContent(); };
       const tabShab = $('#myfam-tab-shabbat', m);
       if (tabShab) tabShab.onclick = () => { currentTab = 'shabbat'; renderModalContent(); };
+      const shabMore = $('#myfam-shab-more', m);
+      if (shabMore) shabMore.onclick = () => { showAllShabbatOrders = true; renderModalContent(); };
+      const shabLess = $('#myfam-shab-less', m);
+      if (shabLess) shabLess.onclick = () => { showAllShabbatOrders = false; renderModalContent(); };
 
       // סימון/ביטול מוצר כהוצאת שבת
       m.querySelectorAll('.myfam-hist-shabbtn').forEach(btn => {
