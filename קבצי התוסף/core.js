@@ -2482,24 +2482,64 @@ function showToast(msg, type = 'success') {
     return elements[elements.length - 1];
   }
 
-  // קריאת הסל מהאתר וסיכום הכמות שנרשמה בפועל למוצר (בכל השורות שלו)
-  async function fetchServerCartQty(oid, itemID) {
+  // קריאת הסל מהאתר וסיכום הכמות שנרשמה בפועל לכל מוצר (בכל השורות שלו)
+  async function fetchServerCart(oid) {
     try {
       const oRes = await siteApiRequest(`${API_HOST}/api/orders/${oid}`);
       const o = oRes && oRes.order;
       if (!o || !Array.isArray(o.items)) return null;
       const lines = new Map();
-      let qty = 0;
+      const qtyByPid = new Map();
       o.items.forEach(lineIt => {
         if (!lineIt || lineIt.del) return;
         const l = lineFrom(lineIt);
         if (!l) return;
         lines.set(l.sid, l);
-        if (Number(l.pid) === Number(itemID)) qty += Number(l.qty) || 0;
+        const pid = Number(l.pid);
+        qtyByPid.set(pid, (qtyByPid.get(pid) || 0) + (Number(l.qty) || 0));
       });
-      return { qty, lines, total: parseFloat(o.total_list ?? o.total ?? 0) || 0 };
+      return { qtyByPid, lines, total: parseFloat(o.total_list ?? o.total ?? 0) || 0 };
     } catch (_) {
       return null;
+    }
+  }
+
+  /*
+   * בדיקת כמויות: קריאה אחת של הסל מהאתר אחרי כל ההוספות, כדי לדעת אם מוצר נכנס בכמות קטנה מהרגילה.
+   * (לא מוסיפים כאן כלום: נבדק באתר שקריאת add_item חוזרת לא מגדילה כמות של מוצר שכבר בסל.)
+   */
+  async function verifyCartQuantities(oid, items) {
+    const want = (items || []).filter(x => x && x._itemID && (Number(x._wantQty) || 1) > 1);
+    if (!oid || !want.length) return;
+    await new Promise(r => setTimeout(r, 400)); // זמן קצר לאתר לסיים את ההוספה האחרונה
+    const snap = await fetchServerCart(oid);
+    if (!snap) return;
+    for (const x of want) x.cartQty = snap.qtyByPid.get(Number(x._itemID)) || 0;
+    applyServerCartSnapshot(oid, snap);
+  }
+
+  /*
+   * הוספה דרך הכרטיס של האתר עצמו: כך האתר מכניס כמות. בוחרים מספר בתיבת הכמות של הכרטיס
+   * ולוחצים "להוסיף להזמנה" (נבדק באתר: 2 יחידות נכנסו בלחיצה אחת).
+   */
+  async function addViaSiteCard(key, qty) {
+    const card = findCardForKey(key);
+    if (!card) return false;
+    const input = card.querySelector('input[type="number"], [role="spinbutton"]');
+    const btn = [...card.querySelectorAll('button, [role="button"]')]
+      .find(b => /להוסיף להזמנה|הוסף להזמנה|הוספה להזמנה/.test((b.textContent || '').trim()));
+    if (!input || !btn || input.tagName !== 'INPUT') return false;
+    try {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      if (setter) setter.call(input, String(qty)); else input.value = String(qty);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 80));
+      if (String(input.value) !== String(qty)) return false;
+      btn.click();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -2533,7 +2573,8 @@ function showToast(msg, type = 'success') {
   }
 
   /* פונקציה מרכזית ואמינה להוספת פריט לסל */
-  async function addItemToCart(it, amount = 1) {
+  // opts.batch: הוספה של כמה מוצרים ברצף. אז לא קוראים את הסל אחרי כל מוצר, והקורא מריץ verifyCartQuantities פעם אחת בסוף
+  async function addItemToCart(it, amount = 1, opts = {}) {
     const oid = extractOrderIdFromUrl() || (location.pathname.includes('/order/') && live && live.orderId);
     if (!oid) return false;
 
@@ -2564,8 +2605,13 @@ function showToast(msg, type = 'success') {
     let payload = null;
     it.cartQty = null; // הכמות שהאתר רשם בפועל (נבדק רק כשמבקשים יותר מיחידה אחת)
 
-    // 1. קריאה ישירה ואמינה ל-API של משנת יוסף עם כל המזהים הנדרשים
-    try {
+    // 0. יותר מיחידה אחת: דרך הכרטיס של האתר, שמכניס את הכמות בפעולה אחת
+    if (qty > 1 && await addViaSiteCard(it.key || ('p' + itemID), qty)) {
+      success = true;
+    }
+
+    // 1. קריאה ישירה ל-API של משנת יוסף (מכניסה יחידה אחת; משמשת כשאין כרטיס בדף או ליחידה בודדת)
+    if (!success) try {
       payload = {
         ...(match?.raw || {}),
         itemID: itemID,
@@ -2606,8 +2652,8 @@ function showToast(msg, type = 'success') {
           live.currentTotal = newTotal;
         }
 
-        // רענון סל מלא מהאתר ברקע
-        try {
+        // רענון סל מלא מהאתר ברקע (בהוספה מרובה מדלגים: יש קריאה אחת בסוף)
+        if (!opts.batch) try {
           siteApiRequest(`${API_HOST}/api/orders/${oid}`).then(oRes => {
             if (oRes && oRes.order) {
               const o = oRes.order;
@@ -2637,25 +2683,10 @@ function showToast(msg, type = 'success') {
     }
 
     // 1ב. אימות מול האתר: האם הכמות שביקשנו באמת נכנסה לסל?
-    // (משתמשים דיווחו שנוספת יחידה אחת בלבד גם כשהכמות הרגילה גדולה יותר)
-    if (success && qty > 1 && payload) {
-      let snap = await fetchServerCartQty(oid, itemID);
-      let rounds = 0;
-      while (snap && snap.qty < qty && rounds < qty) {
-        rounds++;
-        const before = snap.qty;
-        try {
-          await siteApiRequest(`${API_HOST}/api/add_item/${oid}`, 'POST', JSON.stringify({ ...payload, amount: qty - before }));
-        } catch (_) { break; }
-        await new Promise(r => setTimeout(r, 150));
-        snap = await fetchServerCartQty(oid, itemID);
-        // אין התקדמות או שהבדיקה נכשלה: עוצרים, ולא ממשיכים להוסיף בעיוורון
-        if (!snap || snap.qty <= before) break;
-      }
-      if (snap) {
-        it.cartQty = snap.qty;
-        applyServerCartSnapshot(oid, snap);
-      }
+    if (success) {
+      it._itemID = itemID;
+      it._wantQty = qty;
+      if (qty > 1 && !opts.batch) await verifyCartQuantities(oid, [it]);
     }
 
     // 2. גיבוי: לחיצה ויזואלית על כרטיס המוצר בדף רק אם קריאת ה-API נכשלה (לפי הכמות המבוקשת)
@@ -2675,11 +2706,11 @@ function showToast(msg, type = 'success') {
       }
       if (clicks > 0) {
         success = true;
-        if (qty > 1 && oid) {
+        if (qty > 1 && oid && !opts.batch) {
           await new Promise(r => setTimeout(r, 700));
-          const snap = await fetchServerCartQty(oid, itemID);
+          const snap = await fetchServerCart(oid);
           if (snap) {
-            it.cartQty = snap.qty;
+            it.cartQty = snap.qtyByPid.get(Number(itemID)) || 0;
             applyServerCartSnapshot(oid, snap);
           }
         }
@@ -2789,7 +2820,7 @@ function showToast(msg, type = 'success') {
     let added = 0;
     for (const item of candidates) {
       try {
-        const ok = await addItemToCart(item, item.avgQty || 1);
+        const ok = await addItemToCart(item, item.avgQty || 1, { batch: true });
         if (ok) added++;
         if (btnAll) {
           btnAll.innerHTML = `<span style="display:inline-block;animation:myfam-spin 1s linear infinite;margin-left:6px;">⏳</span> <span>מוסיף ${added} מתוך ${candidates.length}...</span>`;
@@ -2798,6 +2829,15 @@ function showToast(msg, type = 'success') {
       } catch (err) {
         console.warn('[myfam add fixed]', err);
       }
+    }
+    if (candidates.some(cItem => (Number(cItem.avgQty) || 1) > 1)) {
+      if (btnAll) {
+        btnAll.innerHTML = `<span style="display:inline-block;animation:myfam-spin 1s linear infinite;margin-left:6px;">⏳</span> <span>בודק כמויות בסל...</span>`;
+      }
+      await verifyCartQuantities(oid, candidates);
+      updateBudgetUI();
+      updateForgottenUI();
+      updateSavingsUI();
     }
     setStatus(`נוספו ${added} פריטים לסל ✓`);
 
@@ -3312,7 +3352,7 @@ function showToast(msg, type = 'success') {
           const btnEl = rowEl?.querySelector('.myfam-btn-add-single');
           if (btnEl && !btnEl.classList.contains('myfam-btn-added')) {
             btnEl.innerHTML = ICONS.spinner;
-            const success = await addItemToCart(it, it.avgQty || 1);
+            const success = await addItemToCart(it, it.avgQty || 1, { batch: true });
 
             if (success) {
               addedCount++;
@@ -3327,6 +3367,10 @@ function showToast(msg, type = 'success') {
           }
         }
 
+        if (missing.some(x => (Number(x.avgQty) || 1) > 1)) {
+          btnAddAll.innerHTML = `${ICONS.spinner} <span>בודק כמויות בסל…</span>`;
+          await verifyCartQuantities(oid, missing);
+        }
         if (!reportQtyShortfalls(missing)) {
           showToast(`נוספו ${addedCount} מוצרים קבועים לסל בהצלחה! 🎉`, 'success');
         }
