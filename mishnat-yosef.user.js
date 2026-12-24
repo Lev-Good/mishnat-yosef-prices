@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         מוסיף למשנת - סל קניות משפחתי חכם
 // @namespace    https://digital.levtov.uk/
-// @version      0.7.61
+// @version      0.7.62
 // @description  סל קניות משפחתי חכם למשנת יוסף - מד תקציב שבועי, תזכורת קבועים שנשכחו, מחשבון חיסכון והשוואת מחירים לרשתות השיווק, סימון מוצרים שהוזמנו בעבר, סימון קבועים, היסטוריית קניות מפורטת, הדפסת רשימת איסוף, והוספה מהירה לסל
 // @author       לב טוב דיגיטל (https://digital.levtov.uk/)
 // @copyright    2026, Lev Tov Digital (https://digital.levtov.uk/). All Rights Reserved.
@@ -295,7 +295,7 @@ if (typeof window.__MY_T === 'undefined') {
   const T = window.__MY_T;
 
   const APP_NAME = 'מוסיף למשנת';
-  const APP_VERSION = '0.7.61';
+  const APP_VERSION = '0.7.62';
   const ICONS = {
     info: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
     basket: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -2753,7 +2753,7 @@ function showToast(msg, type = 'success') {
     }
   }
 
-  function findCardAddButton(cd) {
+  function findCardAddButton(cd, strict = false) {
     if (!cd) return null;
     const elements = [...cd.querySelectorAll('button, a[role="button"], div[role="button"], [class*="add"], [class*="plus"], [class*="btn"]')].filter(b => 
       !b.classList.contains('myfam-starbtn') && !heartLike(b)
@@ -2765,7 +2765,91 @@ function showToast(msg, type = 'success') {
       return /\+|הוסף|להוסיף|הוספה|add/i.test(txt + aria) || b.querySelector('.material-symbols-rounded, .material-icons')?.textContent.trim() === 'add';
     });
     if (explicit) return explicit;
+    // במצב מחמיר (לחיצה שנייה ואילך) לא לוחצים על כפתור לא מזוהה, כדי לא ללחוץ בטעות על "הפחת"
+    if (strict) return null;
     return elements[elements.length - 1];
+  }
+
+  // קריאת הסל מהאתר וסיכום הכמות שנרשמה בפועל לכל מוצר (בכל השורות שלו)
+  async function fetchServerCart(oid) {
+    try {
+      const oRes = await siteApiRequest(`${API_HOST}/api/orders/${oid}`);
+      const o = oRes && oRes.order;
+      if (!o || !Array.isArray(o.items)) return null;
+      const lines = new Map();
+      const qtyByPid = new Map();
+      o.items.forEach(lineIt => {
+        if (!lineIt || lineIt.del) return;
+        const l = lineFrom(lineIt);
+        if (!l) return;
+        lines.set(l.sid, l);
+        const pid = Number(l.pid);
+        qtyByPid.set(pid, (qtyByPid.get(pid) || 0) + (Number(l.qty) || 0));
+      });
+      return { qtyByPid, lines, total: parseFloat(o.total_list ?? o.total ?? 0) || 0 };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /*
+   * בדיקת כמויות: קריאה אחת של הסל מהאתר אחרי כל ההוספות, כדי לדעת אם מוצר נכנס בכמות קטנה מהרגילה.
+   * (לא מוסיפים כאן כלום: נבדק באתר שקריאת add_item חוזרת לא מגדילה כמות של מוצר שכבר בסל.)
+   */
+  async function verifyCartQuantities(oid, items) {
+    const want = (items || []).filter(x => x && x._itemID && (Number(x._wantQty) || 1) > 1);
+    if (!oid || !want.length) return;
+    await new Promise(r => setTimeout(r, 400)); // זמן קצר לאתר לסיים את ההוספה האחרונה
+    const snap = await fetchServerCart(oid);
+    if (!snap) return;
+    for (const x of want) x.cartQty = snap.qtyByPid.get(Number(x._itemID)) || 0;
+    applyServerCartSnapshot(oid, snap);
+  }
+
+  /*
+   * הוספה דרך הכרטיס של האתר עצמו: כך האתר מכניס כמות. בוחרים מספר בתיבת הכמות של הכרטיס
+   * ולוחצים "להוסיף להזמנה" (נבדק באתר: 2 יחידות נכנסו בלחיצה אחת).
+   */
+  async function addViaSiteCard(key, qty) {
+    const card = findCardForKey(key);
+    if (!card) return false;
+    const input = card.querySelector('input[type="number"], [role="spinbutton"]');
+    const btn = [...card.querySelectorAll('button, [role="button"]')]
+      .find(b => /להוסיף להזמנה|הוסף להזמנה|הוספה להזמנה/.test((b.textContent || '').trim()));
+    if (!input || !btn || input.tagName !== 'INPUT') return false;
+    try {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      if (setter) setter.call(input, String(qty)); else input.value = String(qty);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 80));
+      if (String(input.value) !== String(qty)) return false;
+      btn.click();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyServerCartSnapshot(oid, snap) {
+    if (!snap || !live) return;
+    const curOid = extractOrderIdFromUrl();
+    if (curOid && Number(curOid) !== Number(oid)) return;
+    live.lines = snap.lines;
+    if (snap.total > 0) {
+      live.serverTotal = snap.total;
+      live.currentTotal = snap.total;
+    }
+  }
+
+  // הודעה ברורה על מוצרים שנכנסו לסל בכמות קטנה מהכמות הרגילה
+  function reportQtyShortfalls(items) {
+    const short = (items || []).filter(x => x && x.cartQty != null && x.cartQty < (Number(x.avgQty) || 1));
+    if (!short.length) return false;
+    const lines = short.slice(0, 8).map(x => `• ${x.name}: בסל ${x.cartQty} מתוך ${Number(x.avgQty) || 1}`);
+    if (short.length > 8) lines.push(`ועוד ${short.length - 8} מוצרים`);
+    showAppAlert(`בחלק מהמוצרים נכנסה לסל כמות קטנה מהכמות הרגילה שלך:\n${lines.join('\n')}\nכדאי להשלים אותם בסל.`, 'בדיקת כמויות');
+    return true;
   }
 
   function findCardForKey(key) {
@@ -2777,7 +2861,8 @@ function showToast(msg, type = 'success') {
   }
 
   /* פונקציה מרכזית ואמינה להוספת פריט לסל */
-  async function addItemToCart(it, amount = 1) {
+  // opts.batch: הוספה של כמה מוצרים ברצף. אז לא קוראים את הסל אחרי כל מוצר, והקורא מריץ verifyCartQuantities פעם אחת בסוף
+  async function addItemToCart(it, amount = 1, opts = {}) {
     const oid = extractOrderIdFromUrl() || (location.pathname.includes('/order/') && live && live.orderId);
     if (!oid) return false;
 
@@ -2805,10 +2890,17 @@ function showToast(msg, type = 'success') {
     }
 
     let success = false;
+    let payload = null;
+    it.cartQty = null; // הכמות שהאתר רשם בפועל (נבדק רק כשמבקשים יותר מיחידה אחת)
 
-    // 1. קריאה ישירה ואמינה ל-API של משנת יוסף עם כל המזהים הנדרשים
-    try {
-      const payload = {
+    // 0. יותר מיחידה אחת: דרך הכרטיס של האתר, שמכניס את הכמות בפעולה אחת
+    if (qty > 1 && await addViaSiteCard(it.key || ('p' + itemID), qty)) {
+      success = true;
+    }
+
+    // 1. קריאה ישירה ל-API של משנת יוסף (מכניסה יחידה אחת; משמשת כשאין כרטיס בדף או ליחידה בודדת)
+    if (!success) try {
+      payload = {
         ...(match?.raw || {}),
         itemID: itemID,
         item_salesID: salesId || itemID,
@@ -2848,8 +2940,8 @@ function showToast(msg, type = 'success') {
           live.currentTotal = newTotal;
         }
 
-        // רענון סל מלא מהאתר ברקע
-        try {
+        // רענון סל מלא מהאתר ברקע (בהוספה מרובה מדלגים: יש קריאה אחת בסוף)
+        if (!opts.batch) try {
           siteApiRequest(`${API_HOST}/api/orders/${oid}`).then(oRes => {
             if (oRes && oRes.order) {
               const o = oRes.order;
@@ -2878,18 +2970,36 @@ function showToast(msg, type = 'success') {
       }
     }
 
+    // 1ב. אימות מול האתר: האם הכמות שביקשנו באמת נכנסה לסל?
+    if (success) {
+      it._itemID = itemID;
+      it._wantQty = qty;
+      if (qty > 1 && !opts.batch) await verifyCartQuantities(oid, [it]);
+    }
+
     // 2. גיבוי: לחיצה ויזואלית על כרטיס המוצר בדף רק אם קריאת ה-API נכשלה (לפי הכמות המבוקשת)
     if (!success) {
-      const card = findCardForKey(it.key || ('p' + itemID));
-      if (card) {
-        const btn = findCardAddButton(card);
-        if (btn) {
-          for (let q = 0; q < qty; q++) {
-            try {
-              triggerSimulatedClick(btn);
-              success = true;
-              if (q + 1 < qty) await new Promise(r => setTimeout(r, 120));
-            } catch (e) { break; }
+      const cardKey = it.key || ('p' + itemID);
+      let clicks = 0;
+      for (let q = 0; q < qty; q++) {
+        // מחפשים מחדש את הכרטיס והכפתור לפני כל לחיצה: אחרי הלחיצה הראשונה האתר עשוי להחליף את כפתור ההוספה בבורר כמות
+        const card = findCardForKey(cardKey);
+        const btn = card ? findCardAddButton(card, q > 0) : null;
+        if (!btn) break;
+        try {
+          triggerSimulatedClick(btn);
+          clicks++;
+        } catch (e) { break; }
+        if (q + 1 < qty) await new Promise(r => setTimeout(r, 400));
+      }
+      if (clicks > 0) {
+        success = true;
+        if (qty > 1 && oid && !opts.batch) {
+          await new Promise(r => setTimeout(r, 700));
+          const snap = await fetchServerCart(oid);
+          if (snap) {
+            it.cartQty = snap.qtyByPid.get(Number(itemID)) || 0;
+            applyServerCartSnapshot(oid, snap);
           }
         }
       }
@@ -2974,8 +3084,13 @@ function showToast(msg, type = 'success') {
 
     const totalUnits = candidates.reduce((sum, cItem) => sum + (Number(cItem.avgQty) || 1), 0);
     const multiCount = candidates.filter(cItem => (Number(cItem.avgQty) || 1) > 1).length;
+    const multiList = candidates
+      .filter(cItem => (Number(cItem.avgQty) || 1) > 1)
+      .slice(0, 6)
+      .map(cItem => `• ${cItem.name} × ${Number(cItem.avgQty)}`);
+    if (multiCount > 6) multiList.push(`ועוד ${multiCount - 6} מוצרים בכמות גדולה מ-1`);
     const confirmMsg = multiCount > 0
-      ? `נמצאו ${candidates.length} מוצרים קבועים שחסרים בסל (סה"כ ${totalUnits} יחידות, לפי הכמות הרגילה שלך).\nלהוסיף את כולם כעת לסל הקניות?`
+      ? `נמצאו ${candidates.length} מוצרים קבועים שחסרים בסל (סה"כ ${totalUnits} יחידות, לפי הכמות הרגילה שלך):\n${multiList.join('\n')}\nלהוסיף את כולם כעת לסל הקניות?`
       : `נמצאו ${candidates.length} מוצרים קבועים שעדיין אינם בסל.\nלהוסיף את כולם כעת לסל הקניות?`;
 
     if (!await showAppConfirm(confirmMsg, 'הוספה מהירה לסל')) {
@@ -2993,7 +3108,7 @@ function showToast(msg, type = 'success') {
     let added = 0;
     for (const item of candidates) {
       try {
-        const ok = await addItemToCart(item, item.avgQty || 1);
+        const ok = await addItemToCart(item, item.avgQty || 1, { batch: true });
         if (ok) added++;
         if (btnAll) {
           btnAll.innerHTML = `<span style="display:inline-block;animation:myfam-spin 1s linear infinite;margin-left:6px;">⏳</span> <span>מוסיף ${added} מתוך ${candidates.length}...</span>`;
@@ -3002,6 +3117,15 @@ function showToast(msg, type = 'success') {
       } catch (err) {
         console.warn('[myfam add fixed]', err);
       }
+    }
+    if (candidates.some(cItem => (Number(cItem.avgQty) || 1) > 1)) {
+      if (btnAll) {
+        btnAll.innerHTML = `<span style="display:inline-block;animation:myfam-spin 1s linear infinite;margin-left:6px;">⏳</span> <span>בודק כמויות בסל...</span>`;
+      }
+      await verifyCartQuantities(oid, candidates);
+      updateBudgetUI();
+      updateForgottenUI();
+      updateSavingsUI();
     }
     setStatus(`נוספו ${added} פריטים לסל ✓`);
 
@@ -3018,7 +3142,9 @@ function showToast(msg, type = 'success') {
         btnAll.innerHTML = origHtml || `${ICONS.cartPlus} <span>הוסף את כל הקבועים לסל</span>`;
       }, 3500);
     }
-    showToast(`נוספו ${added} מוצרים קבועים לסל בהצלחה! 🛒`, 'success');
+    if (!reportQtyShortfalls(candidates)) {
+      showToast(`נוספו ${added} מוצרים קבועים לסל בהצלחה! 🛒`, 'success');
+    }
   }
 
   /* ---------- מד תקציב דינמי ומעודד (Budget Tracker) ---------- */
@@ -3483,7 +3609,9 @@ function showToast(msg, type = 'success') {
         btnEl.className = 'myfam-btn-added';
         btnEl.innerHTML = '✓ נוסף';
         if (rowEl) rowEl.classList.add('item-added');
-        showToast(`"${it.name}" נוסף לסל בהצלחה! 🛒`, 'success');
+        if (!reportQtyShortfalls([it])) {
+          showToast(`"${it.name}" נוסף לסל בהצלחה! 🛒`, 'success');
+        }
         setTimeout(() => {
           if (getForgottenFixedItems().length === 0) {
             setTimeout(() => m.remove(), 700);
@@ -3512,7 +3640,7 @@ function showToast(msg, type = 'success') {
           const btnEl = rowEl?.querySelector('.myfam-btn-add-single');
           if (btnEl && !btnEl.classList.contains('myfam-btn-added')) {
             btnEl.innerHTML = ICONS.spinner;
-            const success = await addItemToCart(it, it.avgQty || 1);
+            const success = await addItemToCart(it, it.avgQty || 1, { batch: true });
 
             if (success) {
               addedCount++;
@@ -3527,7 +3655,13 @@ function showToast(msg, type = 'success') {
           }
         }
 
-        showToast(`נוספו ${addedCount} מוצרים קבועים לסל בהצלחה! 🎉`, 'success');
+        if (missing.some(x => (Number(x.avgQty) || 1) > 1)) {
+          btnAddAll.innerHTML = `${ICONS.spinner} <span>בודק כמויות בסל…</span>`;
+          await verifyCartQuantities(oid, missing);
+        }
+        if (!reportQtyShortfalls(missing)) {
+          showToast(`נוספו ${addedCount} מוצרים קבועים לסל בהצלחה! 🎉`, 'success');
+        }
         if (curSaleId) {
           localStorage.setItem(LS + 'dismiss_forgotten_' + curSaleId, 'true');
         }
@@ -9698,6 +9832,8 @@ function showToast(msg, type = 'success') {
     return base ? base.replace(/\/+$/, '') : '';
   }
 
+  const DEV_CONTACT_EMAIL = 'mytovmail@gmail.com';
+
   function getCommentsClientId() {
     let cid = localStorage.getItem(LS + 'client_id');
     if (!cid || cid.length < 12) {
@@ -10161,6 +10297,22 @@ function showToast(msg, type = 'success') {
       inFlight = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'שולח… נא להמתין';
+      // כשהשליחה לשרת נכשלת מציעים לשלוח את אותה הודעה במייל, כדי שהפנייה תגיע בכל מקרה
+      const showMailFallback = reason => {
+        errEl.textContent = '';
+        const main = document.createElement('div');
+        main.textContent = reason;
+        const alt = document.createElement('div');
+        alt.style.cssText = 'margin-top:6px;color:#334155;';
+        const bodyText = `${message}\n\n${senderName ? 'שם: ' + senderName + '\n' : ''}${replyTo ? 'מייל לחזרה: ' + replyTo + '\n' : ''}גרסה: ${APP_VERSION}`;
+        const a = document.createElement('a');
+        a.href = `mailto:${DEV_CONTACT_EMAIL}?subject=${encodeURIComponent('מוסיף למשנת – ' + category)}&body=${encodeURIComponent(bodyText)}`;
+        a.textContent = 'לשליחה במייל';
+        a.style.cssText = 'color:#2e9e5b;font-weight:700;';
+        alt.append('אפשר לשלוח את אותה הודעה במייל: ', a, ` (${DEV_CONTACT_EMAIL})`);
+        errEl.append(main, alt);
+        errEl.style.display = 'block';
+      };
       try {
         const contactPayload = { category, senderName, replyTo, message, appVersion: APP_VERSION };
         const clientId = getCommentsClientId();
@@ -10195,10 +10347,12 @@ function showToast(msg, type = 'success') {
         }
 
         if (!ok) {
-          errEl.textContent = status === 429
-            ? 'הפנייה הקודמת כבר התקבלה! ניתן לשלוח פנייה נוספת בעוד שעה.'
-            : (data.error || 'שגיאה בשליחת הפנייה. נסה שוב בעוד רגע.');
-          errEl.style.display = 'block';
+          if (status === 429) {
+            errEl.textContent = 'הפנייה הקודמת כבר התקבלה! ניתן לשלוח פנייה נוספת בעוד שעה.';
+            errEl.style.display = 'block';
+          } else {
+            showMailFallback(`${data.error || 'שגיאה בשליחת הפנייה.'} (קוד ${status})`);
+          }
           inFlight = false;
           submitBtn.disabled = false;
           submitBtn.textContent = 'שלח פנייה למפתח';
@@ -10207,8 +10361,7 @@ function showToast(msg, type = 'success') {
         close();
         showToast('הפנייה נשלחה למפתח בהצלחה! תודה רבה 🙏', 'success');
       } catch (_) {
-        errEl.textContent = 'שגיאת תקשורת. אם לחצת כבר פעם אחת, ייתכן שהפנייה התקבלה — המתן רגע לפני ניסיון נוסף.';
-        errEl.style.display = 'block';
+        showMailFallback('לא הצלחנו להתחבר לשרת הפניות. ייתכן שחיבור האינטרנט או סינון חוסמים אותו.');
         inFlight = false;
         submitBtn.disabled = false;
         submitBtn.textContent = 'שלח פנייה למפתח';
