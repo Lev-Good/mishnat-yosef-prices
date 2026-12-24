@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         מוסיף למשנת - סל קניות משפחתי חכם
 // @namespace    https://digital.levtov.uk/
-// @version      0.7.60
+// @version      0.7.61
 // @description  סל קניות משפחתי חכם למשנת יוסף - מד תקציב שבועי, תזכורת קבועים שנשכחו, מחשבון חיסכון והשוואת מחירים לרשתות השיווק, סימון מוצרים שהוזמנו בעבר, סימון קבועים, היסטוריית קניות מפורטת, הדפסת רשימת איסוף, והוספה מהירה לסל
 // @author       לב טוב דיגיטל (https://digital.levtov.uk/)
 // @copyright    2026, Lev Tov Digital (https://digital.levtov.uk/). All Rights Reserved.
@@ -295,7 +295,7 @@ if (typeof window.__MY_T === 'undefined') {
   const T = window.__MY_T;
 
   const APP_NAME = 'מוסיף למשנת';
-  const APP_VERSION = '0.7.60';
+  const APP_VERSION = '0.7.61';
   const ICONS = {
     info: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
     basket: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -339,6 +339,19 @@ if (typeof window.__MY_T === 'undefined') {
   let state = jget('state', { history: [], fixed: {}, budget: { target: 0, enabled: false, updatedAt: 0 } });
   if (!state.budget) {
     state.budget = { target: 0, enabled: false, updatedAt: 0 };
+  }
+  // סימון מוצרים כהוצאת שבת (לשונית "הוצאות שבת" בהיסטוריה)
+  if (!state.shabbat || typeof state.shabbat !== 'object') {
+    state.shabbat = {};
+  }
+  function isShabbatItem(key) {
+    const s = state.shabbat && state.shabbat[key];
+    return !!(s && s.v);
+  }
+  function toggleShabbatItem(key) {
+    if (!state.shabbat || typeof state.shabbat !== 'object') state.shabbat = {};
+    state.shabbat[key] = { v: !isShabbatItem(key), t: Date.now() };
+    save();
   }
   let itemPrices = jget('item_prices', {});
   function saveItemPrices() {
@@ -735,13 +748,22 @@ if (typeof window.__MY_T === 'undefined') {
   function syncLoadGoogle() {
     try {
       if (typeof chrome !== 'undefined' && chrome?.storage?.sync) {
-        chrome.storage.sync.get(['myfam_fixed', 'myfam_prefs', 'myfam_auto_import_history', 'myfam_budget'], res => {
+        chrome.storage.sync.get(['myfam_fixed', 'myfam_prefs', 'myfam_auto_import_history', 'myfam_budget', 'myfam_shabbat'], res => {
           if (chrome.runtime.lastError) return;
           let changed = false;
           if (res.myfam_fixed && typeof res.myfam_fixed === 'object') {
             for (const [k, v] of Object.entries(res.myfam_fixed)) {
               if (!state.fixed[k] || (v && v.t && (!state.fixed[k].t || v.t > state.fixed[k].t))) {
                 state.fixed[k] = v;
+                changed = true;
+              }
+            }
+          }
+          if (res.myfam_shabbat && typeof res.myfam_shabbat === 'object') {
+            if (!state.shabbat || typeof state.shabbat !== 'object') state.shabbat = {};
+            for (const [k, v] of Object.entries(res.myfam_shabbat)) {
+              if (!state.shabbat[k] || (v && v.t && (!state.shabbat[k].t || v.t > state.shabbat[k].t))) {
+                state.shabbat[k] = v;
                 changed = true;
               }
             }
@@ -812,7 +834,7 @@ if (typeof window.__MY_T === 'undefined') {
 
   const save = () => {
     jset('state', state);
-    syncSaveGoogle({ myfam_fixed: state.fixed, myfam_budget: state.budget });
+    syncSaveGoogle({ myfam_fixed: state.fixed, myfam_budget: state.budget, myfam_shabbat: state.shabbat || {} });
     try {
       if (typeof chrome !== 'undefined' && chrome?.storage?.local) {
         chrome.storage.local.set({
@@ -7274,6 +7296,14 @@ function showToast(msg, type = 'success') {
     let totalItemsPurchased = 0;
     let totalSpendAll = 0;
     let ordersWithPriceCount = 0;
+    // חישוב הוצאות שבת לפי הזמנה (לפי המוצרים שסומנו 🕯️)
+    const shabbatSpendOfOrder = o => (o.items || []).reduce((s, it) => {
+      if (!it || !it.name) return s;
+      const key = it.key || norm(it.name);
+      if (!isShabbatItem(key)) return s;
+      return s + resolveHistItemPrice(it) * (Number(it.qty) || 1);
+    }, 0);
+    const shabbatItemsOfOrder = o => (o.items || []).filter(it => it && it.name && isShabbatItem(it.key || norm(it.name)));
 
     validOrders.forEach(o => {
       const orderDate = o.date ? new Date(o.date) : null;
@@ -7322,10 +7352,12 @@ function showToast(msg, type = 'success') {
     const fixedProductsCount = allProducts.filter(p => p.isFixed).length;
     const topProduct = [...allProducts].sort((a, b) => b.orderCount - a.orderCount)[0] || null;
 
-    let currentTab = 'products'; // 'products' | 'orders'
+    let currentTab = 'products'; // 'products' | 'orders' | 'shabbat'
     let searchQuery = '';
     let filterFixedOnly = false;
     let sortBy = 'orders'; // 'orders' | 'qty' | 'name'
+    let showAllShabbatOrders = false;
+    const SHABBAT_ORDERS_PREVIEW = 8;
     const histFsState = { value: false };
 
     const m = document.createElement('div');
@@ -7391,6 +7423,7 @@ function showToast(msg, type = 'success') {
                         <div class="myfam-hist-pname">
                           <b>${esc(p.name)}</b>
                           ${p.isFixed ? '<span class="myfam-hist-badge-fixed">קבוע</span>' : ''}
+                          ${isShabbatItem(p.key) ? '<span class="myfam-hist-badge-shabbat">שבת</span>' : ''}
                         </div>
                       </td>
                       <td style="text-align:center;">
@@ -7468,6 +7501,134 @@ function showToast(msg, type = 'success') {
         }).join('');
       }
 
+      // תוכן לשונית הוצאות שבת
+      const shabbatProductsCount = allProducts.filter(p => isShabbatItem(p.key)).length;
+      let shabbatHtml = '';
+      {
+        const pricedOrders = validOrders.filter(o => o.items.some(it => resolveHistItemPrice(it) > 0));
+        const orderRows = [...validOrders].reverse().map(o => {
+          const total = o.items.reduce((s, it) => s + resolveHistItemPrice(it) * (Number(it.qty) || 1), 0);
+          return { o, total, shab: shabbatSpendOfOrder(o), shabItems: shabbatItemsOfOrder(o) };
+        });
+        const shabTotalPriced = pricedOrders.reduce((s, o) => s + shabbatSpendOfOrder(o), 0);
+        const avgShabbat = pricedOrders.length ? shabTotalPriced / pricedOrders.length : 0;
+        const lastPriced = orderRows.find(r => r.total > 0) || null;
+        const sharePct = totalSpendAll > 0 ? Math.round((shabTotalPriced / totalSpendAll) * 100) : 0;
+
+        const shabProducts = filteredProducts
+          .map(p => ({ p, on: isShabbatItem(p.key) }))
+          .sort((a, b) => (b.on - a.on) || (b.p.orderCount - a.p.orderCount));
+
+        const statsHtml = `
+          <div class="myfam-hist-stats" style="margin-bottom:10px;">
+            <div class="myfam-hist-stat-card">
+              <span class="myfam-hist-stat-num" style="color:#7c3aed;font-variant-numeric:tabular-nums;">${avgShabbat > 0 ? fmtShekel(avgShabbat, 0) : '—'}</span>
+              <span class="myfam-hist-stat-lbl">ממוצע הוצאת שבת להזמנה (הוצאה חוזרת)</span>
+            </div>
+            <div class="myfam-hist-stat-card">
+              <span class="myfam-hist-stat-num" style="color:#2563eb;font-variant-numeric:tabular-nums;">${lastPriced && lastPriced.shab > 0 ? fmtShekel(lastPriced.shab, 0) : '—'}</span>
+              <span class="myfam-hist-stat-lbl">הוצאת שבת בהזמנה האחרונה</span>
+            </div>
+            <div class="myfam-hist-stat-card">
+              <span class="myfam-hist-stat-num" style="color:#d97706;">${sharePct > 0 ? sharePct + '%' : '—'}</span>
+              <span class="myfam-hist-stat-lbl">חלק השבת מכלל ההוצאה</span>
+            </div>
+            <div class="myfam-hist-stat-card">
+              <span class="myfam-hist-stat-num" style="color:#2e9e5b;">${shabbatProductsCount}</span>
+              <span class="myfam-hist-stat-lbl">מוצרים שסומנו לשבת 🕯️</span>
+            </div>
+          </div>
+        `;
+
+        const visibleOrderRows = showAllShabbatOrders ? orderRows : orderRows.slice(0, SHABBAT_ORDERS_PREVIEW);
+        const hiddenOrdersCount = orderRows.length - visibleOrderRows.length;
+        const ordersTableHtml = !shabbatProductsCount || !orderRows.length ? '' : `
+          <div class="myfam-sec-heading" style="margin:6px 0;">הוצאת שבת בכל הזמנה</div>
+          <div class="myfam-hist-table-wrap" style="margin-bottom:14px;">
+            <table class="myfam-hist-table">
+              <thead>
+                <tr>
+                  <th>מכירה</th>
+                  <th style="text-align:center;width:95px;">מוצרי שבת</th>
+                  <th style="text-align:center;width:110px;">הוצאת שבת</th>
+                  <th style="text-align:center;width:110px;">מתוך סה"כ הזמנה</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${visibleOrderRows.map(r => {
+                  const dt = r.o.date ? new Date(r.o.date) : null;
+                  const dStr = dt && !isNaN(dt.getTime()) ? dt.toLocaleDateString('he-IL') : '';
+                  const names = r.shabItems.map(it => it.name).join(', ');
+                  return `
+                    <tr>
+                      <td><b>${esc(r.o.week || 'מכירה')}</b>${dStr ? ` <span style="color:#64748b;font-size:12px;">(${dStr})</span>` : ''}</td>
+                      <td style="text-align:center;"${names ? ` title="${esc(names)}"` : ''}>${r.shabItems.length || '—'}</td>
+                      <td style="text-align:center;font-weight:700;color:#7c3aed;font-variant-numeric:tabular-nums;">${r.shab > 0 ? fmtShekel(r.shab) : '—'}</td>
+                      <td style="text-align:center;color:#64748b;font-variant-numeric:tabular-nums;">${r.total > 0 ? fmtShekel(r.total) : '—'}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+            ${hiddenOrdersCount > 0 ? `<button id="myfam-shab-more" class="myfam-hist-pill-btn" style="margin:8px auto 0;display:flex;">הצג את כל ${orderRows.length} ההזמנות</button>` : ''}
+            ${showAllShabbatOrders && orderRows.length > SHABBAT_ORDERS_PREVIEW ? `<button id="myfam-shab-less" class="myfam-hist-pill-btn" style="margin:8px auto 0;display:flex;">הצג רק את ${SHABBAT_ORDERS_PREVIEW} האחרונות</button>` : ''}
+          </div>
+        `;
+
+        const pickHtml = !allProducts.length
+          ? `<div class="myfam-hist-empty">עדיין אין היסטוריית הזמנות בתוסף. לחצו "סנכרן מהאתר" למעלה, ואז תוכלו לסמן את מוצרי השבת.</div>`
+          : !shabProducts.length
+          ? `<div class="myfam-hist-empty">לא נמצאו מוצרים התואמים לחיפוש/סינון.</div>`
+          : `
+            <div class="myfam-sec-heading" style="margin:6px 0;">אילו מוצרים קונים לשבת? (לחצו 🕯️ לסימון)</div>
+            <div class="myfam-hist-table-wrap">
+              <table class="myfam-hist-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;text-align:center;">שבת</th>
+                    <th>שם המוצר</th>
+                    <th style="text-align:center;width:95px;">מספר הזמנות</th>
+                    <th style="text-align:center;width:120px;" title="סך ההוצאה על המוצר מחולק במספר ההזמנות שיש להן מחיר">ממוצע לכל הזמנה</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${shabProducts.map(({ p, on }) => {
+                    const perOrder = ordersWithPriceCount > 0 && p.totalSpend > 0 ? p.totalSpend / ordersWithPriceCount : 0;
+                    return `
+                      <tr class="${on ? 'myfam-row-shabbat' : ''}">
+                        <td style="text-align:center;">
+                          <button class="myfam-hist-shabbtn ${on ? 'on' : ''}" data-key="${esc(p.key)}" title="${on ? 'הסר מהוצאות שבת' : 'סמן כהוצאת שבת'}">🕯️</button>
+                        </td>
+                        <td>
+                          <div class="myfam-hist-pname">
+                            <b>${esc(p.name)}</b>
+                            ${on ? '<span class="myfam-hist-badge-shabbat">שבת</span>' : ''}
+                          </div>
+                        </td>
+                        <td style="text-align:center;">
+                          <span class="myfam-hist-pill ${p.orderCount >= 3 ? 'pill-gold' : 'pill-green'}">${p.orderCount} הזמנות</span>
+                        </td>
+                        <td style="text-align:center;font-weight:700;color:#065f46;font-variant-numeric:tabular-nums;">${perOrder > 0 ? fmtShekel(perOrder) : '—'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+        shabbatHtml = `
+          <div class="myfam-shabbat-intro">
+            סמנו 🕯️ את המוצרים שאתם קונים לשבת, והתוסף יחשב כמה עולה לכם השבת בכל הזמנה ובממוצע, כדי לדעת מה לתכנן כהוצאה חוזרת.
+            ${!shabbatProductsCount && allProducts.length ? '<br><b>עוד לא סימנתם מוצרים לשבת.</b> התחילו מהרשימה שלמטה.' : ''}
+            ${shabbatProductsCount && !pricedOrders.length ? '<br><b>אין מחירים שמורים להזמנות שלכם,</b> ולכן אין עדיין סכומים. לחצו "סנכרן מהאתר" כדי למשוך אותם.' : ''}
+          </div>
+          ${allProducts.length ? statsHtml : ''}
+          ${ordersTableHtml}
+          ${pickHtml}
+        `;
+      }
+
       m.innerHTML = `
         <div class="myfam-box myfam-hist-box">
           <button class="myfam-x" title="סגור">${ICONS.close}</button>
@@ -7533,13 +7694,16 @@ function showToast(msg, type = 'success') {
               <button id="myfam-tab-orders" class="myfam-hist-tab ${currentTab === 'orders' ? 'active' : ''}">
                 ${ICONS.cart} <span>לפי הזמנות ומכירות (${validOrders.length})</span>
               </button>
+              <button id="myfam-tab-shabbat" class="myfam-hist-tab ${currentTab === 'shabbat' ? 'active' : ''}">
+                <span>🕯️</span> <span>הוצאות שבת (${shabbatProductsCount})</span>
+              </button>
             </div>
 
             <!-- שורת חיפוש ופילטרים -->
             <div class="myfam-hist-filter-row">
               <div class="myfam-hist-search">
                 ${ICONS.search}
-                <input type="text" id="myfam-hist-search-input" placeholder="${currentTab === 'products' ? 'חפש מוצר…' : 'חפש מוצר או שם מכירה…'}" value="${esc(searchQuery)}">
+                <input type="text" id="myfam-hist-search-input" placeholder="${currentTab === 'orders' ? 'חפש מוצר או שם מכירה…' : 'חפש מוצר…'}" value="${esc(searchQuery)}">
                 ${searchQuery ? `<button id="myfam-hist-search-clear">✕</button>` : ''}
               </div>
 
@@ -7565,7 +7729,7 @@ function showToast(msg, type = 'success') {
 
           <!-- אזור התוכן הגליל -->
           <div class="myfam-hist-body">
-            ${currentTab === 'products' ? productsHtml : ordersHtml}
+            ${currentTab === 'products' ? productsHtml : currentTab === 'shabbat' ? shabbatHtml : ordersHtml}
           </div>
 
           <!-- קרדיטים תחתונים -->
@@ -7594,6 +7758,29 @@ function showToast(msg, type = 'success') {
       const tabOrd = $('#myfam-tab-orders', m);
       if (tabProd) tabProd.onclick = () => { currentTab = 'products'; renderModalContent(); };
       if (tabOrd) tabOrd.onclick = () => { currentTab = 'orders'; renderModalContent(); };
+      const tabShab = $('#myfam-tab-shabbat', m);
+      if (tabShab) tabShab.onclick = () => { currentTab = 'shabbat'; renderModalContent(); };
+      const shabMore = $('#myfam-shab-more', m);
+      if (shabMore) shabMore.onclick = () => { showAllShabbatOrders = true; renderModalContent(); };
+      const shabLess = $('#myfam-shab-less', m);
+      if (shabLess) shabLess.onclick = () => { showAllShabbatOrders = false; renderModalContent(); };
+
+      // סימון/ביטול מוצר כהוצאת שבת
+      m.querySelectorAll('.myfam-hist-shabbtn').forEach(btn => {
+        btn.onclick = ev => {
+          ev.stopPropagation();
+          const key = btn.dataset.key;
+          if (!key) return;
+          const histBody = $('.myfam-hist-body', m);
+          const savedScroll = histBody ? histBody.scrollTop : 0;
+          toggleShabbatItem(key);
+          const nowOn = isShabbatItem(key);
+          renderModalContent();
+          const newBody = $('.myfam-hist-body', m);
+          if (newBody) newBody.scrollTop = savedScroll;
+          showToast(nowOn ? 'המוצר סומן כהוצאת שבת 🕯️' : 'המוצר הוסר מהוצאות השבת', nowOn ? 'success' : 'info');
+        };
+      });
 
       // חיפוש
       const searchInput = $('#myfam-hist-search-input', m);
@@ -8316,6 +8503,14 @@ function showToast(msg, type = 'success') {
 
         <div class="myfam-whatsnew-list">
           <div class="myfam-whatsnew-item">
+            <div class="myfam-whatsnew-item-icon" style="background:#f5f3ff;color:#7c3aed;">🕯️</div>
+            <div class="myfam-whatsnew-item-content">
+              <h4>לשונית חדשה: הוצאות שבת</h4>
+              <p>בחלון <b>"היסטוריית קניות"</b> יש עכשיו לשונית <b>"הוצאות שבת"</b>. מסמנים 🕯️ את המוצרים שקונים לשבת, ורואים כמה עולה השבת בממוצע בכל הזמנה, כמה עלתה בהזמנה האחרונה ואיזה חלק היא מכלל ההוצאה. כך קל לדעת מה לתכנן כהוצאה חוזרת.</p>
+            </div>
+          </div>
+
+          <div class="myfam-whatsnew-item">
             <div class="myfam-whatsnew-item-icon" style="background:#ecfdf5;color:#059669;">🎨</div>
             <div class="myfam-whatsnew-item-content">
               <h4>אפשרות לביטול מלא של הדגשת מוצרים קבועים והוזמנו בעבר</h4>
@@ -8853,7 +9048,13 @@ function showToast(msg, type = 'success') {
       .myfam-hist-stat-top{grid-column:span 2}
 
       .myfam-hist-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0}
-      .myfam-hist-tabs{display:flex;gap:6px}
+      .myfam-hist-tabs{display:flex;gap:6px;flex-wrap:wrap}
+      .myfam-hist-shabbtn{background:none;border:1px solid transparent;border-radius:8px;cursor:pointer;padding:3px 5px;font-size:15px;line-height:1;filter:grayscale(1);opacity:.45;transition:all .15s}
+      .myfam-hist-shabbtn:hover{opacity:.8}
+      .myfam-hist-shabbtn.on{filter:none;opacity:1;background:#f5f3ff;border-color:#ddd6fe}
+      .myfam-hist-badge-shabbat{background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe;font-size:10px;font-weight:bold;padding:1px 6px;border-radius:8px}
+      .myfam-row-shabbat td{background:#faf8ff}
+      .myfam-shabbat-intro{background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-bottom:10px}
       .myfam-hist-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;color:#475569;cursor:pointer;transition:all .15s}
       .myfam-hist-tab.active{background:#2e9e5b;color:#fff;border-color:#2e9e5b}
       .myfam-hist-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
