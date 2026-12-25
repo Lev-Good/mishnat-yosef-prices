@@ -6616,6 +6616,7 @@ function showToast(msg, type = 'success') {
 
     const removedIdx = new Set();
     const itemNotes = new Map();
+    const excludedCats = new Set();
 
     const resolveItemMeta = l => {
       const pidKey = l.pid != null ? ('p' + l.pid) : null;
@@ -6633,6 +6634,30 @@ function showToast(msg, type = 'success') {
         : (savedCat && typeof savedCat.siteOrder === 'number' ? savedCat.siteOrder : 999999);
       return { cat: cat || 'כללי', catOrder, siteOrder };
     };
+
+    // מחלקה לכל שורה (מחושב פעם אחת), ורשימת המחלקות לפי סדר האתר — לבחירת מה לייצא
+    const metaByIdx = new Map(lines.map(l => [l._pidx, resolveItemMeta(l)]));
+    const exportCats = (() => {
+      const m = new Map();
+      lines.forEach(l => {
+        const meta = metaByIdx.get(l._pidx);
+        if (!m.has(meta.cat)) m.set(meta.cat, { cat: meta.cat, catOrder: meta.catOrder, minSiteOrder: meta.siteOrder, count: 0 });
+        const g = m.get(meta.cat);
+        if (meta.catOrder < g.catOrder) g.catOrder = meta.catOrder;
+        if (meta.siteOrder < g.minSiteOrder) g.minSiteOrder = meta.siteOrder;
+        g.count++;
+      });
+      return [...m.values()].sort((a, b) => {
+        if (a.cat === 'כללי' && b.cat !== 'כללי') return 1;
+        if (b.cat === 'כללי' && a.cat !== 'כללי') return -1;
+        if (a.catOrder !== b.catOrder) return a.catOrder - b.catOrder;
+        if (a.minSiteOrder !== b.minSiteOrder) return a.minSiteOrder - b.minSiteOrder;
+        return a.cat.localeCompare(b.cat, 'he');
+      });
+    })();
+    const catFilterHtml = exportCats.map((c, i) => `
+      <label class="cat-opt"><input type="checkbox" class="cat-opt-chk" data-ci="${i}" checked><span>${esc(c.cat)}</span> <span class="cat-opt-cnt">(${c.count})</span></label>
+    `).join('');
 
     const renderRow = (l, idx) => {
       const qtyNum = parseFloat(l.qty) || 1;
@@ -6661,15 +6686,18 @@ function showToast(msg, type = 'success') {
       `;
     };
 
-    const getActiveLines = () => lines.filter(l => !removedIdx.has(l._pidx));
+    const getActiveLines = () => lines.filter(l => !removedIdx.has(l._pidx) && !excludedCats.has(metaByIdx.get(l._pidx).cat));
+    const EMPTY_ROW = `<tr><td colspan="4" class="empty-export-cell">לא נבחרו מוצרים. אפשר לסמן מחלקות בכפתור "מחלקות לייצוא" או לשחזר מוצרים שהוסרו.</td></tr>`;
 
     const buildAlphaRows = () => {
       const alphaSorted = [...getActiveLines()].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
+      if (!alphaSorted.length) return EMPTY_ROW;
       return alphaSorted.map((l, i) => renderRow(l, i + 1)).join('');
     };
 
     const buildCategoryRows = () => {
-      const enriched = getActiveLines().map(l => ({ line: l, ...resolveItemMeta(l) }));
+      const enriched = getActiveLines().map(l => ({ line: l, ...metaByIdx.get(l._pidx) }));
+      if (!enriched.length) return EMPTY_ROW;
       const groupMap = new Map();
       enriched.forEach(e => {
         if (!groupMap.has(e.cat)) {
@@ -6822,6 +6850,20 @@ function showToast(msg, type = 'success') {
           .item-note-text { margin-top: 3px; font-size: 12px; color: #475569; background: #f8fafc; border-right: 3px solid #94a3b8; padding: 2px 7px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .restore-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
           .restore-btn:hover { background: #dbeafe; }
+          .pdf-btn { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #1e6b3e; border: 1.5px solid #2e9e5b; border-radius: 8px; padding: 7px 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
+          .pdf-btn:hover { background: #eef7f1; }
+          .cats-btn { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+          .cats-btn:hover { background: #f1f5f9; }
+          .cats-btn.filtered { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+          .cat-panel { max-width: 900px; margin: -6px auto 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; }
+          .cat-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+          .cat-panel-head button { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: #334155; }
+          .cat-opts { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+          .cat-opt { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #334155; cursor: pointer; user-select: none; }
+          .cat-opt input { width: 15px; height: 15px; accent-color: #2e9e5b; cursor: pointer; }
+          .cat-opt-cnt { color: #94a3b8; font-size: 12px; }
+          .pdf-hint { max-width: 900px; margin: -6px auto 14px; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; }
+          .empty-export-cell { text-align: center !important; color: #64748b; padding: 18px !important; font-size: 13px; }
 
           .footer { margin-top: 16px; display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
 
@@ -6861,13 +6903,32 @@ function showToast(msg, type = 'success') {
               </label>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-cats" class="cats-btn">
+                📂 מחלקות לייצוא: <span id="cats-state">הכול</span>
+              </button>
               <button type="button" id="btn-restore-removed" class="restore-btn" style="display:none;">
                 ↩️ שחזר מוסרים (<span id="removed-cnt">0</span>)
+              </button>
+              <button type="button" id="btn-save-pdf" class="pdf-btn">
+                📄 שמירה כ־PDF
               </button>
               <button class="print-now-btn">
                 🖨️ הדפס רשימה
               </button>
             </div>
+          </div>
+          <div id="cat-filter-panel" class="cat-panel no-print" style="display:none;">
+            <div class="cat-panel-head">
+              <span>אילו מחלקות לכלול בהדפסה וב־PDF?</span>
+              <span style="display:flex;gap:6px;">
+                <button type="button" id="btn-cats-all">סמן הכול</button>
+                <button type="button" id="btn-cats-none">נקה הכול</button>
+              </span>
+            </div>
+            <div class="cat-opts">${catFilterHtml}</div>
+          </div>
+          <div id="pdf-hint" class="pdf-hint no-print" style="display:none;">
+            📄 בחלון ההדפסה שנפתח, בשדה <b>"יעד"</b> בוחרים <b>"שמירה כקובץ PDF"</b> (Save as PDF) ולוחצים <b>"שמירה"</b>.
           </div>
           ${isSponsorDismissed() ? '' : `
           <div class="no-print" id="print-ad-wrap" style="height:0;margin:0 auto;padding:0;border:0;opacity:0;overflow:hidden;max-width:900px;background:#f8fafc;border-radius:10px;direction:rtl;pointer-events:none;">
@@ -7023,9 +7084,46 @@ function showToast(msg, type = 'success') {
             removedCntEl.textContent = String(removedIdx.size);
             restoreBtn.style.display = removedIdx.size > 0 ? 'inline-block' : 'none';
           }
+          if (catsBtn && catsStateEl) {
+            const included = exportCats.length - excludedCats.size;
+            catsStateEl.textContent = excludedCats.size ? `${included} מתוך ${exportCats.length}` : 'הכול';
+            catsBtn.classList.toggle('filtered', excludedCats.size > 0);
+          }
           bindThumbFallback();
           bindRowActions();
         };
+
+        // בחירת מחלקות לייצוא (הדפסה / PDF)
+        const catsBtn = doc.getElementById('btn-cats');
+        const catsStateEl = doc.getElementById('cats-state');
+        const catPanel = doc.getElementById('cat-filter-panel');
+        const catChks = [...doc.querySelectorAll('.cat-opt-chk')];
+        const syncCatsFromChecks = () => {
+          excludedCats.clear();
+          catChks.forEach(chk => {
+            const c = exportCats[Number(chk.dataset.ci)];
+            if (c && !chk.checked) excludedCats.add(c.cat);
+          });
+          rerenderTable();
+        };
+        if (catsBtn && catPanel) {
+          catsBtn.onclick = () => { catPanel.style.display = catPanel.style.display === 'none' ? 'block' : 'none'; };
+        }
+        catChks.forEach(chk => { chk.onchange = syncCatsFromChecks; });
+        const catsAllBtn = doc.getElementById('btn-cats-all');
+        const catsNoneBtn = doc.getElementById('btn-cats-none');
+        if (catsAllBtn) catsAllBtn.onclick = () => { catChks.forEach(c => { c.checked = true; }); syncCatsFromChecks(); };
+        if (catsNoneBtn) catsNoneBtn.onclick = () => { catChks.forEach(c => { c.checked = false; }); syncCatsFromChecks(); };
+
+        // שמירה כ־PDF: חלון ההדפסה של הדפדפן עם הסבר קצר על בחירת היעד
+        const btnPdf = doc.getElementById('btn-save-pdf');
+        const pdfHint = doc.getElementById('pdf-hint');
+        if (btnPdf) {
+          btnPdf.onclick = () => {
+            if (pdfHint) pdfHint.style.display = 'block';
+            setTimeout(() => printWin.print(), 80);
+          };
+        }
 
         if (restoreBtn) {
           restoreBtn.onclick = () => {
@@ -8348,6 +8446,14 @@ function showToast(msg, type = 'success') {
         </div>
 
         <div class="myfam-whatsnew-list">
+          <div class="myfam-whatsnew-item">
+            <div class="myfam-whatsnew-item-icon" style="background:#eef7f1;color:#1e6b3e;">📄</div>
+            <div class="myfam-whatsnew-item-content">
+              <h4>ייצוא ההזמנה ל־PDF או להדפסה, עם בחירה מה לכלול</h4>
+              <p>ב<b>"הדפסת רשימה"</b> (וגם בהדפסת הזמנה מההיסטוריה) אפשר עכשיו לבחור <b>אילו מחלקות לכלול</b>, להסיר מוצרים בודדים ב־✕, להוסיף הערה לכל מוצר ב־📝 והערה כללית לכל הרשימה, ולשמור את הכול <b>כקובץ PDF</b> או להדפיס.</p>
+            </div>
+          </div>
+
           <div class="myfam-whatsnew-item">
             <div class="myfam-whatsnew-item-icon" style="background:#f5f3ff;color:#7c3aed;">🕯️</div>
             <div class="myfam-whatsnew-item-content">
