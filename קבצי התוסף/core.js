@@ -6606,8 +6606,10 @@ function showToast(msg, type = 'success') {
     return '';
   }
 
-  function printOrderList(itemsToPrint, weekTitle = 'רשימת קניות לאיסוף') {
+  function printOrderList(itemsToPrint, weekTitle = 'רשימת קניות לאיסוף', opts = {}) {
     harvestPageImages();
+    // מצב "כל מוצרי המכירה": גם מוצרים שלא בסל, עם מחיר, וסימון של מה שכבר בסל
+    const isCatalog = !!(opts && opts.catalog);
     let lines = [...(itemsToPrint || [])].map((l, idx) => ({ ...l, _pidx: idx }));
     if (!lines.length) {
       showAppAlert('אין מוצרים להדפסה.', 'הדפסת רשימה');
@@ -6660,10 +6662,17 @@ function showToast(msg, type = 'success') {
     `).join('');
 
     const renderRow = (l, idx) => {
-      const qtyNum = parseFloat(l.qty) || 1;
+      const qtyNum = isCatalog ? (parseFloat(l.qty) || 0) : (parseFloat(l.qty) || 1);
       const isMulti = qtyNum > 1;
       let imgUrl = findImageForProduct(l);
       const noteText = (itemNotes.get(l._pidx) || '').trim();
+      const priceNum = parseFloat(l.price) || 0;
+      const qtyBadgeHtml = isCatalog
+        ? (qtyNum > 0 ? `<span class="qty-badge qty-incart">בסל: ${qtyNum}</span>` : '')
+        : `<span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>`;
+      const priceHtml = isCatalog && (priceNum > 0 || l.unitText)
+        ? `<span class="prod-price">${priceNum > 0 ? '₪' + esc(priceNum.toFixed(2)) : ''}${l.unitText ? ` <span class="prod-unit">${esc(l.unitText)}</span>` : ''}</span>`
+        : '';
       return `
         <tr data-pidx="${l._pidx}">
           <td class="col-chk"><div class="chk-box"></div></td>
@@ -6671,8 +6680,9 @@ function showToast(msg, type = 'success') {
           <td class="col-main">
             <div class="item-wrap">
               <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap;">
-                <span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>
-                <span class="prod-name ${isMulti ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
+                ${qtyBadgeHtml}
+                <span class="prod-name ${isMulti && !isCatalog ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
+                ${priceHtml}
               </div>
               <span class="row-actions no-print">
                 <button type="button" class="row-act-btn row-note-btn${noteText ? ' has-note' : ''}" data-pidx="${l._pidx}" title="${noteText ? 'ערוך הערה למוצר' : 'הוסף הערה למוצר'}">📝</button>
@@ -6735,6 +6745,12 @@ function showToast(msg, type = 'success') {
 
     const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
     const totalQty = lines.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
+    const inCartCount = arr => arr.filter(l => (parseFloat(l.qty) || 0) > 0).length;
+    const subStatText = arr => isCatalog
+      ? `${inCartCount(arr)} מהם בסל שלך`
+      : `${arr.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0)} יחידות`;
+    const docTitle = isCatalog ? `כל מוצרי המכירה - ${weekTitle}` : `רשימת קניות לאיסוף - ${weekTitle}`;
+    const mainTitle = isCatalog ? 'משנת יוסף · כל מוצרי המכירה' : 'משנת יוסף · רשימת הזמנה לאיסוף';
     const categoryRowsHtml = buildCategoryRows();
     const alphaRowsHtml = buildAlphaRows();
     const rowsHtml = initialSort === 'alpha' ? alphaRowsHtml : categoryRowsHtml;
@@ -6746,7 +6762,7 @@ function showToast(msg, type = 'success') {
         <meta charset="utf-8">
         <base href="${location.origin}/">
         <meta name="referrer" content="no-referrer">
-        <title>רשימת קניות לאיסוף - ${esc(weekTitle)}</title>
+        <title>${esc(docTitle)}</title>
         <style>
           @page { size: A4; margin: 10mm 12mm; }
           * { box-sizing: border-box; }
@@ -6863,6 +6879,10 @@ function showToast(msg, type = 'success') {
           .cat-opt input { width: 15px; height: 15px; accent-color: #2e9e5b; cursor: pointer; }
           .cat-opt-cnt { color: #94a3b8; font-size: 12px; }
           .pdf-hint { max-width: 900px; margin: -6px auto 14px; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; }
+          .qty-incart { background: #dcfce7; color: #14532d; border: 1.5px solid #16a34a; font-size: 12px; font-weight: 800; padding: 1px 7px; }
+          .prod-price { font-size: 12.5px; font-weight: 700; color: #1e6b3e; white-space: nowrap; }
+          .prod-unit { font-weight: 500; color: #64748b; font-size: 11.5px; }
+          body.dense .prod-price { font-size: 11px !important; }
           .empty-export-cell { text-align: center !important; color: #64748b; padding: 18px !important; font-size: 13px; }
 
           .footer { margin-top: 16px; display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
@@ -6943,16 +6963,16 @@ function showToast(msg, type = 'success') {
           <!-- כותרת ראשית -->
           <div class="header">
             <div class="title-area">
-              <h1>משנת יוסף · רשימת הזמנה לאיסוף</h1>
+              <h1>${esc(mainTitle)}</h1>
               <div class="meta"><b>${esc(weekTitle)}</b> | הודפס: ${nowStr}</div>
             </div>
             <div class="stats-badge">
               <div class="main-num">סה"כ ${lines.length} מוצרים</div>
-              <div class="sub-num">${totalQty} יחידות</div>
+              <div class="sub-num">${esc(subStatText(lines))}</div>
             </div>
           </div>
 
-          <div class="cuts-notice">
+          <div class="cuts-notice"${isCatalog ? ' style="display:none;"' : ''}>
             <b>⚠️ שימו לב לקיצוצים:</b> ייתכן שמוצר מסוים יופיע ברשימה זו (ואף יחולק בתחנה עבור מזמינים אחרים) אך יקוצץ מהזמנתכם האישית עקב חוסר במלאי. מומלץ תמיד לוודא מול דפי החלוקה הרשמיים של משנת יוסף.
           </div>
 
@@ -6965,9 +6985,9 @@ function showToast(msg, type = 'success') {
           <table>
             <thead>
               <tr>
-                <th style="width:40px; text-align:center;">נאסף</th>
+                <th style="width:40px; text-align:center;">${isCatalog ? 'סימון' : 'נאסף'}</th>
                 <th class="col-img col-img-th" style="width:48px; text-align:center;">תמונה</th>
-                <th style="text-align:right;">כמות ושם המוצר</th>
+                <th style="text-align:right;">${isCatalog ? 'שם המוצר ומחיר' : 'כמות ושם המוצר'}</th>
                 <th style="width:28px; text-align:center;">#</th>
               </tr>
             </thead>
@@ -6978,7 +6998,7 @@ function showToast(msg, type = 'success') {
 
           <div class="footer">
             <div>הופק באמצעות תוסף "מוסיף למשנת" · פותח ע"י <b>לב טוב דיגיטל</b> (https://digital.levtov.uk/)</div>
-            <div>רשימת סימון ומעקב לתחנת החלוקה</div>
+            <div>${isCatalog ? 'רשימת כל מוצרי המכירה' : 'רשימת סימון ומעקב לתחנת החלוקה'}</div>
           </div>
         </div>
       </body>
@@ -7077,9 +7097,8 @@ function showToast(msg, type = 'success') {
           const mode = (selSort && selSort.value === 'alpha') ? 'alpha' : 'category';
           tbodyEl.innerHTML = mode === 'alpha' ? buildAlphaRows() : buildCategoryRows();
           const active = getActiveLines();
-          const activeQty = active.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
           if (mainNumEl) mainNumEl.textContent = `סה"כ ${active.length} מוצרים`;
-          if (subNumEl) subNumEl.textContent = `${activeQty} יחידות`;
+          if (subNumEl) subNumEl.textContent = subStatText(active);
           if (restoreBtn && removedCntEl) {
             removedCntEl.textContent = String(removedIdx.size);
             restoreBtn.style.display = removedIdx.size > 0 ? 'inline-block' : 'none';
@@ -7186,6 +7205,43 @@ function showToast(msg, type = 'success') {
     } else {
       showAppAlert('חלון ההדפסה נחסם על ידי הדפדפן. יש לאשר פתיחת חלונות קופצים (Popups) עבור אתר משנת יוסף.', 'הדפסת רשימה');
     }
+  }
+
+  /* ---------- ייצוא / הדפסה של כל מוצרי המכירה (גם מה שלא בסל) ---------- */
+  async function printSaleCatalog() {
+    const oid = (live && live.orderId) || extractOrderIdFromUrl();
+    if (oid && (!sale.loadedAll || !sale.items || sale.items.size < 5)) {
+      try { await ensureSaleItemsLoaded(oid); } catch (_) {}
+    }
+    const seen = new Set();
+    const items = [];
+    for (const it of (sale && sale.items ? sale.items.values() : [])) {
+      if (!it || it.pid == null || !Number.isFinite(Number(it.pid)) || seen.has(it.pid)) continue;
+      seen.add(it.pid);
+      items.push(it);
+    }
+    if (!items.length) {
+      showAppAlert('עדיין לא נטענו מוצרי המכירה.\nיש להיכנס לדף ההזמנה במכירה הפתוחה (הדוכן החי), לחכות שהמוצרים יופיעו, ואז ללחוץ שוב.', 'ייצוא כל מוצרי המכירה');
+      return;
+    }
+    const cartQty = new Map();
+    if (live && live.lines) {
+      for (const l of live.lines.values()) {
+        if (l && l.pid != null) cartQty.set(Number(l.pid), (cartQty.get(Number(l.pid)) || 0) + (parseFloat(l.qty) || 1));
+      }
+    }
+    const lines = items.map(it => ({
+      pid: it.pid,
+      key: 'p' + it.pid,
+      name: it.name,
+      image: it.image || '',
+      price: it.price || itemPrices['p' + it.pid] || 0,
+      unitText: it.unitText || '',
+      qty: cartQty.get(Number(it.pid)) || 0
+    }));
+    const sid = (live && live.saleId) || sale.id || extractSaleIdFromUrl();
+    const weekName = (sid && saleMeta[sid]?.week) || 'המכירה השבועית';
+    printOrderList(lines, weekName, { catalog: true });
   }
 
   /* ---------- הדפסת עגלת הקניות הנוכחית ---------- */
@@ -8449,8 +8505,8 @@ function showToast(msg, type = 'success') {
           <div class="myfam-whatsnew-item">
             <div class="myfam-whatsnew-item-icon" style="background:#eef7f1;color:#1e6b3e;">📄</div>
             <div class="myfam-whatsnew-item-content">
-              <h4>ייצוא ההזמנה ל־PDF או להדפסה, עם בחירה מה לכלול</h4>
-              <p>ב<b>"הדפסת רשימה"</b> (וגם בהדפסת הזמנה מההיסטוריה) אפשר עכשיו לבחור <b>אילו מחלקות לכלול</b>, להסיר מוצרים בודדים ב־✕, להוסיף הערה לכל מוצר ב־📝 והערה כללית לכל הרשימה, ולשמור את הכול <b>כקובץ PDF</b> או להדפיס.</p>
+              <h4>ייצוא כל מוצרי המכירה ל־PDF או להדפסה</h4>
+              <p>כפתור חדש <b>"ייצוא כל המכירה"</b> באזור הכלים מכין רשימה של כל המוצרים במכירה, גם אלה שלא בסל, עם מחיר וסימון של מה שכבר בסל. אפשר לבחור <b>אילו מחלקות לכלול</b>, להסיר מוצרים ב־✕, להוסיף הערה לכל מוצר ב־📝 והערה כללית, ולשמור <b>כקובץ PDF</b> או להדפיס. אותן אפשרויות קיימות גם ב<b>"הדפסת רשימה"</b> של הסל.</p>
             </div>
           </div>
 
@@ -9386,6 +9442,10 @@ function showToast(msg, type = 'success') {
             ${ICONS.print}
             <span>הדפסת רשימה</span>
           </button>
+          <button id="myfam-b-print-sale" class="myfam-tool-btn tool-print" title="ייצוא כל מוצרי המכירה ל־PDF או להדפסה, גם מה שלא בסל">
+            <span style="font-size:15px;">📄</span>
+            <span>ייצוא כל המכירה</span>
+          </button>
           <button id="myfam-b-tips" class="myfam-tool-btn tool-tips">
             ${ICONS.lightbulb}
             <span>מדריך וטיפים</span>
@@ -9410,7 +9470,7 @@ function showToast(msg, type = 'success') {
             <span style="font-size:15px;">✉️</span>
             <span>פנייה למפתח התוסף</span>
           </button>
-          <a href="https://digital.levtov.uk/" target="_blank" rel="noopener" class="myfam-tool-btn tool-author">
+          <a href="https://digital.levtov.uk/" target="_blank" rel="noopener" class="myfam-tool-btn tool-author" style="grid-column:1 / -1;">
             ${ICONS.starFilled}
             <span>פותח ע"י לב טוב דיגיטל</span>
           </a>
@@ -9516,6 +9576,7 @@ function showToast(msg, type = 'success') {
     // כפתורי פעולות וכלים
     $('#myfam-b-addall').onclick = () => { addAllFixedToCart(); };
     $('#myfam-b-print').onclick  = () => { b.classList.add('collapsed'); printCurrentCart(); };
+    $('#myfam-b-print-sale').onclick = () => { b.classList.add('collapsed'); printSaleCatalog(); };
     $('#myfam-b-savings').onclick = () => { b.classList.add('collapsed'); showSavingsModal(); };
     $('#myfam-b-import').onclick = () => { b.classList.add('collapsed'); importHistoryFromSite(); };
     $('#myfam-b-tips').onclick   = () => { b.classList.add('collapsed'); showTipsTour(0); };
