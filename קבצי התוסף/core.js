@@ -7,7 +7,7 @@
   const T = window.__MY_T;
 
   const APP_NAME = 'מוסיף למשנת';
-  const APP_VERSION = '0.7.62';
+  const APP_VERSION = '0.7.63';
   const ICONS = {
     info: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
     basket: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;display:inline-block"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -6606,8 +6606,10 @@ function showToast(msg, type = 'success') {
     return '';
   }
 
-  function printOrderList(itemsToPrint, weekTitle = 'רשימת קניות לאיסוף') {
+  function printOrderList(itemsToPrint, weekTitle = 'רשימת קניות לאיסוף', opts = {}) {
     harvestPageImages();
+    // מצב "כל מוצרי המכירה": גם מוצרים שלא בסל, עם מחיר, וסימון של מה שכבר בסל
+    const isCatalog = !!(opts && opts.catalog);
     let lines = [...(itemsToPrint || [])].map((l, idx) => ({ ...l, _pidx: idx }));
     if (!lines.length) {
       showAppAlert('אין מוצרים להדפסה.', 'הדפסת רשימה');
@@ -6616,6 +6618,7 @@ function showToast(msg, type = 'success') {
 
     const removedIdx = new Set();
     const itemNotes = new Map();
+    const excludedCats = new Set();
 
     const resolveItemMeta = l => {
       const pidKey = l.pid != null ? ('p' + l.pid) : null;
@@ -6634,11 +6637,42 @@ function showToast(msg, type = 'success') {
       return { cat: cat || 'כללי', catOrder, siteOrder };
     };
 
+    // מחלקה לכל שורה (מחושב פעם אחת), ורשימת המחלקות לפי סדר האתר — לבחירת מה לייצא
+    const metaByIdx = new Map(lines.map(l => [l._pidx, resolveItemMeta(l)]));
+    const exportCats = (() => {
+      const m = new Map();
+      lines.forEach(l => {
+        const meta = metaByIdx.get(l._pidx);
+        if (!m.has(meta.cat)) m.set(meta.cat, { cat: meta.cat, catOrder: meta.catOrder, minSiteOrder: meta.siteOrder, count: 0 });
+        const g = m.get(meta.cat);
+        if (meta.catOrder < g.catOrder) g.catOrder = meta.catOrder;
+        if (meta.siteOrder < g.minSiteOrder) g.minSiteOrder = meta.siteOrder;
+        g.count++;
+      });
+      return [...m.values()].sort((a, b) => {
+        if (a.cat === 'כללי' && b.cat !== 'כללי') return 1;
+        if (b.cat === 'כללי' && a.cat !== 'כללי') return -1;
+        if (a.catOrder !== b.catOrder) return a.catOrder - b.catOrder;
+        if (a.minSiteOrder !== b.minSiteOrder) return a.minSiteOrder - b.minSiteOrder;
+        return a.cat.localeCompare(b.cat, 'he');
+      });
+    })();
+    const catFilterHtml = exportCats.map((c, i) => `
+      <label class="cat-opt"><input type="checkbox" class="cat-opt-chk" data-ci="${i}" checked><span>${esc(c.cat)}</span> <span class="cat-opt-cnt">(${c.count})</span></label>
+    `).join('');
+
     const renderRow = (l, idx) => {
-      const qtyNum = parseFloat(l.qty) || 1;
+      const qtyNum = isCatalog ? (parseFloat(l.qty) || 0) : (parseFloat(l.qty) || 1);
       const isMulti = qtyNum > 1;
       let imgUrl = findImageForProduct(l);
       const noteText = (itemNotes.get(l._pidx) || '').trim();
+      const priceNum = parseFloat(l.price) || 0;
+      const qtyBadgeHtml = isCatalog
+        ? (qtyNum > 0 ? `<span class="qty-badge qty-incart">בסל: ${qtyNum}</span>` : '')
+        : `<span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>`;
+      const priceHtml = isCatalog && (priceNum > 0 || l.unitText)
+        ? `<span class="prod-price">${priceNum > 0 ? '₪' + esc(priceNum.toFixed(2)) : ''}${l.unitText ? ` <span class="prod-unit">${esc(l.unitText)}</span>` : ''}</span>`
+        : '';
       return `
         <tr data-pidx="${l._pidx}">
           <td class="col-chk"><div class="chk-box"></div></td>
@@ -6646,8 +6680,9 @@ function showToast(msg, type = 'success') {
           <td class="col-main">
             <div class="item-wrap">
               <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap;">
-                <span class="qty-badge ${isMulti ? 'qty-multi' : 'qty-single'}">${qtyNum} יח'</span>
-                <span class="prod-name ${isMulti ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
+                ${qtyBadgeHtml}
+                <span class="prod-name ${isMulti && !isCatalog ? 'prod-name-multi' : ''}">${esc(l.name)}</span>
+                ${priceHtml}
               </div>
               <span class="row-actions no-print">
                 <button type="button" class="row-act-btn row-note-btn${noteText ? ' has-note' : ''}" data-pidx="${l._pidx}" title="${noteText ? 'ערוך הערה למוצר' : 'הוסף הערה למוצר'}">📝</button>
@@ -6661,15 +6696,18 @@ function showToast(msg, type = 'success') {
       `;
     };
 
-    const getActiveLines = () => lines.filter(l => !removedIdx.has(l._pidx));
+    const getActiveLines = () => lines.filter(l => !removedIdx.has(l._pidx) && !excludedCats.has(metaByIdx.get(l._pidx).cat));
+    const EMPTY_ROW = `<tr><td colspan="4" class="empty-export-cell">לא נבחרו מוצרים. אפשר לסמן מחלקות בכפתור "מחלקות לייצוא" או לשחזר מוצרים שהוסרו.</td></tr>`;
 
     const buildAlphaRows = () => {
       const alphaSorted = [...getActiveLines()].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
+      if (!alphaSorted.length) return EMPTY_ROW;
       return alphaSorted.map((l, i) => renderRow(l, i + 1)).join('');
     };
 
     const buildCategoryRows = () => {
-      const enriched = getActiveLines().map(l => ({ line: l, ...resolveItemMeta(l) }));
+      const enriched = getActiveLines().map(l => ({ line: l, ...metaByIdx.get(l._pidx) }));
+      if (!enriched.length) return EMPTY_ROW;
       const groupMap = new Map();
       enriched.forEach(e => {
         if (!groupMap.has(e.cat)) {
@@ -6707,6 +6745,12 @@ function showToast(msg, type = 'success') {
 
     const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
     const totalQty = lines.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
+    const inCartCount = arr => arr.filter(l => (parseFloat(l.qty) || 0) > 0).length;
+    const subStatText = arr => isCatalog
+      ? `${inCartCount(arr)} מהם בסל שלך`
+      : `${arr.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0)} יחידות`;
+    const docTitle = isCatalog ? `כל מוצרי המכירה - ${weekTitle}` : `רשימת קניות לאיסוף - ${weekTitle}`;
+    const mainTitle = isCatalog ? 'משנת יוסף · כל מוצרי המכירה' : 'משנת יוסף · רשימת הזמנה לאיסוף';
     const categoryRowsHtml = buildCategoryRows();
     const alphaRowsHtml = buildAlphaRows();
     const rowsHtml = initialSort === 'alpha' ? alphaRowsHtml : categoryRowsHtml;
@@ -6718,7 +6762,7 @@ function showToast(msg, type = 'success') {
         <meta charset="utf-8">
         <base href="${location.origin}/">
         <meta name="referrer" content="no-referrer">
-        <title>רשימת קניות לאיסוף - ${esc(weekTitle)}</title>
+        <title>${esc(docTitle)}</title>
         <style>
           @page { size: A4; margin: 10mm 12mm; }
           * { box-sizing: border-box; }
@@ -6822,6 +6866,24 @@ function showToast(msg, type = 'success') {
           .item-note-text { margin-top: 3px; font-size: 12px; color: #475569; background: #f8fafc; border-right: 3px solid #94a3b8; padding: 2px 7px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .restore-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
           .restore-btn:hover { background: #dbeafe; }
+          .pdf-btn { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #1e6b3e; border: 1.5px solid #2e9e5b; border-radius: 8px; padding: 7px 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
+          .pdf-btn:hover { background: #eef7f1; }
+          .cats-btn { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+          .cats-btn:hover { background: #f1f5f9; }
+          .cats-btn.filtered { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+          .cat-panel { max-width: 900px; margin: -6px auto 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; }
+          .cat-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+          .cat-panel-head button { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: #334155; }
+          .cat-opts { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+          .cat-opt { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #334155; cursor: pointer; user-select: none; }
+          .cat-opt input { width: 15px; height: 15px; accent-color: #2e9e5b; cursor: pointer; }
+          .cat-opt-cnt { color: #94a3b8; font-size: 12px; }
+          .pdf-hint { max-width: 900px; margin: -6px auto 14px; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; }
+          .qty-incart { background: #dcfce7; color: #14532d; border: 1.5px solid #16a34a; font-size: 12px; font-weight: 800; padding: 1px 7px; }
+          .prod-price { font-size: 12.5px; font-weight: 700; color: #1e6b3e; white-space: nowrap; }
+          .prod-unit { font-weight: 500; color: #64748b; font-size: 11.5px; }
+          body.dense .prod-price { font-size: 11px !important; }
+          .empty-export-cell { text-align: center !important; color: #64748b; padding: 18px !important; font-size: 13px; }
 
           .footer { margin-top: 16px; display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
 
@@ -6861,13 +6923,32 @@ function showToast(msg, type = 'success') {
               </label>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-cats" class="cats-btn">
+                📂 מחלקות לייצוא: <span id="cats-state">הכול</span>
+              </button>
               <button type="button" id="btn-restore-removed" class="restore-btn" style="display:none;">
                 ↩️ שחזר מוסרים (<span id="removed-cnt">0</span>)
+              </button>
+              <button type="button" id="btn-save-pdf" class="pdf-btn">
+                📄 שמירה כ־PDF
               </button>
               <button class="print-now-btn">
                 🖨️ הדפס רשימה
               </button>
             </div>
+          </div>
+          <div id="cat-filter-panel" class="cat-panel no-print" style="display:none;">
+            <div class="cat-panel-head">
+              <span>אילו מחלקות לכלול בהדפסה וב־PDF?</span>
+              <span style="display:flex;gap:6px;">
+                <button type="button" id="btn-cats-all">סמן הכול</button>
+                <button type="button" id="btn-cats-none">נקה הכול</button>
+              </span>
+            </div>
+            <div class="cat-opts">${catFilterHtml}</div>
+          </div>
+          <div id="pdf-hint" class="pdf-hint no-print" style="display:none;">
+            📄 בחלון ההדפסה שנפתח, בשדה <b>"יעד"</b> בוחרים <b>"שמירה כקובץ PDF"</b> (Save as PDF) ולוחצים <b>"שמירה"</b>.
           </div>
           ${isSponsorDismissed() ? '' : `
           <div class="no-print" id="print-ad-wrap" style="height:0;margin:0 auto;padding:0;border:0;opacity:0;overflow:hidden;max-width:900px;background:#f8fafc;border-radius:10px;direction:rtl;pointer-events:none;">
@@ -6882,16 +6963,16 @@ function showToast(msg, type = 'success') {
           <!-- כותרת ראשית -->
           <div class="header">
             <div class="title-area">
-              <h1>משנת יוסף · רשימת הזמנה לאיסוף</h1>
+              <h1>${esc(mainTitle)}</h1>
               <div class="meta"><b>${esc(weekTitle)}</b> | הודפס: ${nowStr}</div>
             </div>
             <div class="stats-badge">
               <div class="main-num">סה"כ ${lines.length} מוצרים</div>
-              <div class="sub-num">${totalQty} יחידות</div>
+              <div class="sub-num">${esc(subStatText(lines))}</div>
             </div>
           </div>
 
-          <div class="cuts-notice">
+          <div class="cuts-notice"${isCatalog ? ' style="display:none;"' : ''}>
             <b>⚠️ שימו לב לקיצוצים:</b> ייתכן שמוצר מסוים יופיע ברשימה זו (ואף יחולק בתחנה עבור מזמינים אחרים) אך יקוצץ מהזמנתכם האישית עקב חוסר במלאי. מומלץ תמיד לוודא מול דפי החלוקה הרשמיים של משנת יוסף.
           </div>
 
@@ -6904,9 +6985,9 @@ function showToast(msg, type = 'success') {
           <table>
             <thead>
               <tr>
-                <th style="width:40px; text-align:center;">נאסף</th>
+                <th style="width:40px; text-align:center;">${isCatalog ? 'סימון' : 'נאסף'}</th>
                 <th class="col-img col-img-th" style="width:48px; text-align:center;">תמונה</th>
-                <th style="text-align:right;">כמות ושם המוצר</th>
+                <th style="text-align:right;">${isCatalog ? 'שם המוצר ומחיר' : 'כמות ושם המוצר'}</th>
                 <th style="width:28px; text-align:center;">#</th>
               </tr>
             </thead>
@@ -6917,7 +6998,7 @@ function showToast(msg, type = 'success') {
 
           <div class="footer">
             <div>הופק באמצעות תוסף "מוסיף למשנת" · פותח ע"י <b>לב טוב דיגיטל</b> (https://digital.levtov.uk/)</div>
-            <div>רשימת סימון ומעקב לתחנת החלוקה</div>
+            <div>${isCatalog ? 'רשימת כל מוצרי המכירה' : 'רשימת סימון ומעקב לתחנת החלוקה'}</div>
           </div>
         </div>
       </body>
@@ -7016,16 +7097,52 @@ function showToast(msg, type = 'success') {
           const mode = (selSort && selSort.value === 'alpha') ? 'alpha' : 'category';
           tbodyEl.innerHTML = mode === 'alpha' ? buildAlphaRows() : buildCategoryRows();
           const active = getActiveLines();
-          const activeQty = active.reduce((sum, l) => sum + (parseFloat(l.qty) || 1), 0);
           if (mainNumEl) mainNumEl.textContent = `סה"כ ${active.length} מוצרים`;
-          if (subNumEl) subNumEl.textContent = `${activeQty} יחידות`;
+          if (subNumEl) subNumEl.textContent = subStatText(active);
           if (restoreBtn && removedCntEl) {
             removedCntEl.textContent = String(removedIdx.size);
             restoreBtn.style.display = removedIdx.size > 0 ? 'inline-block' : 'none';
           }
+          if (catsBtn && catsStateEl) {
+            const included = exportCats.length - excludedCats.size;
+            catsStateEl.textContent = excludedCats.size ? `${included} מתוך ${exportCats.length}` : 'הכול';
+            catsBtn.classList.toggle('filtered', excludedCats.size > 0);
+          }
           bindThumbFallback();
           bindRowActions();
         };
+
+        // בחירת מחלקות לייצוא (הדפסה / PDF)
+        const catsBtn = doc.getElementById('btn-cats');
+        const catsStateEl = doc.getElementById('cats-state');
+        const catPanel = doc.getElementById('cat-filter-panel');
+        const catChks = [...doc.querySelectorAll('.cat-opt-chk')];
+        const syncCatsFromChecks = () => {
+          excludedCats.clear();
+          catChks.forEach(chk => {
+            const c = exportCats[Number(chk.dataset.ci)];
+            if (c && !chk.checked) excludedCats.add(c.cat);
+          });
+          rerenderTable();
+        };
+        if (catsBtn && catPanel) {
+          catsBtn.onclick = () => { catPanel.style.display = catPanel.style.display === 'none' ? 'block' : 'none'; };
+        }
+        catChks.forEach(chk => { chk.onchange = syncCatsFromChecks; });
+        const catsAllBtn = doc.getElementById('btn-cats-all');
+        const catsNoneBtn = doc.getElementById('btn-cats-none');
+        if (catsAllBtn) catsAllBtn.onclick = () => { catChks.forEach(c => { c.checked = true; }); syncCatsFromChecks(); };
+        if (catsNoneBtn) catsNoneBtn.onclick = () => { catChks.forEach(c => { c.checked = false; }); syncCatsFromChecks(); };
+
+        // שמירה כ־PDF: חלון ההדפסה של הדפדפן עם הסבר קצר על בחירת היעד
+        const btnPdf = doc.getElementById('btn-save-pdf');
+        const pdfHint = doc.getElementById('pdf-hint');
+        if (btnPdf) {
+          btnPdf.onclick = () => {
+            if (pdfHint) pdfHint.style.display = 'block';
+            setTimeout(() => printWin.print(), 80);
+          };
+        }
 
         if (restoreBtn) {
           restoreBtn.onclick = () => {
@@ -7088,6 +7205,43 @@ function showToast(msg, type = 'success') {
     } else {
       showAppAlert('חלון ההדפסה נחסם על ידי הדפדפן. יש לאשר פתיחת חלונות קופצים (Popups) עבור אתר משנת יוסף.', 'הדפסת רשימה');
     }
+  }
+
+  /* ---------- ייצוא / הדפסה של כל מוצרי המכירה (גם מה שלא בסל) ---------- */
+  async function printSaleCatalog() {
+    const oid = (live && live.orderId) || extractOrderIdFromUrl();
+    if (oid && (!sale.loadedAll || !sale.items || sale.items.size < 5)) {
+      try { await ensureSaleItemsLoaded(oid); } catch (_) {}
+    }
+    const seen = new Set();
+    const items = [];
+    for (const it of (sale && sale.items ? sale.items.values() : [])) {
+      if (!it || it.pid == null || !Number.isFinite(Number(it.pid)) || seen.has(it.pid)) continue;
+      seen.add(it.pid);
+      items.push(it);
+    }
+    if (!items.length) {
+      showAppAlert('עדיין לא נטענו מוצרי המכירה.\nיש להיכנס לדף ההזמנה במכירה הפתוחה (הדוכן החי), לחכות שהמוצרים יופיעו, ואז ללחוץ שוב.', 'ייצוא כל מוצרי המכירה');
+      return;
+    }
+    const cartQty = new Map();
+    if (live && live.lines) {
+      for (const l of live.lines.values()) {
+        if (l && l.pid != null) cartQty.set(Number(l.pid), (cartQty.get(Number(l.pid)) || 0) + (parseFloat(l.qty) || 1));
+      }
+    }
+    const lines = items.map(it => ({
+      pid: it.pid,
+      key: 'p' + it.pid,
+      name: it.name,
+      image: it.image || '',
+      price: it.price || itemPrices['p' + it.pid] || 0,
+      unitText: it.unitText || '',
+      qty: cartQty.get(Number(it.pid)) || 0
+    }));
+    const sid = (live && live.saleId) || sale.id || extractSaleIdFromUrl();
+    const weekName = (sid && saleMeta[sid]?.week) || 'המכירה השבועית';
+    printOrderList(lines, weekName, { catalog: true });
   }
 
   /* ---------- הדפסת עגלת הקניות הנוכחית ---------- */
@@ -8349,6 +8503,14 @@ function showToast(msg, type = 'success') {
 
         <div class="myfam-whatsnew-list">
           <div class="myfam-whatsnew-item">
+            <div class="myfam-whatsnew-item-icon" style="background:#eef7f1;color:#1e6b3e;">📄</div>
+            <div class="myfam-whatsnew-item-content">
+              <h4>ייצוא כל מוצרי המכירה ל־PDF או להדפסה</h4>
+              <p>כפתור חדש <b>"ייצוא כל המכירה"</b> באזור הכלים מכין רשימה של כל המוצרים במכירה, גם אלה שלא בסל, עם מחיר וסימון של מה שכבר בסל. אפשר לבחור <b>אילו מחלקות לכלול</b>, להסיר מוצרים ב־✕, להוסיף הערה לכל מוצר ב־📝 והערה כללית, ולשמור <b>כקובץ PDF</b> או להדפיס. אותן אפשרויות קיימות גם ב<b>"הדפסת רשימה"</b> של הסל.</p>
+            </div>
+          </div>
+
+          <div class="myfam-whatsnew-item">
             <div class="myfam-whatsnew-item-icon" style="background:#f5f3ff;color:#7c3aed;">🕯️</div>
             <div class="myfam-whatsnew-item-content">
               <h4>לשונית חדשה: הוצאות שבת</h4>
@@ -9280,6 +9442,10 @@ function showToast(msg, type = 'success') {
             ${ICONS.print}
             <span>הדפסת רשימה</span>
           </button>
+          <button id="myfam-b-print-sale" class="myfam-tool-btn tool-print" title="ייצוא כל מוצרי המכירה ל־PDF או להדפסה, גם מה שלא בסל">
+            <span style="font-size:15px;">📄</span>
+            <span>ייצוא כל המכירה</span>
+          </button>
           <button id="myfam-b-tips" class="myfam-tool-btn tool-tips">
             ${ICONS.lightbulb}
             <span>מדריך וטיפים</span>
@@ -9304,7 +9470,7 @@ function showToast(msg, type = 'success') {
             <span style="font-size:15px;">✉️</span>
             <span>פנייה למפתח התוסף</span>
           </button>
-          <a href="https://digital.levtov.uk/" target="_blank" rel="noopener" class="myfam-tool-btn tool-author">
+          <a href="https://digital.levtov.uk/" target="_blank" rel="noopener" class="myfam-tool-btn tool-author" style="grid-column:1 / -1;">
             ${ICONS.starFilled}
             <span>פותח ע"י לב טוב דיגיטל</span>
           </a>
@@ -9410,6 +9576,7 @@ function showToast(msg, type = 'success') {
     // כפתורי פעולות וכלים
     $('#myfam-b-addall').onclick = () => { addAllFixedToCart(); };
     $('#myfam-b-print').onclick  = () => { b.classList.add('collapsed'); printCurrentCart(); };
+    $('#myfam-b-print-sale').onclick = () => { b.classList.add('collapsed'); printSaleCatalog(); };
     $('#myfam-b-savings').onclick = () => { b.classList.add('collapsed'); showSavingsModal(); };
     $('#myfam-b-import').onclick = () => { b.classList.add('collapsed'); importHistoryFromSite(); };
     $('#myfam-b-tips').onclick   = () => { b.classList.add('collapsed'); showTipsTour(0); };
