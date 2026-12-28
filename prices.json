@@ -1057,7 +1057,9 @@
     "name": "קפה מגורען טסטרס צ'ויס 200 גרם",
     "aliases": [
       "טסטרס צויס",
-      "טסטרס צ'ויס"
+      "טסטרס צ'ויס",
+      "טסטר צ'ויס",
+      "נס-קפה טסטר צ'ויס"
     ],
     "supermarketPrice": 39.2,
     "chains": {
@@ -12153,26 +12155,6 @@
     "source": "google_search",
     "sourceLabel": "החישוק / חנויות רשת",
     "isEquivalentBrand": true
-  },
-  {
-    "id": "my_8316",
-    "name": "נס-קפה טסטר צ'ויס 200 גרם",
-    "aliases": [
-      "נס-קפה טסטר צ'ויס"
-    ],
-    "supermarketPrice": 24.9,
-    "chains": {
-      "osherAd": null,
-      "ramiLevy": 24.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
-      "mechiraLaKehila": null
-    },
-    "lastVerified": "2026-12-24",
-    "matchedName": "קפה נמס טייסטרס צ'ויס 200 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
   },
   {
     "id": "my_1173",
