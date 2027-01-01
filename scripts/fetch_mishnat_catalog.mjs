@@ -138,6 +138,45 @@ async function fetchSaleItems(token, targetId) {
   return allItems;
 }
 
+// מכירה פתוחה שאין בה עדיין הזמנה: אין דרך לשלוף את הקטלוג שלה, ולכן פותחים Issue אחד לכל מכירה
+// (GitHub שולח עליו מייל). פתיחת ההזמנה עצמה ואישור האשראי נעשים ידנית באתר.
+async function notifyMissingOrder(sales) {
+  const repo = process.env.GITHUB_REPOSITORY;
+  const ghToken = process.env.GITHUB_TOKEN;
+  const pending = sales.filter(s => s.id && !s.order?.id && Number(s.closed_for_orders) !== 1);
+  if (!repo || !ghToken || !pending.length) return;
+
+  const api = `https://api.github.com/repos/${repo}/issues`;
+  const headers = {
+    'Authorization': `Bearer ${ghToken}`,
+    'Accept': 'application/vnd.github+json',
+    'User-Agent': 'price-refresh'
+  };
+  try {
+    const listRes = await fetch(`${api}?state=all&per_page=100`, { headers, signal: AbortSignal.timeout(15000) });
+    if (!listRes.ok) throw new Error(`רשימת ה-Issues החזירה ${listRes.status}`);
+    const existing = await listRes.json();
+
+    for (const sale of pending) {
+      const marker = `[sale ${sale.id}]`;
+      if (existing.some(i => i.title.includes(marker))) continue;
+      const res = await fetch(api, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: `נפתחה מכירה ואין בה עדיין הזמנה ${marker}`,
+          body: `@${repo.split('/')[0]} נפתחה מכירה במשנת יוסף ואין בה עדיין הזמנה, ולכן המחירים לא מתעדכנים.\n\nצריך להיכנס פעם אחת ולפתוח הזמנה: https://mishnatyosef.org/sales-board\n\nאחרי זה ההרצה הבאה תמשוך את הקטלוג לבד. אפשר לסגור את ה-Issue.`
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!res.ok) throw new Error(`פתיחת Issue החזירה ${res.status}`);
+      console.log(`📧 נפתחה התראה על מכירה #${sale.id} שאין בה הזמנה.`);
+    }
+  } catch (err) {
+    console.warn('⚠️ שליחת התראה על מכירה ללא הזמנה נכשלה:', err.message);
+  }
+}
+
 function setGithubOutput(key, value) {
   const outPath = process.env.GITHUB_OUTPUT;
   if (outPath) {
@@ -187,18 +226,21 @@ async function main() {
   const sales = await fetchOpenSales(token);
   console.log(`ℹ️ נמצאו ${sales.length} מכירות פתוחות.`);
 
+  await notifyMissingOrder(sales);
+
   const orders = await fetchLatestOrders(token);
   console.log(`ℹ️ נמצאו ${orders.length} הזמנות בחשבון.`);
 
-  // תעדוף מכירה פתוחה עדכנית על פני הזמנה קודמת, עם גיבוי להזמנה האחרונה אם נדרש
+  // ה-API של הקטלוג מקבל מזהה הזמנה (לא מזהה מכירה). תעדוף ההזמנה של המכירה הפתוחה העדכנית,
+  // עם גיבוי להזמנה האחרונה בחשבון אם נדרש
   const candidateTargets = [];
   if (sales.length > 0) {
     const sortedSales = [...sales].sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
     for (const s of sortedSales) {
-      if (s.id) candidateTargets.push({ id: s.id, type: 'sale', name: s.name || s.week || '' });
+      if (s.order?.id) candidateTargets.push({ id: s.order.id, type: 'order', name: s.name || s.week || '' });
     }
   }
-  if (orders.length > 0 && orders[0].id) {
+  if (orders.length > 0 && orders[0].id && !candidateTargets.some(t => t.id === orders[0].id)) {
     candidateTargets.push({ id: orders[0].id, type: 'order', name: orders[0].sale?.name || '' });
   }
 

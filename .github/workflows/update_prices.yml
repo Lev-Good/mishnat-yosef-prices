@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
 
     steps:
       - name: 📥 שליפת קוד המקור (Checkout)
@@ -53,6 +54,7 @@ jobs:
         env:
           MISHNAT_EMAIL: ${{ secrets.MISHNAT_EMAIL }}
           MISHNAT_PASSWORD: ${{ secrets.MISHNAT_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/fetch_mishnat_catalog.mjs
 
       - name: 🏘️ שאיבת קטלוג המכירה לקהילה (sales.org.il)
