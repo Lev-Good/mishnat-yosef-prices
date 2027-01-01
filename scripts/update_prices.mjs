@@ -47,7 +47,6 @@ const CANDIDATE_MODELS = [
 const SEARCH_GROUNDING_MODELS = [
   'gemini-3.5-flash-lite',
   'gemini-3.8-flash',
-  'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-flash-latest'
 ];
@@ -773,7 +772,7 @@ ${JSON.stringify(payload, null, 2)}
 
     if (!parsed && !aiHardDisabledReason) {
       const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: prompt,
         config: { tools: [{ googleSearch: {} }], temperature: 0.1 }
       });
@@ -781,10 +780,10 @@ ${JSON.stringify(payload, null, 2)}
       const hasGroundingQueries = Array.isArray(groundingMeta?.webSearchQueries) && groundingMeta.webSearchQueries.length > 0;
       const hasGroundingChunks = Array.isArray(groundingMeta?.groundingChunks) && groundingMeta.groundingChunks.length > 0;
       if (!hasGroundingQueries && !hasGroundingChunks) {
-        console.warn('⚠️ אזהרה (gemini-2.5-flash): תשובת החיפוש ההיברידי לא החזירה מטא-דאטה של Google Search Grounding - מדלג על האצווה.');
+        console.warn('⚠️ אזהרה (gemini-3.8-flash): תשובת החיפוש ההיברידי לא החזירה מטא-דאטה של Google Search Grounding - מדלג על האצווה.');
         return [];
       }
-      console.log(`🌐 [generateContent gemini-2.5-flash] בוצעו ${groundingMeta?.webSearchQueries?.length || groundingMeta?.groundingChunks?.length || 1} אימותי Google Search.`);
+      console.log(`🌐 [generateContent gemini-3.8-flash] בוצעו ${groundingMeta?.webSearchQueries?.length || groundingMeta?.groundingChunks?.length || 1} אימותי Google Search.`);
       parsed = parseModelJsonResponse(response);
     }
 
