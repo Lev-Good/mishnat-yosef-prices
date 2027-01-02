@@ -76,19 +76,17 @@
       "ביצים m",
       "ביצים גודל M"
     ],
-    "supermarketPrice": 32.7,
+    "supermarketPrice": 30.93,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 32.7,
-      "yeshHesed": null,
+      "osherAd": 33.4,
+      "ramiLevy": null,
+      "yeshHesed": 33.5,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 25.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "ביצים 30 יח' גודל M תבנית עטוף",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / רשתות מזון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "תבנית 30 ביצים M"
   },
   {
     "id": "eggs_l12",
@@ -137,19 +135,17 @@
       "קוטג 250",
       "קוטג' 250 גר' - טרה"
     ],
-    "supermarketPrice": 5.9,
+    "supermarketPrice": 5.92,
     "chains": {
-      "osherAd": null,
+      "osherAd": 5.9,
       "ramiLevy": 5.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "yeshHesed": 6,
+      "netoChisachon": 5.9,
+      "shaareiRevaha": 5.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "קוטג' תנובה 5% 250 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "קוטג' תנובה 5% שומן, 250 גרם"
   },
   {
     "id": "yellow_emek",
@@ -331,12 +327,17 @@
       "שמן זית כתית מעולה - קייטי",
       "שמן זית כתית מעולה"
     ],
-    "supermarketPrice": 29.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "שמן זית כתית מעולה 750 מ\"ל",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / זיתא / רשתות שיווק"
+    "supermarketPrice": 29.15,
+    "chains": {
+      "osherAd": 23.9,
+      "ramiLevy": 34.9,
+      "yeshHesed": null,
+      "netoChisachon": 34.9,
+      "shaareiRevaha": 22.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "שמן זית זיתא כתית מעולה 750 מל"
   },
   {
     "id": "sugar_white",
@@ -443,19 +444,17 @@
       "בסמטי 1 קג",
       "אורז בסמטי בוואקום 1 קילו {מ.מ.}"
     ],
-    "supermarketPrice": 15.9,
+    "supermarketPrice": 14.35,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 15.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 14.25,
+      "ramiLevy": 14.5,
+      "yeshHesed": 14.5,
+      "netoChisachon": 13.9,
+      "shaareiRevaha": 14.6,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "אורז בסמטי קלאסי סוגת 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "אורז בסמטי קלאסי1ק סוגת, 1 קילוגרם"
   },
   {
     "id": "rice_jasmine",
@@ -704,19 +703,17 @@
       "מיונז אמיתי",
       "מיונז תלמה 0.5 קילו"
     ],
-    "supermarketPrice": 11.1,
+    "supermarketPrice": 10.2,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 11.1,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 9.9,
+      "ramiLevy": 10.9,
+      "yeshHesed": 9.9,
+      "netoChisachon": 10.4,
+      "shaareiRevaha": 9.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "מיונז אמיתי תלמה 500 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / טיב טעם"
+    "lastVerified": "2027-01-02",
+    "matchedName": "מיונז אמיתי תלמה 500 גרם"
   },
   {
     "id": "tahini_raw",
@@ -767,19 +764,17 @@
       "לחם פרוס - דגנית עין בר",
       "לחם פרוס מחיטה מלאה - דגנית עין בר"
     ],
-    "supermarketPrice": 16.1,
+    "supermarketPrice": 13.65,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 16.1,
-      "yeshHesed": null,
-      "netoChisachon": null,
+      "ramiLevy": null,
+      "yeshHesed": 12.9,
+      "netoChisachon": 14.4,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "לחם חיטה מלאה קל / מלא אנג'ל / ברמן 750 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "לחם חיטה מלא, 750 גרם"
   },
   {
     "id": "bread_sliced",
@@ -1144,19 +1139,17 @@
       "מרכך כביסה אקסטרא - בדין",
       "מרכך כביסה אקסטרא - בדין {מ.מ.}"
     ],
-    "supermarketPrice": 10.9,
+    "supermarketPrice": 16,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 10.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 15.9,
+      "ramiLevy": 15.9,
+      "yeshHesed": 15.9,
+      "netoChisachon": 16.4,
+      "shaareiRevaha": 15.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "מרכך כביסה מרוכז אקסטרה בדין 960 מ\"ל",
-    "source": "google_search",
-    "sourceLabel": "סופר-פארם / KSP"
+    "lastVerified": "2027-01-02",
+    "matchedName": "מרכך כביסה בדין אקסטרא סגול 960 מל"
   },
   {
     "id": "sano_bleach",
@@ -1319,13 +1312,18 @@
       "סטייק צ'יפס קפוא - קייטי",
       "ציפס קפוא - קייטי"
     ],
-    "supermarketPrice": 22.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "צ'יפס קלאסי / אמריקאי קפוא 1.5 ק\"ג",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "supermarketPrice": 25.15,
+    "chains": {
+      "osherAd": 24.9,
+      "ramiLevy": 24.9,
+      "yeshHesed": null,
+      "netoChisachon": 25.9,
+      "shaareiRevaha": 24.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "צ'יפס תפוגן אמריקאי, 1.5 קילוגרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "bourekas_potato",
@@ -1510,12 +1508,17 @@
       "דליפקאן - תלמה {מ. לאחר הפסח}",
       "דליפקאן - תלמה"
     ],
-    "supermarketPrice": 25.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "דגני בוקר דליפקאן תלמה 400 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "supermarketPrice": 24.9,
+    "chains": {
+      "osherAd": 24.9,
+      "ramiLevy": 24.9,
+      "yeshHesed": 24.9,
+      "netoChisachon": 24.9,
+      "shaareiRevaha": 24.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "תלמה ברנפלקס דגני בוקר 452 גרם"
   },
   {
     "id": "shugi_bars",
@@ -1750,19 +1753,18 @@
       "שוקולד-ציפס מיקס",
       "שוקולד ציפס אמיתי - מיה"
     ],
-    "supermarketPrice": 14.8,
+    "supermarketPrice": 16.55,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 14.8,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": 16.9,
+      "yeshHesed": 16.9,
+      "netoChisachon": 16.9,
+      "shaareiRevaha": 15.5,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "שוקולד צ'יפס מריר 48% כרמית 200 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "שוקולד צ'יפס מריר 48% כרמית 200ג",
+    "isEquivalentBrand": true
   },
   {
     "id": "pizza_snacks_maadanot",
@@ -1795,19 +1797,18 @@
       "שעועית ירוקה קפואה",
       "שעועית ירוקה חתוכה קפואה קייטי"
     ],
-    "supermarketPrice": 16.2,
+    "supermarketPrice": 14.23,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 16.2,
+      "osherAd": 13.9,
+      "ramiLevy": 18.9,
       "yeshHesed": null,
-      "netoChisachon": null,
+      "netoChisachon": 9.9,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "שעועית ירוקה חתוכה סנפרוסט 800 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / סנפרוסט"
+    "lastVerified": "2027-01-02",
+    "matchedName": "שעועית ירוקה חתוכה ס, 800 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "bread_crumbs_golden",
@@ -1816,19 +1817,17 @@
       "פירורי לחם מוזהבים",
       "פירורי לחם אסם"
     ],
-    "supermarketPrice": 5.9,
+    "supermarketPrice": 8.05,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 5.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": 8,
+      "yeshHesed": 7.9,
+      "netoChisachon": 8.4,
+      "shaareiRevaha": 7.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "פירורי לחם מוזהבים רמי לוי 400 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / מותג פרטי",
+    "lastVerified": "2027-01-02",
+    "matchedName": "פירורי לחם מוזהבים 5, 500 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -1858,19 +1857,17 @@
       "מרשמלו סגול/לבן - כרמית",
       "מרשמלו בטעם אבטיח {מהדורה חדשה} - כרמית"
     ],
-    "supermarketPrice": 4.9,
+    "supermarketPrice": 5.55,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 4.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": 5.9,
+      "yeshHesed": 5.5,
+      "netoChisachon": 5.9,
+      "shaareiRevaha": 4.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "מרשמלו ורוד לבן כרמית 150 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / סופרמרקטים"
+    "lastVerified": "2027-01-02",
+    "matchedName": "כרמית מיני מרשמלו לבן, 150 גרם"
   },
   {
     "id": "frozen_mango_chunks",
@@ -1880,20 +1877,18 @@
       "מנגו קפוא",
       "קוביות מנגו קפוא {אריזה מוגדלת} - קייטי"
     ],
-    "supermarketPrice": 17.7,
+    "supermarketPrice": 15.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 17.7,
+      "osherAd": 16.9,
+      "ramiLevy": 14.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "קוביות מנגו קפוא רמי לוי 1 ק\"ג",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "מנגו קוביות קפוא שדה",
+    "isEquivalentBrand": true
   },
   {
     "id": "frozen_strawberries",
@@ -1904,20 +1899,18 @@
       "קוביות מחית תות קפואות {אריזה משפחתית}",
       "תות שדה קפוא {לנדא}"
     ],
-    "supermarketPrice": 15.1,
+    "supermarketPrice": 13.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 15.1,
+      "osherAd": 14.9,
+      "ramiLevy": 12.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "תות שדה קפוא 1 ק\"ג",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / קפואים"
+    "lastVerified": "2027-01-02",
+    "matchedName": "תות שדה קפוא בסט פרו",
+    "isEquivalentBrand": true
   },
   {
     "id": "canned_peach_halves",
@@ -1927,19 +1920,18 @@
       "אפרסק שימורים",
       "חצאי אפרסק גדול {שימורים}"
     ],
-    "supermarketPrice": 9.1,
+    "supermarketPrice": 9.43,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 9.1,
+      "osherAd": 7.9,
+      "ramiLevy": 9.7,
       "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "netoChisachon": 10.3,
+      "shaareiRevaha": 9.8,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "חצאי אפרסק בסירופ קל תומר 820 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "חצאי אפרסק בסירופ טע, 820 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "chocolate_spread_mehadrin",
@@ -1973,19 +1965,18 @@
       "מלפפון שדה",
       "מלפפון 1 קילו"
     ],
-    "supermarketPrice": 9.9,
+    "supermarketPrice": 9.4,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 9.9,
-      "yeshHesed": null,
+      "osherAd": 8.9,
+      "ramiLevy": 8.9,
+      "yeshHesed": 9.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 9.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "מלפפון טרי 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "מלפפון, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "tomato_fresh",
@@ -1996,19 +1987,18 @@
       "עגבניות חממה",
       "עגבניה שדה"
     ],
-    "supermarketPrice": 5.9,
+    "supermarketPrice": 22.65,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 5.9,
+      "osherAd": 20.4,
+      "ramiLevy": 24.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "עגבניות טריות 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "עגבניות שרי, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "onion_dry",
@@ -2019,19 +2009,18 @@
       "בצל צהוב",
       "בצל שקית"
     ],
-    "supermarketPrice": 4.9,
+    "supermarketPrice": 7.01,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 4.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": 7.35,
+      "yeshHesed": 6.9,
+      "netoChisachon": 6.9,
+      "shaareiRevaha": 6.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "בצל יבש 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "בצל יבש, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "potato_fresh",
@@ -2065,19 +2054,18 @@
       "גזר ארוז",
       "גזר שקית"
     ],
-    "supermarketPrice": 3.9,
+    "supermarketPrice": 4.9,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 3.9,
-      "yeshHesed": null,
+      "ramiLevy": 4.9,
+      "yeshHesed": 4.9,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "גזר ארוז 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "גזר ארוז, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "pepper_red_fresh",
@@ -2088,19 +2076,18 @@
       "גמבה אדומה",
       "פלפל גמבה"
     ],
-    "supermarketPrice": 5.9,
+    "supermarketPrice": 7.38,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 5.9,
+      "osherAd": 7.9,
+      "ramiLevy": 7.35,
       "yeshHesed": null,
-      "netoChisachon": null,
+      "netoChisachon": 6.9,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "פלפל אדום טרי 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "פלפל אדום, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "sweet_potato_fresh",
@@ -2109,19 +2096,18 @@
       "בטטה",
       "בטטות"
     ],
-    "supermarketPrice": 3.9,
+    "supermarketPrice": 6.73,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 3.9,
-      "yeshHesed": null,
+      "osherAd": 6.9,
+      "ramiLevy": null,
+      "yeshHesed": 6.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 6.4,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "בטטה 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "בטטה מובחרת, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "zucchini_fresh",
@@ -2132,19 +2118,18 @@
       "קישוא ירוק",
       "קישואים (ירוק)"
     ],
-    "supermarketPrice": 7.9,
+    "supermarketPrice": 9.57,
     "chains": {
-      "osherAd": 7.9,
-      "ramiLevy": 7.9,
-      "yeshHesed": 7.9,
+      "osherAd": 9.4,
+      "ramiLevy": null,
+      "yeshHesed": 9.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 9.4,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "קישואים 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / אושר עד"
+    "lastVerified": "2027-01-02",
+    "matchedName": "קישואים מובחר, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "lemon_fresh",
@@ -2154,19 +2139,18 @@
       "לימונים",
       "לימון (אריזה צהובה)"
     ],
-    "supermarketPrice": 5.23,
+    "supermarketPrice": 5.9,
     "chains": {
       "osherAd": 7.9,
       "ramiLevy": 3.9,
       "yeshHesed": null,
-      "netoChisachon": 3.9,
+      "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "לימון 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / נטו חיסכון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "לימון, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "banana_fresh",
@@ -2176,19 +2160,18 @@
       "בננות",
       "אשכול בננות"
     ],
-    "supermarketPrice": 7.4,
+    "supermarketPrice": 7.9,
     "chains": {
       "osherAd": 7.9,
-      "ramiLevy": 6.9,
+      "ramiLevy": null,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "בננות 1 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / יוחננוף"
+    "lastVerified": "2027-01-02",
+    "matchedName": "בננות, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "cabbage_white_fresh",
@@ -2199,17 +2182,18 @@
       "ראש כרוב אדום גדול {לנדא} {שקית}",
       "ראש כרוב לבן גדול {לנדא} {שקית}"
     ],
-    "supermarketPrice": 17.4,
+    "supermarketPrice": 11.1,
     "chains": {
-      "osherAd": 14.9,
-      "ramiLevy": null,
-      "yeshHesed": 17.9,
-      "netoChisachon": 17.9,
-      "shaareiRevaha": 18.9,
+      "osherAd": null,
+      "ramiLevy": 6.3,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": 15.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "כרוב לבן, 1 ק\"ג"
+    "lastVerified": "2027-01-02",
+    "matchedName": "כרוב לבן, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "pasta_osem_general",
@@ -2242,19 +2226,17 @@
       "גבינה 5% טרה",
       "גבינה לבנה טרה 500"
     ],
-    "supermarketPrice": 11.6,
+    "supermarketPrice": 11.17,
     "chains": {
       "osherAd": 11.6,
       "ramiLevy": 11.6,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "yeshHesed": 11.74,
+      "netoChisachon": 9.6,
+      "shaareiRevaha": 11.3,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "גבינה לבנה 5% טרה 500 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / אושר עד"
+    "lastVerified": "2027-01-02",
+    "matchedName": "גבינה לבנה 5% טרה 50, 500 גרם"
   },
   {
     "id": "cheese_emek_600g",
@@ -2265,19 +2247,17 @@
       "פרוסות גבינה צהובה בוואקום",
       "גבינה צהובה עמק - 600 גר'"
     ],
-    "supermarketPrice": 46.9,
+    "supermarketPrice": 34.22,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 46.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 34.9,
+      "ramiLevy": 34.9,
+      "yeshHesed": 34.5,
+      "netoChisachon": 34.9,
+      "shaareiRevaha": 31.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "גבינה צהובה עמק 28% שומן 600 גרם ואקום תנובה",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "גבינה צהובה עמק 28%, 600 גרם"
   },
   {
     "id": "carlo_choco_8",
@@ -2305,12 +2285,17 @@
       "חצי ירח - תירוש",
       "עוגיות חצי ירח"
     ],
-    "supermarketPrice": 6.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "עוגיות ביסקוויט תירוש חצי מצופה הדר 175 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "supermarketPrice": 5.9,
+    "chains": {
+      "osherAd": 5.9,
+      "ramiLevy": 5.9,
+      "yeshHesed": 5.9,
+      "netoChisachon": 5.9,
+      "shaareiRevaha": 5.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "ביסקויט תירוש רגיל חצי מצופה 175 ג (קלאסי)"
   },
   {
     "id": "cheese_tara_5_250g",
@@ -2503,20 +2488,17 @@
     "aliases": [
       "דלורית"
     ],
-    "supermarketPrice": 3.9,
+    "supermarketPrice": 4.03,
     "chains": {
-      "osherAd": null,
+      "osherAd": 3.9,
       "ramiLevy": 3.9,
-      "yeshHesed": null,
+      "yeshHesed": 3.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 4.4,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "דלורית טרי לפי קילוגרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / חצי חינם",
-    "isEquivalentBrand": true
+    "lastVerified": "2027-01-02",
+    "matchedName": "דלורית, מחיר לפי משקל"
   },
   {
     "id": "my_392",
@@ -2679,12 +2661,17 @@
     "aliases": [
       "תרסיס להסרת כתמים לכביסה לבנה - וניש קליה {מ.מ.}"
     ],
-    "supermarketPrice": 15,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "תרסיס להסרת כתמים לכביסה לבנה וניש קליה 750 מ\"ל",
-    "source": "google_search",
-    "sourceLabel": "KSP / סופר-פארם"
+    "supermarketPrice": 17.44,
+    "chains": {
+      "osherAd": 16.7,
+      "ramiLevy": 18.5,
+      "yeshHesed": 17.9,
+      "netoChisachon": 18.2,
+      "shaareiRevaha": 15.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "וניש ספרי לכביסה לבנה750, 750 מ\"ל"
   },
   {
     "id": "my_6652",
@@ -2742,20 +2729,17 @@
     "aliases": [
       "חצילים"
     ],
-    "supermarketPrice": 5.4,
+    "supermarketPrice": 7.9,
     "chains": {
-      "osherAd": 4.9,
-      "ramiLevy": 5.9,
+      "osherAd": null,
+      "ramiLevy": 7.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "חצילים לפי משקל (ק\"ג)",
-    "source": "google_search",
-    "sourceLabel": "שוק-קל / רשתות מזון",
-    "isEquivalentBrand": true
+    "lastVerified": "2027-01-02",
+    "matchedName": "חצילים בלדי, מחיר לפי משקל"
   },
   {
     "id": "my_14",
@@ -2763,20 +2747,17 @@
     "aliases": [
       "סלק"
     ],
-    "supermarketPrice": 2.9,
+    "supermarketPrice": 6.15,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": null,
+      "osherAd": 6.4,
+      "ramiLevy": 5.9,
       "yeshHesed": null,
-      "netoChisachon": 2.9,
+      "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "סלק לפי משקל (ק\"ג)",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון",
-    "isEquivalentBrand": true
+    "lastVerified": "2027-01-02",
+    "matchedName": "סלק, מחיר לפי משקל"
   },
   {
     "id": "my_31",
@@ -2802,20 +2783,18 @@
     "aliases": [
       "סלרי עלים (בשקית) {לנדא}"
     ],
-    "supermarketPrice": 5.9,
+    "supermarketPrice": 7.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 5.9,
-      "yeshHesed": null,
+      "osherAd": 7.9,
+      "ramiLevy": 7.9,
+      "yeshHesed": 7.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 7.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "סלרי עלים ארוז (יחידה)",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי / רשתות מזון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "סלרי גלאט עלים - יחידה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_12478",
@@ -2857,19 +2836,18 @@
     "aliases": [
       "פיצרלה מגורדת - יבנה"
     ],
-    "supermarketPrice": 21,
+    "supermarketPrice": 22,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 21,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": 22.9,
+      "yeshHesed": 18.3,
+      "netoChisachon": 23.9,
+      "shaareiRevaha": 22.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "פיצרלה מגורדת 22% שומן כפיר 500 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי / רשתות מזון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "כפיר פיצרלה פתיתים ב, 500 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_7596",
@@ -2877,17 +2855,17 @@
     "aliases": [
       "מאגדת יוגורט Bio 3% - תנובה "
     ],
-    "supermarketPrice": 17.26,
+    "supermarketPrice": 8.23,
     "chains": {
-      "osherAd": 15.9,
-      "ramiLevy": 16.9,
-      "yeshHesed": 17.8,
-      "netoChisachon": 17.9,
-      "shaareiRevaha": 17.8,
+      "osherAd": 7.9,
+      "ramiLevy": 7.9,
+      "yeshHesed": null,
+      "netoChisachon": 8.9,
+      "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "יוגורט ביו 3% מאגדת תנובה, 1.2 ק\"ג"
+    "lastVerified": "2027-01-02",
+    "matchedName": "יוגורט ביו טבעי 3% 5, 500 גרם"
   },
   {
     "id": "my_433",
@@ -3019,17 +2997,15 @@
     ],
     "supermarketPrice": 4.05,
     "chains": {
-      "osherAd": null,
+      "osherAd": 3.9,
       "ramiLevy": 3.9,
-      "yeshHesed": 4.2,
+      "yeshHesed": 4.5,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 3.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "חטיף חיטה קראנצ'וס 55 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / רשתות מזון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "ביסלי חטיף בטעם גריל, 70 גרם"
   },
   {
     "id": "my_8879",
@@ -3227,19 +3203,17 @@
     "aliases": [
       "קיווי {מ.מ.}"
     ],
-    "supermarketPrice": 16.9,
+    "supermarketPrice": 17.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 16.9,
-      "yeshHesed": 16.9,
+      "osherAd": 17.9,
+      "ramiLevy": null,
+      "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "קיווי טרי לפי משקל / אריזה",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי / רשתות מזון",
+    "lastVerified": "2027-01-02",
+    "matchedName": "קיווי, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -3262,19 +3236,17 @@
     "aliases": [
       "אפרסמון {מ.מ.}"
     ],
-    "supermarketPrice": 7,
+    "supermarketPrice": 12.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 7,
-      "yeshHesed": null,
+      "osherAd": 12.9,
+      "ramiLevy": 12.9,
+      "yeshHesed": 12.9,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "אפרסמון לק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "אפרסמון, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -3326,17 +3298,15 @@
     ],
     "supermarketPrice": 6.4,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 3.9,
-      "yeshHesed": null,
+      "osherAd": 6.9,
+      "ramiLevy": 5.4,
+      "yeshHesed": 6.9,
       "netoChisachon": null,
-      "shaareiRevaha": 8.9,
+      "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "קלמנטינה לק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "קלמנטינה, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -3345,19 +3315,17 @@
     "aliases": [
       "אגס"
     ],
-    "supermarketPrice": 10.4,
+    "supermarketPrice": 13.9,
     "chains": {
-      "osherAd": 8.9,
-      "ramiLevy": 11.9,
+      "osherAd": 13.9,
+      "ramiLevy": 13.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "אגס לק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "אגס, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -3366,19 +3334,17 @@
     "aliases": [
       "תפוח עץ סמיט (ירוק)"
     ],
-    "supermarketPrice": 10.4,
+    "supermarketPrice": 10.9,
     "chains": {
-      "osherAd": 6.9,
-      "ramiLevy": 12.9,
-      "yeshHesed": 12.9,
-      "netoChisachon": 8.9,
+      "osherAd": 10.9,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "תפוח עץ סמיט לק\"ג",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "תפוח עץ סמיט, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -3408,19 +3374,18 @@
     "aliases": [
       "בצל ירוק {לנדא}"
     ],
-    "supermarketPrice": 5.4,
+    "supermarketPrice": 7.32,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 6.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 7.9,
+      "ramiLevy": 7.9,
+      "yeshHesed": 7.9,
+      "netoChisachon": 8.1,
+      "shaareiRevaha": 8.2,
       "mechiraLaKehila": 3.9
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "בצל ירוק מהדרין 1 יחידה",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "בצל ירוק בד\"ץ חסלט - יח",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_388",
@@ -3428,19 +3393,18 @@
     "aliases": [
       "כוסברה {לנדא}"
     ],
-    "supermarketPrice": 4.9,
+    "supermarketPrice": 6.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 4.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 6.9,
+      "ramiLevy": 6.9,
+      "yeshHesed": 6.9,
+      "netoChisachon": 6.9,
+      "shaareiRevaha": 6.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "כוסברה 1 יחידה",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "כוסברה גלאט עלים - יחידה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_393",
@@ -3448,19 +3412,18 @@
     "aliases": [
       "שמיר {לנדא}"
     ],
-    "supermarketPrice": 5.9,
+    "supermarketPrice": 7.15,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 5.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 6.9,
+      "ramiLevy": null,
+      "yeshHesed": 6.9,
+      "netoChisachon": 6.9,
+      "shaareiRevaha": 7.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "שמיר יבולי הכפר 1 יחידה",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "שמיר בד\"ץ חסלט - יח",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_7039",
@@ -3488,17 +3451,17 @@
     "aliases": [
       "פיתות מקמח כוסמין"
     ],
-    "supermarketPrice": 16.9,
+    "supermarketPrice": 16.3,
     "chains": {
-      "osherAd": 16.9,
-      "ramiLevy": 16.9,
+      "osherAd": 15.9,
+      "ramiLevy": 15.9,
       "yeshHesed": 16.9,
-      "netoChisachon": 16.9,
-      "shaareiRevaha": null,
+      "netoChisachon": 15.9,
+      "shaareiRevaha": 16.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "פיתות כוסמין, 400 גרם",
+    "lastVerified": "2027-01-02",
+    "matchedName": "פיתות 100% כוסמין מל, 400 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -3705,13 +3668,18 @@
     "aliases": [
       "נייר אפייה 50 יח'"
     ],
-    "supermarketPrice": 8.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "נייר אפייה 50 יחידות",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "סופר-פארם / סאנדיי / רשתות שיווק"
+    "supermarketPrice": 8.8,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 8.9,
+      "yeshHesed": 8.9,
+      "netoChisachon": 8.9,
+      "shaareiRevaha": 8.5,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "עלמה נייר אפייה 50 יחידות",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_569",
@@ -3890,19 +3858,18 @@
     "aliases": [
       "חלב 2 ליטר - קייטי/טרה"
     ],
-    "supermarketPrice": 14.5,
+    "supermarketPrice": 14.32,
     "chains": {
       "osherAd": 14.4,
       "ramiLevy": 14.4,
       "yeshHesed": 14.7,
-      "netoChisachon": 14.7,
+      "netoChisachon": 13.8,
       "shaareiRevaha": 14.3,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "חלב 3% בקרטון 2 ליטר - טרה",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל / טיב טעם"
+    "lastVerified": "2027-01-02",
+    "matchedName": "חלב בקרטון מהדרין 2 ליטר טרה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_740",
@@ -3910,19 +3877,17 @@
     "aliases": [
       "אטריות"
     ],
-    "supermarketPrice": 4.9,
+    "supermarketPrice": 5.88,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 4.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 5.8,
+      "ramiLevy": 5.8,
+      "yeshHesed": 5.8,
+      "netoChisachon": 6.2,
+      "shaareiRevaha": 5.8,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-13",
-    "matchedName": "אטריות טריות עבות 200 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "אטריות דקות אסם 400, 400 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -3962,17 +3927,17 @@
     "aliases": [
       "פקאן מסוכר (סיני)"
     ],
-    "supermarketPrice": 15.23,
+    "supermarketPrice": 15.3,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": null,
+      "osherAd": 22.9,
+      "ramiLevy": 12.9,
       "yeshHesed": 12.9,
-      "netoChisachon": 19.9,
+      "netoChisachon": 14.9,
       "shaareiRevaha": 12.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-13",
-    "matchedName": "פקאן סיני מסוכר, 100 גרם",
+    "lastVerified": "2027-01-02",
+    "matchedName": "פקאן סיני מסוכר 100 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -4136,19 +4101,17 @@
     "aliases": [
       "רביעיית שום יבש XL"
     ],
-    "supermarketPrice": 5.4,
+    "supermarketPrice": 6.9,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 3.9,
+      "ramiLevy": null,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": 6.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "מארז שום 4 יחידות (שום יבש)",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שערי רווחה",
+    "lastVerified": "2027-01-02",
+    "matchedName": "שום יבש רביעיה ש.ר.",
     "isEquivalentBrand": true
   },
   {
@@ -4171,20 +4134,18 @@
     "aliases": [
       "אבוקדו {מ.מ.}"
     ],
-    "supermarketPrice": 6.4,
+    "supermarketPrice": 7.13,
     "chains": {
       "osherAd": 6.9,
-      "ramiLevy": 5.9,
+      "ramiLevy": 7.35,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "אבוקדו לפי משקל (קילוגרם)",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "אבוקדו, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_29",
@@ -4192,12 +4153,17 @@
     "aliases": [
       "רימון סלסלה"
     ],
-    "supermarketPrice": 6.9,
-    "chains": {},
-    "lastVerified": "2026-12-18",
-    "matchedName": "רימון יחידה (מחיר משוער לפי משקל)",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי",
+    "supermarketPrice": 9.9,
+    "chains": {
+      "osherAd": 9.9,
+      "ramiLevy": 9.9,
+      "yeshHesed": 9.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "רימון, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -4206,20 +4172,18 @@
     "aliases": [
       "תפוח עץ זהוב (צהוב)"
     ],
-    "supermarketPrice": 10.4,
+    "supermarketPrice": 10.9,
     "chains": {
-      "osherAd": 13.9,
-      "ramiLevy": 6.9,
+      "osherAd": null,
+      "ramiLevy": null,
       "yeshHesed": null,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 10.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "תפוח עץ מוזהב (צהוב) - לפי קילו",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "תפוח עץ זהוב, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_520",
@@ -4228,20 +4192,18 @@
       "תפוח עץ אדום",
       "תפוח עץ פינק ליידי (אדום)"
     ],
-    "supermarketPrice": 8.9,
+    "supermarketPrice": 13.07,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 8.9,
+      "osherAd": 15.9,
+      "ramiLevy": 7.9,
       "yeshHesed": null,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 15.4,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "תפוח עץ אדום (גאלה / חרמון) - לפי קילו",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "תפוח פינק ליידי, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_1578",
@@ -4249,12 +4211,18 @@
     "aliases": [
       "סלסלה חסה קריספית (לאליק) {לנדא}"
     ],
-    "supermarketPrice": 14.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "חסה לאליק קראנצ'ית מארז מהדרין",
-    "source": "google_search",
-    "sourceLabel": "שוקיט / טרי טרי"
+    "supermarketPrice": 13.6,
+    "chains": {
+      "osherAd": 12.9,
+      "ramiLevy": 12.9,
+      "yeshHesed": 13.9,
+      "netoChisachon": 13.4,
+      "shaareiRevaha": 14.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "חסה לאליק גלאט עלים",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_51",
@@ -4262,13 +4230,18 @@
     "aliases": [
       "נבטים אמריקאים (דקים - אלפלפא) {אריזה שחורה מוגדלת}"
     ],
-    "supermarketPrice": 12.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "מגש נבטי אלפלפא דקים ביתי / מארז מוגדל",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "ניצת הדובדבן / חנויות טבע"
+    "supermarketPrice": 6.9,
+    "chains": {
+      "osherAd": 7.9,
+      "ramiLevy": null,
+      "yeshHesed": 5.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "נבטים אלפלפא תקומה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_50",
@@ -4276,20 +4249,18 @@
     "aliases": [
       "נבטים סיניים (עבים) - {אריזת לבנה מוגדלת}"
     ],
-    "supermarketPrice": 6.8,
+    "supermarketPrice": 5.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 6.8,
-      "yeshHesed": null,
+      "osherAd": 5.9,
+      "ramiLevy": null,
+      "yeshHesed": 5.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 5.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "נבטים סיניים עבים אריזה מוגדלת",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / חצי חינם"
+    "lastVerified": "2027-01-02",
+    "matchedName": "נבטים סיניים מרינה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_52",
@@ -4297,12 +4268,17 @@
     "aliases": [
       "מארז צמד סלסלאות פטריות טריות לבן/חום {מארז מוגדל}"
     ],
-    "supermarketPrice": 14.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "צמד סלסלאות פטריות טריות (צמד איטלקי / שמפיניון)",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי",
+    "supermarketPrice": 21.65,
+    "chains": {
+      "osherAd": 21.9,
+      "ramiLevy": 21.9,
+      "yeshHesed": null,
+      "netoChisachon": 19.9,
+      "shaareiRevaha": 22.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "דואט פטריות חום ולבן ארוז 600גרם",
     "isEquivalentBrand": true
   },
   {
@@ -4312,12 +4288,18 @@
       "לחמניות מחמצת עגולות קלות מקמח כוסמין 100%  {נ. לאחר הפסח}",
       "לחמניות מחמצת עגולות קלות מקמח כוסמין 100%"
     ],
-    "supermarketPrice": 16.9,
-    "chains": {},
-    "lastVerified": "2026-12-24",
-    "matchedName": "לחמניות מחמצת טבעית 100% קמח כוסמין מלא 350 גרם טאוברד",
-    "source": "google_search",
-    "sourceLabel": "ניצת הדובדבן / טאוברד"
+    "supermarketPrice": 14.9,
+    "chains": {
+      "osherAd": 14.9,
+      "ramiLevy": 14.9,
+      "yeshHesed": 14.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 14.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "לחמניות קלות כוסמין, 300 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_9364",
@@ -4327,10 +4309,10 @@
     ],
     "supermarketPrice": 26.5,
     "chains": {},
-    "lastVerified": "2026-12-24",
-    "matchedName": "רוגעלך שוקולד פרווה הדר גאולה 400 גרם",
+    "lastVerified": "2027-01-02",
+    "matchedName": "רוגעלך שוקולד פרווה - הדר גאולה 400 גרם",
     "source": "google_search",
-    "sourceLabel": "וולט מרקט / אתרי רשת"
+    "sourceLabel": "וולט מרקט / חנויות רשת"
   },
   {
     "id": "my_10248",
@@ -4498,12 +4480,17 @@
     "aliases": [
       "נשנושים איירביס - בייגל בייגל (50 גר')"
     ],
-    "supermarketPrice": 5.9,
-    "chains": {},
-    "lastVerified": "2026-12-18",
-    "matchedName": "נשנושים אייר ביס בטעם בצל בייגל בייגל 50 גרם",
-    "source": "google_search",
-    "sourceLabel": "סופר-פארם / רשתות מזון"
+    "supermarketPrice": 10.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": 10.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "בייגלהGOמלח + חלבון 50 ג"
   },
   {
     "id": "my_8152",
@@ -4513,10 +4500,10 @@
     ],
     "supermarketPrice": 11.9,
     "chains": {},
-    "lastVerified": "2026-11-16",
-    "matchedName": "אקונומיקה סנו ז'אוול 2 ליטר",
+    "lastVerified": "2027-01-02",
+    "matchedName": "סנו ז'אוול אקונומיקה 2 ליטר",
     "source": "google_search",
-    "sourceLabel": "KSP / רוזנפלד"
+    "sourceLabel": "סנו עד הבית / קספ"
   },
   {
     "id": "my_7745",
@@ -8211,19 +8198,17 @@
       "קישקע ממולא בשרי קפוא גלאט עוף",
       "קישקע ממולא בשרי קפוא גלאט עוף {ללא קמח חיטה}"
     ],
-    "supermarketPrice": 16.9,
+    "supermarketPrice": 16.3,
     "chains": {
       "osherAd": 16.9,
-      "ramiLevy": null,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": 16.9,
+      "yeshHesed": 16.9,
+      "netoChisachon": 16.9,
+      "shaareiRevaha": 13.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-24",
-    "matchedName": "קישקע ממולא 500 גרם מ.ב גלאט עוף",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / אושר עד"
+    "lastVerified": "2027-01-02",
+    "matchedName": "קישקע ממולא עד\"ח 500 גרם"
   },
   {
     "id": "my_374",
@@ -8496,20 +8481,17 @@
     "aliases": [
       "פלפל חריף"
     ],
-    "supermarketPrice": 8.15,
+    "supermarketPrice": 8.9,
     "chains": {
       "osherAd": 8.9,
-      "ramiLevy": 8.9,
-      "yeshHesed": null,
-      "netoChisachon": 4.9,
-      "shaareiRevaha": 9.9,
+      "ramiLevy": 7.9,
+      "yeshHesed": 9.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 8.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-24",
-    "matchedName": "פלפל חריף ירוק קילו",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
-    "isEquivalentBrand": true
+    "lastVerified": "2027-01-02",
+    "matchedName": "פלפל חריף, מחיר לפי משקל"
   },
   {
     "id": "my_55",
@@ -8592,12 +8574,17 @@
     "aliases": [
       "משקה סויה - תנובה אלטרנטיב {תכלת}"
     ],
-    "supermarketPrice": 11.1,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "משקה סויה מועשר תנובה אלטרנטיב 1 ליטר",
-    "source": "google_search",
-    "sourceLabel": "רשתות מזון / סופרנט"
+    "supermarketPrice": 10,
+    "chains": {
+      "osherAd": 9.9,
+      "ramiLevy": 9.9,
+      "yeshHesed": 9.9,
+      "netoChisachon": 10.4,
+      "shaareiRevaha": 9.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "משקה סויה אלטרנטיב לתס1ל"
   },
   {
     "id": "my_10030",
@@ -8623,12 +8610,17 @@
     "aliases": [
       "כבד עוף צלוי קפוא - בד\"צ עד\"ח"
     ],
-    "supermarketPrice": 44.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "כבד עוף צלוי קפוא בד\"צ עד\"ח 250 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / סופר ספיר"
+    "supermarketPrice": 38.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": 38.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כבד עוף צלוי עד\"ח 250 גר"
   },
   {
     "id": "my_787",
@@ -8735,12 +8727,17 @@
     "aliases": [
       "סוכריות לקישוט בצנצנת"
     ],
-    "supermarketPrice": 8.5,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "סוכריות לקישוט בצנצנת 190 גרם מעולה",
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / פריסקופ",
+    "supermarketPrice": 7.18,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 7,
+      "yeshHesed": 6.9,
+      "netoChisachon": 7.9,
+      "shaareiRevaha": 6.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "סוכריות לקישוט עוגה, 200 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -8768,12 +8765,17 @@
       "נשנושים בטעם שמנת בצל - בייגל בייגל {מ. לאחר הפסח}",
       "נשנושים בטעם שמנת בצל - בייגל בייגל {מ. לאחר הפסח} {מ.מ.}"
     ],
-    "supermarketPrice": 17.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "נשנושים בטעם שמנת בצל בייגל בייגל 260 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי"
+    "supermarketPrice": 13.01,
+    "chains": {
+      "osherAd": 12.9,
+      "ramiLevy": 12.9,
+      "yeshHesed": 12.9,
+      "netoChisachon": 13.45,
+      "shaareiRevaha": 12.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "נשנושים בצל שמנת 260, 260 גרם"
   },
   {
     "id": "my_12167",
@@ -8799,12 +8801,17 @@
     "aliases": [
       "חטיף פופקו - אסם"
     ],
-    "supermarketPrice": 6.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "חטיף פופקו אסם 80 גרם",
-    "source": "google_search",
-    "sourceLabel": "טיב טעם / רמי לוי"
+    "supermarketPrice": 4.74,
+    "chains": {
+      "osherAd": 4.5,
+      "ramiLevy": 4.5,
+      "yeshHesed": 5.5,
+      "netoChisachon": 4.7,
+      "shaareiRevaha": 4.5,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "פופקו חטיף פופקורן ב, 80 גרם"
   },
   {
     "id": "my_12278",
@@ -8812,17 +8819,17 @@
     "aliases": [
       "חטיף תירס קריספו - קייטי"
     ],
-    "supermarketPrice": 4.66,
+    "supermarketPrice": 4.62,
     "chains": {
       "osherAd": 4.5,
       "ramiLevy": 4.5,
       "yeshHesed": 4.9,
-      "netoChisachon": 4.9,
+      "netoChisachon": 4.7,
       "shaareiRevaha": 4.5,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-04",
-    "matchedName": "חטיף אפרופו קלאסי, 50 גרם",
+    "lastVerified": "2027-01-02",
+    "matchedName": "אפרופו חטיף תירס אסם, 50 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -8881,12 +8888,17 @@
     "aliases": [
       "ג'ל כביסה מרוכז מקסימה - סנו"
     ],
-    "supermarketPrice": 34.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "סנו מקסימה ג'ל כביסה מרוכז 3 ליטר",
-    "source": "google_search",
-    "sourceLabel": "KSP / רמי לוי / סופרים"
+    "supermarketPrice": 30.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 31.9,
+      "yeshHesed": 29.9,
+      "netoChisachon": 31.9,
+      "shaareiRevaha": 29.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מקסימה ג'ל כביסה 3 ל' מרוכז"
   },
   {
     "id": "my_12127",
@@ -8917,12 +8929,13 @@
       "osherAd": null,
       "ramiLevy": 33.9,
       "yeshHesed": 33.9,
-      "netoChisachon": null,
+      "netoChisachon": 33.9,
       "shaareiRevaha": 33.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "נגיסי דג אמנון בציפוי בטמפורה, 600 גרם"
+    "lastVerified": "2027-01-02",
+    "matchedName": "נגיסי דג אמנון בציפוי טמפורה (600 גרם)",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_205",
@@ -8983,12 +8996,17 @@
       "קורנפלקס 750 גרם  - קייטי"
     ],
     "supermarketPrice": 14.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "קורנפלקס 750 גרם - מונרו (מקביל לקייטי)",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / פרייסז"
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 14.9,
+      "yeshHesed": 14.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "קורנפלקס 750 גרם רמי",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_9648",
@@ -9066,12 +9084,17 @@
     "aliases": [
       "ברוקולי מוקפא - ליפרש"
     ],
-    "supermarketPrice": 23.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "פרחי ברוקולי מוקפאים 600 גרם - חסלט / סנפרוסט (מקביל ליפרש)",
-    "source": "google_search",
-    "sourceLabel": "ויקטורי / שופרסל / סנפרוסט",
+    "supermarketPrice": 26.26,
+    "chains": {
+      "osherAd": 21.9,
+      "ramiLevy": 29.7,
+      "yeshHesed": 29.9,
+      "netoChisachon": 29.9,
+      "shaareiRevaha": 19.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "ברוקולי קפוא בדץ, 600 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -9094,19 +9117,17 @@
     "aliases": [
       "חסה אייסברג קצוצה (350 גרם)"
     ],
-    "supermarketPrice": 10.8,
+    "supermarketPrice": 14.15,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 10.8,
-      "yeshHesed": null,
+      "ramiLevy": null,
+      "yeshHesed": 14.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 13.4,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-24",
-    "matchedName": "חסה אייסברג קצוצה / שטראוס 350 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "חסה אייסברג בד\"ץ 350 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -9115,19 +9136,17 @@
     "aliases": [
       "כרוב לבן קצוץ 400 גרם"
     ],
-    "supermarketPrice": 5.8,
+    "supermarketPrice": 7.5,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 5.8,
-      "yeshHesed": null,
+      "osherAd": 3.9,
+      "ramiLevy": 6.3,
+      "yeshHesed": 3.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 15.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "כרוב לבן קצוץ 400 גרם טעם הטבע",
-    "source": "google_search",
-    "sourceLabel": "טיב טעם / סופרמרקט",
+    "lastVerified": "2027-01-02",
+    "matchedName": "כרוב לבן, מחיר לפי משקל",
     "isEquivalentBrand": true
   },
   {
@@ -9136,20 +9155,18 @@
     "aliases": [
       "שומר"
     ],
-    "supermarketPrice": 6.3,
+    "supermarketPrice": 4.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 6.3,
+      "osherAd": 4.9,
+      "ramiLevy": 4.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "שומר טרי לפי משקל (1 ק\"ג)",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "שומר, מחיר לפי משקל",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_11854",
@@ -9157,14 +9174,17 @@
     "aliases": [
       "עשיריית לחמניות - דגנית עין בר"
     ],
-    "supermarketPrice": 10.8,
+    "supermarketPrice": 12.37,
     "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 12.9,
+      "netoChisachon": 13.4,
+      "shaareiRevaha": null,
       "mechiraLaKehila": 10.8
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "עשיריית לחמניות ארוכות דגנית עין בר 750 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "לחמניות אצבע 10*75 גרם"
   },
   {
     "id": "my_5742",
@@ -9320,12 +9340,17 @@
     "aliases": [
       "גבינה מלוחה פיראוס 16% חרמון - תנובה"
     ],
-    "supermarketPrice": 17.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "גבינת חרמון 16% פיראוס - תנובה 250 גרם",
-    "source": "google_search",
-    "sourceLabel": "ויקטורי / שופרסל"
+    "supermarketPrice": 19.97,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 20.9,
+      "yeshHesed": 20.2,
+      "netoChisachon": 20.9,
+      "shaareiRevaha": 17.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "חמד פיראוס 16% שומן, 250 גרם"
   },
   {
     "id": "my_8789",
@@ -9884,19 +9909,17 @@
     "aliases": [
       "עשיריית פיתות"
     ],
-    "supermarketPrice": 12.3,
+    "supermarketPrice": 12.9,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 12.3,
+      "ramiLevy": null,
       "yeshHesed": null,
-      "netoChisachon": null,
+      "netoChisachon": 12.9,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "עשיריית פיתות (10 יחידות)",
-    "source": "google_search",
-    "sourceLabel": "יוחננוף / ויקטורי",
+    "lastVerified": "2027-01-02",
+    "matchedName": "פיתות רגילות - עשיריה",
     "isEquivalentBrand": true
   },
   {
@@ -9968,10 +9991,8 @@
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-11-27",
-    "matchedName": "פטריות שמפניון שלמות/חתוכות בשימורים 240 גרם אחרי סינון",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל / חנויות רשת",
+    "lastVerified": "2027-01-02",
+    "matchedName": "שימורי פטריות שלמות, 230 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -11163,20 +11184,18 @@
     "aliases": [
       "נקנקיות עוף בד\"צ בית חלקיה"
     ],
-    "supermarketPrice": 11.9,
+    "supermarketPrice": 7.9,
     "chains": {
-      "osherAd": 11.9,
-      "ramiLevy": null,
+      "osherAd": null,
+      "ramiLevy": 7.9,
       "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "נקניקיות עוף 400 גרם (מהדרין)",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "אושר עד / רשתות מזון"
+    "lastVerified": "2027-01-02",
+    "matchedName": "נקנקיות עוף 400 ג רמ",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_448",
@@ -11236,20 +11255,18 @@
     "aliases": [
       "צנונית"
     ],
-    "supermarketPrice": 4.9,
+    "supermarketPrice": 5.57,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 4.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "ramiLevy": null,
+      "yeshHesed": 2.9,
+      "netoChisachon": 4.9,
+      "shaareiRevaha": 8.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "צנונית ארוזה",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שיווק השקמה"
+    "lastVerified": "2027-01-02",
+    "matchedName": "צנונית ארוזה יחידה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_8712",
@@ -11348,18 +11365,17 @@
     "aliases": [
       "שקית פרחי כרובית מוקפאים עד\"ח"
     ],
-    "supermarketPrice": 23.57,
+    "supermarketPrice": 26.57,
     "chains": {
-      "osherAd": 21.9,
-      "ramiLevy": null,
-      "yeshHesed": 28.9,
-      "netoChisachon": null,
-      "shaareiRevaha": 19.9,
+      "osherAd": null,
+      "ramiLevy": 25.9,
+      "yeshHesed": 26.9,
+      "netoChisachon": 26.9,
+      "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-13",
-    "matchedName": "פרחי כרובית שדה בשקית, 600 גרם",
-    "isEquivalentBrand": true
+    "lastVerified": "2027-01-02",
+    "matchedName": "כרובית סנפרוסט עדח 600 גרם"
   },
   {
     "id": "my_895",
@@ -11367,19 +11383,17 @@
     "aliases": [
       "מאגדת מעדן וניל - טרה"
     ],
-    "supermarketPrice": 16.8,
+    "supermarketPrice": 15.25,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 16.8,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 14.65,
+      "ramiLevy": 15.4,
+      "yeshHesed": 15.5,
+      "netoChisachon": 15.2,
+      "shaareiRevaha": 15.5,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "מאגדת מעדן וניל טרה 8*100 גר'",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / טיב טעם"
+    "lastVerified": "2027-01-02",
+    "matchedName": "מארז מעדן מוו וניל 8, 800 גרם"
   },
   {
     "id": "my_546",
@@ -11985,13 +11999,17 @@
     "aliases": [
       "ראש אננס - חו\"ל"
     ],
-    "supermarketPrice": 15,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "ראש אננס טרי / שקיל (כ-1.1 ק\"ג)",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / חנויות רשת",
-    "isEquivalentBrand": true
+    "supermarketPrice": 20.42,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 19.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 20.95,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "ראש אננס קוסטה ריקה*"
   },
   {
     "id": "my_588",
@@ -11999,12 +12017,17 @@
     "aliases": [
       "לקט קלאסי קצוץ (350 גרם)"
     ],
-    "supermarketPrice": 12.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "לקט קלאסי שטוף 350 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון",
+    "supermarketPrice": 13.15,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 12.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 13.4,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "לקט קלאסי בד\"ץ 350 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -12031,12 +12054,18 @@
     "aliases": [
       "רביעיית שוקולד חלב - כרמית"
     ],
-    "supermarketPrice": 22.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "שוקולד חלב כרמית רביעיה 4 * 100 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רמי לוי"
+    "supermarketPrice": 11.2,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 10.9,
+      "yeshHesed": null,
+      "netoChisachon": 11.5,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "שוקולד חלב לל\"ס 100, 100 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_12477",
@@ -12044,13 +12073,17 @@
     "aliases": [
       "חטיף בר פריך ממולא קרם נוגט בציפוי שוקולד - קליק אין {מ.מ.}"
     ],
-    "supermarketPrice": 4.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "קליק IN קרם חלב 38 גרם",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / חנויות נוחות"
+    "supermarketPrice": 5.1,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 4.9,
+      "netoChisachon": 5.5,
+      "shaareiRevaha": 4.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "חטיף קליק אין קרם נוגט38, 38 גרם"
   },
   {
     "id": "my_905",
@@ -12091,17 +12124,17 @@
     "aliases": [
       "טורטייה (מזונות) - קייטי"
     ],
-    "supermarketPrice": 9.9,
+    "supermarketPrice": 12,
     "chains": {
-      "osherAd": 9.9,
-      "ramiLevy": null,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 11.9,
+      "ramiLevy": 11.9,
+      "yeshHesed": 11.9,
+      "netoChisachon": 12.4,
+      "shaareiRevaha": 11.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-18",
-    "matchedName": "טורטיה מקמח חיטה, שמיניה 8 * 320 גרם",
+    "lastVerified": "2027-01-02",
+    "matchedName": "טורטיה מזונות שמיניה 8 * 320 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -12110,20 +12143,18 @@
     "aliases": [
       "טונה בשמן רביעייה"
     ],
-    "supermarketPrice": 20.5,
+    "supermarketPrice": 20.9,
     "chains": {
-      "osherAd": 17.9,
-      "ramiLevy": 23.1,
+      "osherAd": 18.9,
+      "ramiLevy": 22.9,
       "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "netoChisachon": 22.9,
+      "shaareiRevaha": 18.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "טונה ויליגר בשמן רביעייה 4 * 140 גרם",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / אושר עד"
+    "lastVerified": "2027-01-02",
+    "matchedName": "טונה רביעיה בשמן 4*140",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_5809",
@@ -12149,19 +12180,18 @@
     "aliases": [
       "קרוטונים מתובלים למרק ולסלט - אסם {מ. לאחר הפסח}"
     ],
-    "supermarketPrice": 17.9,
+    "supermarketPrice": 18,
     "chains": {
-      "osherAd": null,
+      "osherAd": 17.4,
       "ramiLevy": 17.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "yeshHesed": 17.9,
+      "netoChisachon": 18.9,
+      "shaareiRevaha": 17.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "קרוטונים מתובלים למרק ולסלט אסם 400 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / ויקטורי"
+    "lastVerified": "2027-01-02",
+    "matchedName": "קרוטונים מתובלים למרק400, 400 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_5689",
@@ -12183,12 +12213,18 @@
     "aliases": [
       "קרמבו וניל 8 יח ריאו"
     ],
-    "supermarketPrice": 15.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "ריאו קרמבו וניל 8 יחידות 240 גרם",
-    "source": "google_search",
-    "sourceLabel": "רשתות מזון / סנאקס פוינט"
+    "supermarketPrice": 10.1,
+    "chains": {
+      "osherAd": 9.9,
+      "ramiLevy": 9.9,
+      "yeshHesed": 9.9,
+      "netoChisachon": 10.9,
+      "shaareiRevaha": 9.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "קרמבו 8 יח ארטיק וניל",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_10843",
@@ -12209,12 +12245,17 @@
     "aliases": [
       "פריכיות עם שוקולד חלב - fitness"
     ],
-    "supermarketPrice": 12.5,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "פיטנס פריכיות משולשות שוקולד חלב 60 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "supermarketPrice": 8.28,
+    "chains": {
+      "osherAd": 8.2,
+      "ramiLevy": 8.5,
+      "yeshHesed": 8.5,
+      "netoChisachon": null,
+      "shaareiRevaha": 7.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "פיטנס פריכיות שוקולד 60, 60 גרם"
   },
   {
     "id": "my_1907",
@@ -12236,12 +12277,18 @@
     "aliases": [
       "במבה נוגט אריזה גדולה -אסם {מ.מ.}"
     ],
-    "supermarketPrice": 19.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "חטיף במבה במילוי קרם נוגט אסם אריזה גדולה 150 גרם",
-    "source": "google_search",
-    "sourceLabel": "טיב טעם / רשתות מזון"
+    "supermarketPrice": 12.1,
+    "chains": {
+      "osherAd": 11.9,
+      "ramiLevy": 11.9,
+      "yeshHesed": 11.9,
+      "netoChisachon": 12.9,
+      "shaareiRevaha": 11.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "במבה במילוי קרם נוגט מארז אחיד10 5*30גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_532",
@@ -12298,13 +12345,18 @@
     "aliases": [
       "צלחות קטנות 50 יח'"
     ],
-    "supermarketPrice": 6.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "צלחות קטנות חד פעמיות 50 יחידות",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / ציוד משרדי"
+    "supermarketPrice": 5.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 4.9,
+      "netoChisachon": 6.9,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "צלחות קטנות 50 יחידות",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_121",
@@ -12312,13 +12364,18 @@
     "aliases": [
       "מרקיות 25 יח"
     ],
-    "supermarketPrice": 5.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "מרקיות חד פעמיות 25 יחידות",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "קרפור / רשתות שיווק"
+    "supermarketPrice": 5.07,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 3.9,
+      "yeshHesed": null,
+      "netoChisachon": 6.4,
+      "shaareiRevaha": 4.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מרקיות 25 יח' עבות במיוחד כשל''פ עד''ח אחת שתיים ר. שמאי",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_10351",
@@ -12326,13 +12383,18 @@
     "aliases": [
       "מזלג ח\"פ 100 יח' - חוויה/קטלוג/שמאי (לבן)"
     ],
-    "supermarketPrice": 3.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "מזלגות ח\"פ 100 יחידות לבן",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "supermarketPrice": 4.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 4.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מזלג ח\"פ לבן 100 יחידות",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_519",
@@ -12341,12 +12403,17 @@
       "כפית ח\"פ 100 יח' (לבן)"
     ],
     "supermarketPrice": 4.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "כפית ח\"פ PP לבן 100 יחידות",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / רשתות מזון"
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 4.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כפית ח\"פ לבן 100 יחידות",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_116",
@@ -12354,13 +12421,18 @@
     "aliases": [
       "סכין ח\"פ 100 יח' (לבן)"
     ],
-    "supermarketPrice": 4.1,
-    "chains": {},
-    "lastVerified": "2027-01-01",
+    "supermarketPrice": 4.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 4.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
     "matchedName": "סכין ח\"פ לבן 100 יחידות",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / דילי"
+    "isEquivalentBrand": true
   },
   {
     "id": "my_5752",
@@ -12368,17 +12440,17 @@
     "aliases": [
       "כוסות (10 OZ) לשתיה חמה גדולות "
     ],
-    "supermarketPrice": 7.9,
+    "supermarketPrice": 9.9,
     "chains": {
-      "osherAd": null,
+      "osherAd": 9.9,
       "ramiLevy": null,
-      "yeshHesed": 7.9,
+      "yeshHesed": null,
       "netoChisachon": null,
       "shaareiRevaha": null,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2026-12-04",
-    "matchedName": "כוסות נייר שתיה חמה OZ 10",
+    "lastVerified": "2027-01-02",
+    "matchedName": "כוסות נייר 300 מ\"ל ה",
     "isEquivalentBrand": true
   },
   {
@@ -12406,12 +12478,18 @@
     "aliases": [
       "שישיית נייר סופג (מגבות נייר) - צץ רץ"
     ],
-    "supermarketPrice": 19.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "שישיית נייר סופג - צץ רץ",
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / פריסקופ"
+    "supermarketPrice": 11.4,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 12.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 9.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מגבות נייר טאצ 6 גלילים",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_11131",
@@ -12473,12 +12551,17 @@
     "aliases": [
       "רולדת וויט פיש אושן גורמה קפוא - העד\"ח"
     ],
-    "supermarketPrice": 36.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "רולדת דג ווייט פיש 567 גרם אושן גורמה",
-    "source": "google_search",
-    "sourceLabel": "אתרי קניות / 5דקות"
+    "supermarketPrice": 35.15,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 34.9,
+      "yeshHesed": 34.9,
+      "netoChisachon": 35.9,
+      "shaareiRevaha": 34.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "ווייט פיש אושן גורמה, 567 גרם"
   },
   {
     "id": "my_1431",
@@ -12486,13 +12569,18 @@
     "aliases": [
       "בורקס קפוא תפוא"
     ],
-    "supermarketPrice": 24.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "בורקס במילוי תפוחי אדמה מעדנות 800 גרם",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "טיב טעם / רמי לוי"
+    "supermarketPrice": 16.88,
+    "chains": {
+      "osherAd": 16.9,
+      "ramiLevy": 16.8,
+      "yeshHesed": 15.9,
+      "netoChisachon": 17.9,
+      "shaareiRevaha": 16.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "בורקס תפו\"א ש.האופים, 800 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_443",
@@ -12500,19 +12588,18 @@
     "aliases": [
       "בצק עלים - שחף"
     ],
-    "supermarketPrice": 12.9,
+    "supermarketPrice": 15.7,
     "chains": {
-      "osherAd": null,
+      "osherAd": 16.9,
       "ramiLevy": 12.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "yeshHesed": 16.9,
+      "netoChisachon": 14.9,
+      "shaareiRevaha": 16.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "בצק עלים 1 ק״ג שחף",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שפע קליק"
+    "lastVerified": "2027-01-02",
+    "matchedName": "בצק עלים מרודד שחף 1, 1 קילוגרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_1491",
@@ -12533,13 +12620,17 @@
     "aliases": [
       "שלישיית פיצה קפואה - מעדנות {מ. לאחר הפסח}"
     ],
-    "supermarketPrice": 44.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "שלשות פיצה מאמאמיה מעדנות 1.24 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "שפע קליק / סופרים",
-    "isEquivalentBrand": true
+    "supermarketPrice": 42.03,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 39.9,
+      "yeshHesed": 42.9,
+      "netoChisachon": 42.4,
+      "shaareiRevaha": 42.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "פיצה מאמאמיה מעדנות3*415, 1.24 קילוגרם"
   },
   {
     "id": "my_209",
@@ -12547,13 +12638,18 @@
     "aliases": [
       "כדורי פלאפל מוכנים קפואים"
     ],
-    "supermarketPrice": 15.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "פלאפל 600 גרם קפוא",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "שופרסל / ויקטורי"
+    "supermarketPrice": 15.4,
+    "chains": {
+      "osherAd": 9.9,
+      "ramiLevy": null,
+      "yeshHesed": 14.9,
+      "netoChisachon": 16.9,
+      "shaareiRevaha": 19.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כדורי פלאפל צנעני 60, 600 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_5",
@@ -12659,12 +12755,17 @@
     "aliases": [
       "קוקוס טחון"
     ],
-    "supermarketPrice": 12,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "קוקוס טחון 400 גרם",
-    "source": "google_search",
-    "sourceLabel": "החישוק / חנויות רשת",
+    "supermarketPrice": 4.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 4.9,
+      "yeshHesed": null,
+      "netoChisachon": 4.9,
+      "shaareiRevaha": 4.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "קוקוס טחון לבן מיימו, 100 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -12673,12 +12774,17 @@
     "aliases": [
       "דגני בוקר קרמים נוגט xl אריזה מוגדלת"
     ],
-    "supermarketPrice": 31.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "כריות נוגט תלמה 686 גרם",
-    "source": "google_search",
-    "sourceLabel": "נוי השדה / שופרסל אונליין",
+    "supermarketPrice": 20,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 20,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "קרמים XL טעם נוגט 700 גר",
     "isEquivalentBrand": true
   },
   {
@@ -12687,12 +12793,17 @@
     "aliases": [
       "דגני בוקר שוקו וניל xl אריזה מוגדלת"
     ],
-    "supermarketPrice": 11.5,
-    "chains": {},
-    "lastVerified": "2026-12-04",
-    "matchedName": "כדורי דגנים בטעם שוקו וניל מולטי אקסטרה לארג' אשבול 600 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / פרייסז",
+    "supermarketPrice": 17,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 17,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מולטי שוקו וניל 600 גרXL",
     "isEquivalentBrand": true
   },
   {
@@ -12701,19 +12812,17 @@
     "aliases": [
       "לחמית חיטה מלאה ושיפון - אסם"
     ],
-    "supermarketPrice": 8.8,
+    "supermarketPrice": 7.84,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 8.8,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 7.5,
+      "ramiLevy": 7.9,
+      "yeshHesed": 7.5,
+      "netoChisachon": 8.4,
+      "shaareiRevaha": 7.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "לחמית חיטה מלאה וקמח שיפון מלא אסם 230 גרם",
-    "source": "google_search",
-    "sourceLabel": "שופרסל אונליין / רמי לוי"
+    "lastVerified": "2027-01-02",
+    "matchedName": "לחמית שיפון אסם 250, 250 גרם"
   },
   {
     "id": "my_2125",
@@ -12721,13 +12830,18 @@
     "aliases": [
       "וופל קראנצ' בטעם שוקולד"
     ],
-    "supermarketPrice": 4.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "ופל קראנץ בטעם שוקולד 200 גרם עלמה",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "ממתקי בבני / רשתות מזון"
+    "supermarketPrice": 5.35,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 5.5,
+      "yeshHesed": 5.5,
+      "netoChisachon": 5.5,
+      "shaareiRevaha": 4.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "וופלים בטעם שוקולד מ, 200 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_2280",
@@ -12913,12 +13027,17 @@
     "aliases": [
       "סט מצעים יחיד- דגם עלי זהב {מקט 87}"
     ],
-    "supermarketPrice": 79.9,
-    "chains": {},
-    "lastVerified": "2026-12-04",
-    "matchedName": "סט מצעים יחיד 100% כותנה / סאטן",
-    "source": "google_search",
-    "sourceLabel": "הום סנטר / חנויות רשת",
+    "supermarketPrice": 39.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 39.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "סט מצעים יחיד ג'רזי",
     "isEquivalentBrand": true
   },
   {
@@ -12927,12 +13046,17 @@
     "aliases": [
       "סט מצעים יחיד - דגם מניפה {מקט 61}"
     ],
-    "supermarketPrice": 79.9,
-    "chains": {},
-    "lastVerified": "2026-12-04",
-    "matchedName": "סט מצעים יחיד 100% כותנה",
-    "source": "google_search",
-    "sourceLabel": "הום סנטר / חנויות רשת",
+    "supermarketPrice": 39.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 39.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "סט מצעים יחיד ג'רזי",
     "isEquivalentBrand": true
   },
   {
@@ -13176,12 +13300,17 @@
     "aliases": [
       "דובוני ג'לי ויטמין C - אריזת חיסכון {5} {איסוף כמוצר בודד}"
     ],
-    "supermarketPrice": 59.9,
-    "chains": {},
-    "lastVerified": "2026-12-04",
-    "matchedName": "יומי דובוני ויטמין C בטעם תפוז 100 דובונים",
-    "source": "google_search",
-    "sourceLabel": "פארמה פלוס / סופר-פארם",
+    "supermarketPrice": 39.9,
+    "chains": {
+      "osherAd": 39.9,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "דובוני ויטמין סי ליל",
     "isEquivalentBrand": true
   },
   {
@@ -13190,12 +13319,18 @@
     "aliases": [
       "לקט ירקות מוקפאים - קייטי"
     ],
-    "supermarketPrice": 10.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "לקט ירקות מוקפאים קיי.טי 1 קילו",
-    "source": "google_search",
-    "sourceLabel": "פרייסז / רשתות מזון"
+    "supermarketPrice": 19.15,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 12.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 25.4,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "לקט ירקות 1 ק\"ג",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_607",
@@ -13203,12 +13338,17 @@
     "aliases": [
       "שקית גרגירי חומוס מוקפאים"
     ],
-    "supermarketPrice": 19.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "גרגירי חומוס מוקפאים 1 ק\"ג (מותג מקביל/סחוט)",
-    "source": "google_search",
-    "sourceLabel": "אתרי שיווק מזון / סחוט",
+    "supermarketPrice": 12.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 12.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "גרגירי חומוס 1 ק\"ג",
     "isEquivalentBrand": true
   },
   {
@@ -13217,12 +13357,17 @@
     "aliases": [
       "דפי עלים קפואים לסיגר - מהמטבח של נועה (לנדא)"
     ],
-    "supermarketPrice": 19.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "עלי סיגר 500 גרם חמים וטעים",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "supermarketPrice": 18.4,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 16.9,
+      "netoChisachon": null,
+      "shaareiRevaha": 19.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "עלים לסיגר 500 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -13251,20 +13396,18 @@
     "aliases": [
       "שניצל צמחי (סויה) - קייטי (ריבוע כתום)"
     ],
-    "supermarketPrice": 34.9,
+    "supermarketPrice": 30.9,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 34.9,
+      "osherAd": 29.9,
+      "ramiLevy": 31.9,
       "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "netoChisachon": 29.9,
+      "shaareiRevaha": 31.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "שניצל מן הצומח 1 ק\"ג זוגלובק",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "שניצל מן הצומח זוגלו, 1 קילוגרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_122",
@@ -13272,13 +13415,18 @@
     "aliases": [
       "לפתניות 25 יח"
     ],
-    "supermarketPrice": 4.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
+    "supermarketPrice": 3.17,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 2.9,
+      "netoChisachon": 3.9,
+      "shaareiRevaha": 2.7,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
     "matchedName": "לפתניות 25 יחידות",
-    "isEquivalentBrand": true,
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / אתרי פארמה"
+    "isEquivalentBrand": true
   },
   {
     "id": "my_54",
@@ -13465,10 +13613,10 @@
     ],
     "supermarketPrice": 10.9,
     "chains": {},
-    "lastVerified": "2026-12-18",
-    "matchedName": "גרעיני תירס קפואים קיי.טי. 1 קילו",
+    "lastVerified": "2027-01-02",
+    "matchedName": "גרעיני תירס מוקפאים קיי.טי. 1 קילו",
     "source": "google_search",
-    "sourceLabel": "פרייסז / שקיפות מחירים"
+    "sourceLabel": "פרייסז / חנויות רשת"
   },
   {
     "id": "my_5410",
@@ -15016,12 +15164,17 @@
     "aliases": [
       "שקית קליק - כריות בטעם וניל פטיסייר"
     ],
-    "supermarketPrice": 7.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "קליק כריות בטעם וניל פטיסייר 65 גרם",
-    "source": "google_search",
-    "sourceLabel": "ויקטורי / סופר ספיר"
+    "supermarketPrice": 7.35,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 7.3,
+      "yeshHesed": 7.3,
+      "netoChisachon": 7.5,
+      "shaareiRevaha": 7.3,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "קליק כריות וניל פטיסייר, 65 גרם"
   },
   {
     "id": "my_8188",
@@ -15430,12 +15583,18 @@
     "aliases": [
       "סוכריות (ג'לי) גומי מסוכרות"
     ],
-    "supermarketPrice": 6.9,
-    "chains": {},
-    "lastVerified": "2026-12-18",
-    "matchedName": "סוכריות ג'לי מסוכרות ג'לילנד מיה 150 גרם",
-    "source": "google_search",
-    "sourceLabel": "פרייסז / רשתות מזון"
+    "supermarketPrice": 10.8,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 10.7,
+      "yeshHesed": null,
+      "netoChisachon": 10.9,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "סוכריות גומי תלת מימד 150 גרם יוגטה",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_221",
@@ -17385,12 +17544,17 @@
     "aliases": [
       "תירס גמדי שלם שימורים"
     ],
-    "supermarketPrice": 5.4,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "תירס גמדי שלם במי מלח 230 גרם",
-    "source": "google_search",
-    "sourceLabel": "פרייסז / חנויות רשת",
+    "supermarketPrice": 7,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 7,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "תירס גמדי שלם 220 גר",
     "isEquivalentBrand": true
   },
   {
@@ -17403,15 +17567,13 @@
     "chains": {
       "osherAd": null,
       "ramiLevy": 16.9,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "yeshHesed": 16.9,
+      "netoChisachon": 16.9,
+      "shaareiRevaha": 16.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "שקדים טבעיים קליית גת 200 גרם",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "שקדים טבעי 200 גרם בנספק",
     "isEquivalentBrand": true
   },
   {
@@ -17420,19 +17582,17 @@
     "aliases": [
       "מארז חטיף דגנים שוגי - תלמה"
     ],
-    "supermarketPrice": 14.2,
+    "supermarketPrice": 15,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 14.2,
-      "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "osherAd": 15.4,
+      "ramiLevy": 15.9,
+      "yeshHesed": 14.9,
+      "netoChisachon": 14.9,
+      "shaareiRevaha": 13.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "חטיף דגנים שוגי קורנפלקס תלמה 6 יח'",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / סופר-פארם"
+    "lastVerified": "2027-01-02",
+    "matchedName": "חטיף דגנים שוגי קורנפלקס שישייה"
   },
   {
     "id": "my_6733",
@@ -17440,19 +17600,18 @@
     "aliases": [
       "עוגיות סנדוויץ קקאו  בקרטון - olala"
     ],
-    "supermarketPrice": 14.95,
+    "supermarketPrice": 19.9,
     "chains": {
-      "osherAd": 14.9,
-      "ramiLevy": 15,
+      "osherAd": null,
+      "ramiLevy": null,
       "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "netoChisachon": 19.9,
+      "shaareiRevaha": 19.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "עוגיות אוללה קקאו שחור עם קרם וניל 900 גרם",
-    "source": "google_search",
-    "sourceLabel": "אושר עד / רמי לוי"
+    "lastVerified": "2027-01-02",
+    "matchedName": "עוגיות סנדוויץ' בטעם שוקו עם קרם בטעם שוקו 900ג הדר",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_354",
@@ -17460,12 +17619,17 @@
     "aliases": [
       "עוגיות ש. ציפס בצנצנת - מיני קוקיס"
     ],
-    "supermarketPrice": 14.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "עוגיות מיני קוקיס בתוספת שוקולד צ'יפס אמיתי 600 גרם",
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / סופרמרקט",
+    "supermarketPrice": 18.02,
+    "chains": {
+      "osherAd": 17.9,
+      "ramiLevy": 18.9,
+      "yeshHesed": null,
+      "netoChisachon": 19.4,
+      "shaareiRevaha": 15.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מיני קוקיס שוקו ציפס 600, 600 גרם",
     "isEquivalentBrand": true
   },
   {
@@ -17474,19 +17638,18 @@
     "aliases": [
       "עוגיות לקפה בקרטון (ברמן)"
     ],
-    "supermarketPrice": 13.9,
+    "supermarketPrice": 15.5,
     "chains": {
       "osherAd": null,
-      "ramiLevy": 13.9,
+      "ramiLevy": 15.7,
       "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "netoChisachon": 15.9,
+      "shaareiRevaha": 14.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "עוגיות לקפה 600 גרם ברמן",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל"
+    "lastVerified": "2027-01-02",
+    "matchedName": "ברמן עוגיות קפה 600, 600 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_9614",
@@ -17494,12 +17657,18 @@
     "aliases": [
       "בייגלה מקלות עם מלח - מאיר בייגל"
     ],
-    "supermarketPrice": 11.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "מאיר בייגל מקלות מלח 400 גרם",
-    "source": "google_search",
-    "sourceLabel": "ויקטורי / שופרסל"
+    "supermarketPrice": 9.86,
+    "chains": {
+      "osherAd": 8.7,
+      "ramiLevy": 9.9,
+      "yeshHesed": 9.9,
+      "netoChisachon": 10.9,
+      "shaareiRevaha": 9.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "מאיר בייגל מקלות מלח400ג",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_9016",
@@ -17507,12 +17676,18 @@
     "aliases": [
       "גליליות ממולאות קרם אגוזים - רולעדין (פרווה)"
     ],
-    "supermarketPrice": 5,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "רולעדין גליליות במילוי קרם אגוזים 100 גרם",
-    "source": "google_search",
-    "sourceLabel": "חנויות ממתקים / רשתות מזון"
+    "supermarketPrice": 2.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": 2.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "גליליות במילוי אגוזים, 100 גרם",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_12422",
@@ -17541,12 +17716,18 @@
     "aliases": [
       "טופי מרובע חלבי {אריזה מוגדלת} - קייטי {מ.מ.}"
     ],
-    "supermarketPrice": 11.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "סוכריות טופי חלבי 300 גרם KT",
-    "source": "google_search",
-    "sourceLabel": "קיטי מרקט / חנויות"
+    "supermarketPrice": 4.4,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": 4.4,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "טופי מרובע בטעם פירות מפ",
+    "isEquivalentBrand": true
   },
   {
     "id": "my_1478",
@@ -17555,11 +17736,16 @@
       "אבקת וניש קליה לבן גדול 1.5 ק\"ג - אריזה מוגדלת"
     ],
     "supermarketPrice": 39.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "אבקת וניש קליה לכביסה לבנה 1.5 ק\"ג",
-    "source": "google_search",
-    "sourceLabel": "סופר-פארם / שופרסל"
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 39.9,
+      "yeshHesed": 39.9,
+      "netoChisachon": 39.9,
+      "shaareiRevaha": 39.9,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "אבקת וניש כביסה לבנה1.5ק, 1.5 קילוגרם"
   },
   {
     "id": "my_5204",
@@ -17567,19 +17753,17 @@
     "aliases": [
       "קרטונית נרות מילוי - 4 שעות"
     ],
-    "supermarketPrice": 17.9,
+    "supermarketPrice": 23.15,
     "chains": {
-      "osherAd": null,
-      "ramiLevy": 20.9,
-      "yeshHesed": null,
+      "osherAd": 25.9,
+      "ramiLevy": null,
+      "yeshHesed": 25.9,
       "netoChisachon": null,
-      "shaareiRevaha": null,
+      "shaareiRevaha": 25.9,
       "mechiraLaKehila": 14.9
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "נרות שבת 4 שעות - 72 יחידות",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / KSP",
+    "lastVerified": "2027-01-02",
+    "matchedName": "נרונים 4 שעות 72 יחידות",
     "isEquivalentBrand": true
   },
   {
@@ -17588,19 +17772,17 @@
     "aliases": [
       "ניילון נצמד 150 מטר"
     ],
-    "supermarketPrice": 15.9,
+    "supermarketPrice": 15.15,
     "chains": {
-      "osherAd": null,
+      "osherAd": 14.9,
       "ramiLevy": 15.9,
       "yeshHesed": null,
-      "netoChisachon": null,
-      "shaareiRevaha": null,
+      "netoChisachon": 14.9,
+      "shaareiRevaha": 14.9,
       "mechiraLaKehila": null
     },
-    "lastVerified": "2027-01-01",
-    "matchedName": "ניילון נצמד 150 מטר",
-    "source": "google_search",
-    "sourceLabel": "רמי לוי / שופרסל",
+    "lastVerified": "2027-01-02",
+    "matchedName": "ניילון נצמד 150 מטר, 150 מטרים",
     "isEquivalentBrand": true
   },
   {
@@ -17609,12 +17791,17 @@
     "aliases": [
       "כוסות לשתייה קרה 75 יח'"
     ],
-    "supermarketPrice": 4.9,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "כוסות פלסטיק קרה 75 יח'",
-    "source": "google_search",
-    "sourceLabel": "רשתות שיווק / חד-פעמי",
+    "supermarketPrice": 3.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": 3.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כוסות ח\"פ שתיה קרה 75 יח",
     "isEquivalentBrand": true
   },
   {
@@ -17637,12 +17824,17 @@
     "aliases": [
       "כף ח\"פ 100 יח' - חוויה/קטלוג/שמאי (לבן)"
     ],
-    "supermarketPrice": 6,
-    "chains": {},
-    "lastVerified": "2027-01-01",
-    "matchedName": "כפות אמריקאי לבן 100 יח'",
-    "source": "google_search",
-    "sourceLabel": "שמאי / חנויות שיווק",
+    "supermarketPrice": 5.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 6.9,
+      "yeshHesed": 4.9,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כף לבנה 100 יחידות",
     "isEquivalentBrand": true
   },
   {
@@ -18164,5 +18356,190 @@
     "matchedName": "קוביות אננס קפוא KT 850 גרם",
     "source": "google_search",
     "sourceLabel": "משנת יוסף / זודזולה"
+  },
+  {
+    "id": "my_129",
+    "name": "תבנית גדולה 10 יח r31",
+    "aliases": [
+      "תבנית גדולה 10 יח r31"
+    ],
+    "supermarketPrice": 14.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 14.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "תבנית אלומניום 10 יח",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_1775",
+    "name": "תבנית אינגליש קייק 20 יח r88",
+    "aliases": [
+      "תבנית אינגליש קייק 20 יח r88"
+    ],
+    "supermarketPrice": 5.9,
+    "chains": {
+      "osherAd": 5.9,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": 5.9,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "תבנית אלומ' אפיה ולהגשה 20 יח' הנמל",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_8261",
+    "name": "כירת בישול חשמלית כפולה - לימו",
+    "aliases": [
+      "כירת בישול חשמלית כפולה - לימו"
+    ],
+    "supermarketPrice": 159.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 159.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כירה חשמלית-כפולה/ני",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_5175",
+    "name": "פלסטלינה בקרטונית 15 ג",
+    "aliases": [
+      "פלסטלינה בקרטונית"
+    ],
+    "supermarketPrice": 9.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 9.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "פלסטלינה",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_14230",
+    "name": "שמיכת יחיד קורל פליז - כרמיה",
+    "aliases": [
+      "שמיכת יחיד קורל פליז - כרמיה"
+    ],
+    "supermarketPrice": 69.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 69.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "שמיכת יחיד מפנקת פלי",
+    "isEquivalentBrand": true
+  },
+  {
+    "id": "my_8828",
+    "name": "קרטון סטייק אנטריקוט פרוס בד\"צ עד\"ח",
+    "aliases": [
+      "קרטון סטייק אנטריקוט פרוס בד\"צ עד\"ח"
+    ],
+    "supermarketPrice": 192,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": null,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": 192,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "סטייק אנטריקוט פרוס, מחיר לפי משקל"
+  },
+  {
+    "id": "my_9221",
+    "name": "סוללה איכותית לפלאפון -סופר פאוור מבית קיוליקס",
+    "aliases": [
+      "סוללה איכותית לפלאפון -סופר פאוור מבית קיוליקס"
+    ],
+    "supermarketPrice": 39.9,
+    "chains": {},
+    "lastVerified": "2027-01-02",
+    "matchedName": "סוללה Q3 / S10 - קו ישיר",
+    "source": "google_search",
+    "sourceLabel": "קו ישיר / אביזרי סלולר"
+  },
+  {
+    "id": "my_8928",
+    "name": "ספר קריאה מנוקד - לחכימא",
+    "aliases": [
+      "ספר קריאה מנוקד - לחכימא"
+    ],
+    "supermarketPrice": 45,
+    "chains": {},
+    "lastVerified": "2027-01-02",
+    "matchedName": "ספר קריאה מנוקד - לחכימא",
+    "source": "google_search",
+    "sourceLabel": "חנויות ספרי קודש / יפה נוף"
+  },
+  {
+    "id": "my_5645",
+    "name": "סט 5 קופסאות אחסון  מרובעות - לוק אנד לוק 0.18  ליטר",
+    "aliases": [
+      "סט 5 קופסאות אחסון  מרובעות - לוק אנד לוק"
+    ],
+    "supermarketPrice": 83,
+    "chains": {},
+    "lastVerified": "2027-01-02",
+    "matchedName": "סט 5 קופסאות אחסון הרמטיות Lock & Lock (כולל 180 מ\"ל)",
+    "source": "google_search",
+    "sourceLabel": "לוק אנד לוק ישראל / חנויות כלי בית"
+  },
+  {
+    "id": "my_8532",
+    "name": "קרטון חזה בריסקט בקר קפוא (מס 3) בד\"צ עד\"ח",
+    "aliases": [
+      "קרטון חזה בריסקט בקר קפוא (מס 3) בד\"צ עד\"ח"
+    ],
+    "supermarketPrice": 534,
+    "chains": {},
+    "lastVerified": "2027-01-02",
+    "matchedName": "קרטון חזה בריסקט בקר קפוא (מס 3) בד\"ץ עד\"ח 6 ק\"ג",
+    "source": "google_search",
+    "sourceLabel": "פרייסז / אתרי שיווק"
+  },
+  {
+    "id": "my_11201",
+    "name": "כרובית קפואה בציפוי פריך - תפוגן 450 גרם",
+    "aliases": [
+      "כרובית קפואה בציפוי פריך - תפוגן"
+    ],
+    "supermarketPrice": 21.9,
+    "chains": {
+      "osherAd": null,
+      "ramiLevy": 21.9,
+      "yeshHesed": null,
+      "netoChisachon": null,
+      "shaareiRevaha": null,
+      "mechiraLaKehila": null
+    },
+    "lastVerified": "2027-01-02",
+    "matchedName": "כרובית מצופה בפירורי לחם תפוגן 450 גרם",
+    "source": "google_search",
+    "sourceLabel": "רמי לוי / שופרסל"
   }
 ]
