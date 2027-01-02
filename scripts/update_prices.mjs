@@ -11,6 +11,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { parseProductUnits, areUnitsCompatible, findMarketComparison, norm } from './parse_units.mjs';
+import { loadOfficialSupermarketCatalog } from './official_feeds.mjs';
 
 const PRICES_FILE = path.resolve('prices.json');
 const MAPPING_FILE = path.resolve('scripts', 'mapping_cache.json');
@@ -970,18 +971,49 @@ async function main() {
   const updatedIds = new Set();
 
   if (targetList.length > 0) {
-  await ensureChpSession();
+  let officialCatalog = null;
+  try {
+    officialCatalog = await loadOfficialSupermarketCatalog();
+  } catch (err) {
+    console.warn(`⚠️ כשל בטעינת קבצי שקיפות המחירים הרשמיים (${err.message}) - עובר לגיבוי CHP.`);
+  }
 
-  console.log('🔎 שלב 1: מאתר מועמדים תואמים ב-chp.co.il (autocompletion)...');
-  const preparedAll = await mapWithConcurrency(targetList, 4, async item => {
-    const isProduce = isProduceItem(item.name, mappingCache[item.id]);
-    const chpCands = await fetchChpCandidates(item, mappingCache[item.id]);
-    return { item, isProduce, candidates: chpCands };
-  });
+  let preparedAll;
+  if (officialCatalog && officialCatalog.size > 0) {
+    console.log('🔎 שלב 1: מאתר מועמדים תואמים באינדקס קבצי שקיפות המחירים הרשמיים (5 רשתות)...');
+    preparedAll = targetList.map(item => {
+      const isProduce = isProduceItem(item.name, mappingCache[item.id]);
+      const queries = buildSearchQueries(item, isProduce);
+      const fullTargetName = item._unitHint ? `${item.name} ${item._unitHint}` : item.name;
+      const targetUnits = parseProductUnits(fullTargetName);
+      const targetTokens = cleanMishnatName(item.name, true)
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(w => w.length >= 2 || /\d/.test(w));
+      const cands = officialCatalog.searchCandidates(
+        queries,
+        targetTokens,
+        item.name,
+        targetUnits,
+        isProduce,
+        isCandidateUnitCompatible
+      );
+      return { item, isProduce, candidates: cands };
+    });
+  } else {
+    await ensureChpSession();
+    console.log('🔎 שלב 1 (גיבוי): מאתר מועמדים תואמים ב-chp.co.il (autocompletion)...');
+    preparedAll = await mapWithConcurrency(targetList, 4, async item => {
+      const isProduce = isProduceItem(item.name, mappingCache[item.id]);
+      const chpCands = await fetchChpCandidates(item, mappingCache[item.id]);
+      return { item, isProduce, candidates: chpCands };
+    });
+  }
 
   const withCandidates = preparedAll.filter(p => p.candidates.length > 0);
   const withoutCandidates = preparedAll.filter(p => p.candidates.length === 0);
-  console.log(`📊 נמצאו מועמדים ב-chp.co.il עבור ${withCandidates.length} מתוך ${targetList.length} מוצרים (${withoutCandidates.length} ללא התאמה במאגר chp).`);
+  const sourceTag = (officialCatalog && officialCatalog.size > 0) ? 'בקבצי שקיפות המחירים הרשמיים' : 'ב-chp.co.il';
+  console.log(`📊 נמצאו מועמדים ${sourceTag} עבור ${withCandidates.length} מתוך ${targetList.length} מוצרים (${withoutCandidates.length} ללא התאמה במאגר הסופרים).`);
 
   for (let i = 0; i < withCandidates.length; i += BATCH_SIZE) {
     const batch = withCandidates.slice(i, i + BATCH_SIZE);
@@ -1035,7 +1067,9 @@ async function main() {
         const missingChains = ALLOWED_CHAINS.filter(c => mergedChains[c] == null);
         if (missingChains.length === 0) break;
 
-        const priceData = await fetchChpPricesMultiCity(cand);
+        const priceData = cand.chains
+          ? { chains: cand.chains, resolvedTitle: cand.label }
+          : await fetchChpPricesMultiCity(cand);
         let acceptedAnyFromCand = false;
         for (const chain of missingChains) {
           const val = priceData.chains[chain];
