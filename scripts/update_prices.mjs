@@ -939,8 +939,11 @@ async function main() {
       process.exit(1);
     }
   } else if (isForceRefresh) {
-    targetList = [...candidates, ...prices];
-    console.log(`⚡ מצב --force פעיל: מרענן את כל ${targetList.length} המוצרים ללא דילוג.`);
+    const activePrices = (hasLiveCatalog && activeExistingIds.size > 0)
+      ? prices.filter(p => activeExistingIds.has(p.id) || getLivePriceForItem(p) != null)
+      : prices;
+    targetList = [...candidates, ...activePrices];
+    console.log(`⚡ מצב --force פעיל: מרענן את כל ${targetList.length} המוצרים הפעילים במכירה הנוכחית (מדלג על ${prices.length - activePrices.length} מוצרים ממכירות קודמות).`);
   } else {
     let skippedInactive = 0;
     let skippedFresh = 0;
@@ -1134,6 +1137,11 @@ async function main() {
   if (!disableSearchFallback && !aiHardDisabledReason) {
     const searchFallbackTargets = targetList.filter(item => {
       if (updatedIds.has(item.id)) return false;
+      // במצב --force: אם כבר יש למוצר מחיר google_search טרי מהימים האחרונים ולא נמצא בסופרים, אין צורך לשלם שוב על חיפוש גוגל
+      if (isForceRefresh && item.source === 'google_search' && typeof item.supermarketPrice === 'number' && item.supermarketPrice > 0 && item.lastVerified) {
+        const verifiedMs = Date.parse(`${item.lastVerified}T00:00:00Z`);
+        if (Number.isFinite(verifiedMs) && ((nowMs - verifiedMs) / (24 * 3600 * 1000)) < 5) return false;
+      }
       if (targetId || !hasLiveCatalog) return true;
       return getLivePriceForItem(item) != null;
     });
